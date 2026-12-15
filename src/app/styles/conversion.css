@@ -565,41 +565,68 @@
   padding: 0 1.25rem 1.1rem;
 }
 
-/* ── Floating call button (every page, every width) ──────────────────── */
-/* Its font size; everything else on the button is in em so it scales along.
-   About 18px text / 54px tall on phones, 19px on tablets, 22-24px / ~70px on
-   laptops and desktops: big enough to spot, small enough not to cover content. */
+/* ── Floating Superdoc + call buttons (every page, every width) ───────── */
+/* Their size; everything else here is in em so it scales along: 54px tall on
+   phones, ~58px on tablets, 68-72px on laptops and desktops. */
 :root {
   --floating-call-font: clamp(1.125rem, 0.9rem + 0.6vw, 1.5rem);
 }
-.floating-call {
+.floating-actions {
   position: fixed;
   right: max(1rem, env(safe-area-inset-right));
   /* --cookie-banner-space is set by CookieConsent while the banner is open,
-     so the button sits just above the banner instead of under it. */
+     so the buttons sit just above the banner instead of under it. */
   bottom: calc(max(1rem, env(safe-area-inset-bottom)) + var(--cookie-banner-space, 0px));
-  /* responsive.css makes every .btn full-width on phones; this one stays compact. */
-  width: auto;
   /* Above page content, below the header (70) and its open mobile menu,
      and below the cookie banner (90). */
   z-index: 65;
-  min-height: 3em;
-  padding: 0.55em 1.2em;
-  gap: 0.45em;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
   font-size: var(--floating-call-font);
-  border-radius: 0.8em; /* same shape as before, scaled */
+}
+.floating-superdoc,
+.floating-call {
+  height: 3em;
+}
+/* White in both themes: the wordmark's grey letters need a light ground. */
+.floating-superdoc {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 0.9em;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--cta-band-border);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.18);
+}
+.floating-superdoc:focus-visible {
+  outline: 3px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+.floating-superdoc__logo {
+  height: 1.05em;
+  width: auto;
+}
+.floating-call {
+  font-size: inherit; /* .btn sets its own, which would shrink the em sizes */
+  /* responsive.css makes every .btn full-width on phones; this one stays round. */
+  width: 3em;
+  min-height: 0;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
   box-shadow: 0 10px 28px rgba(185, 60, 10, 0.35);
 }
 .floating-call svg {
-  width: 1.2em;
-  height: 1.2em;
+  width: 1.3em;
+  height: 1.3em;
 }
-/* Room under the footer so its last line never sits behind the button, and
-   keyboard-focus scrolling stays clear of it. */
-body:has(.floating-call) {
+/* Room under the footer so its last line never sits behind the buttons, and
+   keyboard-focus scrolling stays clear of them. */
+body:has(.floating-actions) {
   padding-bottom: calc(3 * var(--floating-call-font) + 1.75rem + env(safe-area-inset-bottom) + var(--cookie-banner-space, 0px));
 }
-html:has(.floating-call) {
+html:has(.floating-actions) {
   scroll-padding-bottom: calc(3 * var(--floating-call-font) + 1.75rem + var(--cookie-banner-space, 0px));
 }
 

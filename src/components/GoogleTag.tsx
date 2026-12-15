@@ -41,7 +41,7 @@ function consentGranted(): boolean {
     return readConsentDecision() === "granted" && !privacySignalDenies();
 }
 
-/** Nearest data-track-location (hero, floating_call, book_page…), else the page path. */
+/** Nearest data-track-location (hero, floating, book_page…), else the page path. */
 function trackLocation(anchor: Element): string {
     const tagged = anchor.closest<HTMLElement>("[data-track-location]");
     return tagged?.dataset.trackLocation ?? `page:${window.location.pathname}`;

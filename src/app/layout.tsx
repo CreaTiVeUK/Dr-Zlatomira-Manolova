@@ -161,7 +161,7 @@ import CookieConsent from "@/components/CookieConsent";
 import ConsentedAnalytics from "@/components/ConsentedAnalytics";
 import GoogleConsentDefaults from "@/components/GoogleConsentDefaults";
 import GoogleTag from "@/components/GoogleTag";
-import FloatingCallButton from "@/components/FloatingCallButton";
+import FloatingActions from "@/components/FloatingActions";
 import { getSession } from "@/lib/auth";
 import { Providers } from "@/components/Providers";
 import { getSiteUrl } from "@/lib/site-url";
@@ -197,7 +197,7 @@ export default async function RootLayout({
             {children}
           </main>
           <Footer />
-          <FloatingCallButton />
+          <FloatingActions />
           <CookieConsent />
           <ConsentedAnalytics />
           <GoogleTag />
