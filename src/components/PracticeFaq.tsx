@@ -58,7 +58,7 @@ export default function PracticeFaq({
                         <summary>
                             <span className="faq-accordion__q">
                                 {/* Decorative: the question already names НЗОК. */}
-                                {item.nzok ? <Image src="/nzok-logo.svg" alt="" width={22} height={25} className="nzok-logo" /> : null}
+                                {item.nzok ? <Image src="/nzok-logo.svg" alt="" width={35} height={40} className="nzok-logo" /> : null}
                                 {item.q}
                             </span>
                             <ChevronDown size={20} aria-hidden="true" className="faq-accordion__icon" />

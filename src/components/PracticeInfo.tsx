@@ -22,7 +22,7 @@ export default function PracticeInfo({
             <dl className="practice-info__grid">
                 <div className="practice-info__item">
                     <dt>
-                        <Image src="/nzok-logo.svg" alt="" width={18} height={20} className="nzok-logo" />
+                        <Image src="/nzok-logo.svg" alt="" width={32} height={36} className="nzok-logo" />
                         {dict.bookPage.nzokLabel}
                     </dt>
                     <dd>{dict.practice.nzokNote}</dd>

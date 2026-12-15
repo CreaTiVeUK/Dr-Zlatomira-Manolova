@@ -20,8 +20,8 @@ export default function FloatingCallButton() {
     if (pathname.startsWith("/admin")) return null;
 
     return (
-        <a href={PHONE_HREF} className="btn btn-cta floating-call" data-track-location="floating_call">
-            <Phone size={18} aria-hidden="true" />
+        <a href={PHONE_HREF} className="btn btn-cta btn-lg floating-call" data-track-location="floating_call">
+            <Phone size={24} aria-hidden="true" />
             <span className="sr-only">{dict.practice.callLong}: </span>
             {PHONE_DISPLAY}
         </a>

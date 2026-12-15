@@ -173,6 +173,9 @@
 .nzok-logo {
   flex: none;
 }
+.hero-fact:has(.nzok-logo) {
+  align-items: center;
+}
 /* The emblem's dark blue letters vanish on the dark-theme cards; give it the
    white ground it was drawn for. */
 .dark .nzok-logo {
@@ -561,15 +564,19 @@
   /* Above page content, below the header (70) and its open mobile menu,
      and below the cookie banner (90). */
   z-index: 65;
+  min-height: 64px;
+  padding: 0.9rem 1.6rem;
+  gap: 0.6rem;
+  font-size: 1.25rem;
   box-shadow: 0 10px 28px rgba(185, 60, 10, 0.35);
 }
 /* Room under the footer so its last line never sits behind the button, and
    keyboard-focus scrolling stays clear of it. */
 body:has(.floating-call) {
-  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom) + var(--cookie-banner-space, 0px));
+  padding-bottom: calc(5.75rem + env(safe-area-inset-bottom) + var(--cookie-banner-space, 0px));
 }
 html:has(.floating-call) {
-  scroll-padding-bottom: calc(4.5rem + var(--cookie-banner-space, 0px));
+  scroll-padding-bottom: calc(5.75rem + var(--cookie-banner-space, 0px));
 }
 
 /* ── Breakpoints ──────────────────────────────────────────────────────── */

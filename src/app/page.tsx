@@ -94,7 +94,7 @@ export default async function Home() {
             </li>
             <li className="hero-fact">
               {/* Decorative: the text beside it already says НЗОК. */}
-              <Image src="/nzok-logo.svg" alt="" width={25} height={28} className="hero-fact__icon nzok-logo" />
+              <Image src="/nzok-logo.svg" alt="" width={53} height={60} className="hero-fact__icon nzok-logo" />
               <span>
                 <strong>{hero.cards.nzok}</strong>
                 <span className="hero-fact__sub">{hero.cards.nzokSub}</span>
