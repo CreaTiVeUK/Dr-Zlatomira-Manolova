@@ -554,10 +554,10 @@
 
 /* ── Floating call button (every page, every width) ──────────────────── */
 /* Its font size; everything else on the button is in em so it scales along.
-   40px text (twice the old 20px) from 500px up; on narrower phones it shrinks
-   with the screen so the button still fits beside the edges. */
+   About 18px text / 54px tall on phones, 19px on tablets, 22-24px / ~70px on
+   laptops and desktops: big enough to spot, small enough not to cover content. */
 :root {
-  --floating-call-font: clamp(1.5rem, 8vw, 2.5rem);
+  --floating-call-font: clamp(1.125rem, 0.9rem + 0.6vw, 1.5rem);
 }
 .floating-call {
   position: fixed;
@@ -570,8 +570,8 @@
   /* Above page content, below the header (70) and its open mobile menu,
      and below the cookie banner (90). */
   z-index: 65;
-  min-height: 3.2em;
-  padding: 0.6em 1.25em;
+  min-height: 3em;
+  padding: 0.55em 1.2em;
   gap: 0.45em;
   font-size: var(--floating-call-font);
   border-radius: 0.8em; /* same shape as before, scaled */
@@ -584,10 +584,10 @@
 /* Room under the footer so its last line never sits behind the button, and
    keyboard-focus scrolling stays clear of it. */
 body:has(.floating-call) {
-  padding-bottom: calc(3.2 * var(--floating-call-font) + 1.75rem + env(safe-area-inset-bottom) + var(--cookie-banner-space, 0px));
+  padding-bottom: calc(3 * var(--floating-call-font) + 1.75rem + env(safe-area-inset-bottom) + var(--cookie-banner-space, 0px));
 }
 html:has(.floating-call) {
-  scroll-padding-bottom: calc(3.2 * var(--floating-call-font) + 1.75rem + var(--cookie-banner-space, 0px));
+  scroll-padding-bottom: calc(3 * var(--floating-call-font) + 1.75rem + var(--cookie-banner-space, 0px));
 }
 
 /* ── Breakpoints ──────────────────────────────────────────────────────── */
