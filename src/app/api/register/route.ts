@@ -4,22 +4,22 @@ import bcrypt from "bcryptjs";
 import { randomBytes } from "crypto";
 import { z } from "zod";
 import { rateLimit } from "@/lib/rate-limit";
-import { sanitizeString } from "@/lib/sanitize";
 import { encrypt } from "@/lib/encryption";
 import { sendEmail, getBaseUrl, EMAIL_TEMPLATES } from "@/lib/email";
 import { createAuditLog, AuditAction } from "@/lib/audit";
 import { checkPasswordStrength } from "@/lib/password-strength";
+import { clientIp } from "@/lib/client-ip";
 
 const registerSchema = z.object({
-    name: z.string().min(2, "Name must be at least 2 characters").transform(v => sanitizeString(v)),
-    email: z.string().email("Invalid email address").transform(v => sanitizeString(v).toLowerCase()),
+    name: z.string().trim().min(2, "Name must be at least 2 characters"),
+    email: z.string().email("Invalid email address").toLowerCase(),
     password: z.string().min(1, "Password is required").max(128),
-    phone: z.string().optional().transform(v => v ? sanitizeString(v) : v),
+    phone: z.string().trim().optional(),
 });
 
 export async function POST(request: NextRequest) {
-    const ip = request.headers.get("x-forwarded-for") || "unknown";
-    const limiter = await rateLimit(ip, 10, 60000);
+    const ip = clientIp(request);
+    const limiter = await rateLimit(`register:${ip}`, 10, 60000);
 
     if (!limiter.success) {
         return NextResponse.json(

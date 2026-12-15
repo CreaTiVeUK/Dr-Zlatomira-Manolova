@@ -1,20 +1,20 @@
 
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { sanitizeString } from "@/lib/sanitize";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createAuditLog, AuditAction } from "@/lib/audit";
+import { clientIp } from "@/lib/client-ip";
 
 const childSchema = z.object({
-    name: z.string().min(1, "Name is required").max(100).transform((v) => sanitizeString(v)),
+    name: z.string().trim().min(1, "Name is required").max(100),
     birthDate: z
         .string()
         .refine((v) => !Number.isNaN(new Date(v).getTime()), "Invalid birth date")
         .refine((v) => new Date(v) <= new Date(), "Birth date cannot be in the future")
         .refine((v) => new Date(v) >= new Date("1990-01-01"), "Birth date is unrealistically old"),
-    gender: z.string().max(20).transform((v) => sanitizeString(v)).optional(),
-    notes: z.string().max(2000).transform((v) => sanitizeString(v)).optional(),
+    gender: z.string().trim().max(20).optional(),
+    notes: z.string().trim().max(2000).optional(),
 });
 
 export async function GET() {
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const ip = (req as { headers: { get: (k: string) => string | null } }).headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
 
     try {
         const body = await req.json();
@@ -82,7 +82,7 @@ export async function DELETE(req: Request) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const ip = (req as { headers: { get: (k: string) => string | null } }).headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
 
     try {
         const { searchParams } = new URL(req.url);

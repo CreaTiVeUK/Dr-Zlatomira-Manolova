@@ -2,15 +2,15 @@
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { encrypt, tryDecrypt } from "@/lib/encryption";
-import { sanitizeString } from "@/lib/sanitize";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createAuditLog, AuditAction } from "@/lib/audit";
+import { clientIp } from "@/lib/client-ip";
 
 const profileSchema = z.object({
-    name: z.string().min(2, "Name must be at least 2 characters").max(100).transform((v) => sanitizeString(v)),
+    name: z.string().trim().min(2, "Name must be at least 2 characters").max(100),
     // null clears the stored phone; undefined leaves it unchanged
-    phone: z.string().max(30).transform((v) => sanitizeString(v)).nullable().optional(),
+    phone: z.string().trim().max(30).nullable().optional(),
 });
 
 export async function GET() {
@@ -53,7 +53,7 @@ export async function PATCH(req: Request) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const ip = (req as { headers: { get: (k: string) => string | null } }).headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
 
     try {
         const body = await req.json();

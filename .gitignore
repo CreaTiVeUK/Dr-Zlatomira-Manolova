@@ -48,3 +48,6 @@ playwright-report/
 .playwright-cli/
 output/
 .env*
+
+# Editor workspace files (never serve from public/)
+*.code-workspace

@@ -170,9 +170,104 @@
   color: var(--accent-gold);
   fill: currentColor;
 }
+.nzok-logo {
+  flex: none;
+}
+/* The emblem's dark blue letters vanish on the dark-theme cards; give it the
+   white ground it was drawn for. */
+.dark .nzok-logo {
+  background: #fff;
+  border-radius: 4px;
+  padding: 2px;
+  box-sizing: content-box;
+}
 .hero-fact--link:hover {
   border-color: var(--cta-band-border);
   box-shadow: var(--shadow-md);
+}
+
+/* ── Rapid tests (home, under the hero) ───────────────────────────────── */
+.tests-section {
+  padding-top: clamp(1.75rem, 4vw, 3rem);
+}
+.tests-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.5rem 2.5rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border-radius: 24px;
+  background: var(--surface-card-strong);
+  border: 1px solid var(--border-card);
+  box-shadow: var(--shadow-sm);
+}
+.tests-panel__title {
+  margin: 0.35rem 0 0.5rem;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+.tests-panel__lead {
+  color: var(--text-muted);
+  max-width: 60ch;
+}
+.tests-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.1rem 0 0.9rem;
+  padding: 0;
+}
+.tests-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: var(--cta-band);
+  border: 1px solid var(--cta-band-border);
+}
+.tests-list__item strong {
+  display: block;
+  font-family: var(--font-heading);
+  line-height: 1.3;
+}
+.tests-list__icon {
+  flex: none;
+  margin-top: 0.1rem;
+  color: var(--primary-teal);
+}
+.tests-list__text {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--text-muted);
+}
+.tests-panel__note {
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--text-muted);
+}
+.tests-panel__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.tests-panel__cta p {
+  font-weight: 700;
+}
+@media (max-width: 900px) {
+  .tests-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .tests-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tests-panel__cta,
+  .tests-panel__cta .btn {
+    width: 100%;
+  }
 }
 
 /* ── Call/book prompt band ────────────────────────────────────────────── */
@@ -468,6 +563,11 @@
 .faq-accordion__item summary:focus-visible {
   box-shadow: inset 0 0 0 3px var(--accent-blue);
   border-radius: 18px;
+}
+.faq-accordion__q {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 .faq-accordion__icon {
   flex: none;

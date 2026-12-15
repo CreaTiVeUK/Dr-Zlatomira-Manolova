@@ -8,10 +8,10 @@ import { getSiteUrl } from "@/lib/site-url";
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Педиатрични услуги в Пловдив",
-    description: "Пълен спектър от педиатрични услуги в Пловдив — спешна и обща педиатрия, грижа за новородени, профилактични прегледи. Д-р Манолова-Пенева.",
+    description: "Пълен спектър от педиатрични услуги в Пловдив - спешна и обща педиатрия, грижа за новородени, профилактични прегледи. Д-р Манолова-Пенева.",
     alternates: { canonical: `${getSiteUrl()}/services` },
     openGraph: {
-      title: "Педиатрични услуги в Пловдив — Д-р Манолова-Пенева",
+      title: "Педиатрични услуги в Пловдив - Д-р Манолова-Пенева",
       description: "Спешна и обща педиатрия, грижа за новородени и профилактични прегледи в Пловдив.",
       locale: "bg_BG",
       images: [{ url: "/og-default.jpg", width: 1448, height: 758, alt: "Педиатрични услуги Пловдив" }],
@@ -151,7 +151,7 @@ export default async function ServicesPage() {
                 {[
                   lang === "bg" ? "Преглед на новородено (от 0 дни)" : "Newborn examination (from day 0)",
                   lang === "bg" ? "Мониторинг на жълтеница" : "Jaundice monitoring",
-                  lang === "bg" ? "Подкрепа при хранене — кърмене и адаптирано мляко" : "Feeding support — breastfeeding and formula",
+                  lang === "bg" ? "Подкрепа при хранене - кърмене и адаптирано мляко" : "Feeding support - breastfeeding and formula",
                   lang === "bg" ? "Оценка на растеж и развитие" : "Growth and developmental assessment",
                   lang === "bg" ? "Профилактични прегледи и съвети за ваксини (0–12 м.)" : "Preventive checks and vaccine advice (0–12 months)",
                   lang === "bg" ? "Консултация при колики и нарушения на съня" : "Colic and sleep disorder consultation",
@@ -188,7 +188,7 @@ export default async function ServicesPage() {
           <div style={{ position: "relative", height: "320px", borderRadius: "1rem", overflow: "hidden" }}>
             <Image
               src="/photo-height-chart.jpg"
-              alt={lang === "bg" ? "Ростомер на вратата на кабинета — проследяване на растежа" : "Growth chart on the practice door — tracking development"}
+              alt={lang === "bg" ? "Ростомер на вратата на кабинета - проследяване на растежа" : "Growth chart on the practice door - tracking development"}
               fill
               style={{ objectFit: "cover", objectPosition: "68% 60%" }}
             />
@@ -197,7 +197,7 @@ export default async function ServicesPage() {
           {/* Newborn FAQ */}
           <div className="sidebar-card">
             <h2 style={{ marginBottom: "1.25rem" }}>
-              {lang === "bg" ? "Въпроси и отговори за новородени" : "Newborn care — frequently asked questions"}
+              {lang === "bg" ? "Въпроси и отговори за новородени" : "Newborn care - frequently asked questions"}
             </h2>
             <div className="faq-list">
               {newbornFaqItems.map((item, i) => (

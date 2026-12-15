@@ -13,7 +13,7 @@ interface EmailTemplate {
  */
 export function getBaseUrl(): string {
     if (!process.env.APP_URL && process.env.VERCEL_URL) {
-        console.warn("[email] APP_URL not set — falling back to VERCEL_URL, which points at this specific deployment");
+        console.warn("[email] APP_URL not set - falling back to VERCEL_URL, which points at this specific deployment");
     }
     return getSiteUrl();
 }
@@ -69,21 +69,25 @@ export const EMAIL_TEMPLATES = {
         subject: `New appointment booked: ${patientName}`,
         body: `A new appointment has been booked.\n\nPatient: ${patientName}\nEmail: ${patientEmail}\nDate: ${date}\nTime: ${time}\nDuration: ${duration} min${notes ? `\nNotes: ${notes}` : ""}\n\nView it in the admin dashboard: ${getBaseUrl()}/admin/appointments`
     }),
+    APPOINTMENT_CHANGED_ADMIN: (patientName: string, patientEmail: string, change: string) => ({
+        subject: `Appointment changed by patient: ${patientName}`,
+        body: `A patient changed their appointment.\n\nPatient: ${patientName}\nEmail: ${patientEmail}\n${change}\n\nView it in the admin dashboard: ${getBaseUrl()}/admin/appointments`
+    }),
     EMAIL_VERIFICATION: (patientName: string, verifyUrl: string) => ({
-        subject: `Verify your email — Dr. Manolova-Peneva Pediatrics`,
+        subject: `Verify your email - Dr. Manolova-Peneva Pediatrics`,
         body: `Dear ${patientName},\n\nThank you for registering with Dr. Manolova-Peneva Pediatrics.\n\nPlease verify your email address by clicking the link below (valid for 24 hours):\n\n${verifyUrl}\n\nIf you did not create an account, you can safely ignore this email.\n\nWarm regards,\nDr. Manolova-Peneva Pediatrics Team`
     }),
     APPOINTMENT_REMINDER: (dateTime: Date) => {
         const date = new Intl.DateTimeFormat("bg-BG", { timeZone: "Europe/Sofia", day: "2-digit", month: "2-digit", year: "numeric" }).format(dateTime);
         const time = new Intl.DateTimeFormat("bg-BG", { timeZone: "Europe/Sofia", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(dateTime);
         return {
-            subject: "Напомняне за преглед / Appointment reminder — Dr. Manolova-Peneva",
+            subject: "Напомняне за преглед / Appointment reminder - Dr. Manolova-Peneva",
             // Keep the payload stable across retries for the provider's idempotency key.
             body: `Напомняме Ви за предстоящия преглед при д-р Златомира Манолова-Пенева.\n\nДата: ${date}\nЧас: ${time} (местно време в България)\n\nМоля, пристигнете 10 минути по-рано. Можете да прегледате или промените часа си в пациентския портал: ${getBaseUrl()}/my-appointments\n\n---\n\nA reminder of your upcoming appointment with Dr. Zlatomira Manolova-Peneva.\n\nDate: ${date} (DD.MM.YYYY)\nTime: ${time} (Europe/Sofia, Bulgarian local time)\n\nPlease arrive 10 minutes early. View or manage your appointment in the patient portal: ${getBaseUrl()}/my-appointments`,
         };
     },
     PASSWORD_RESET: (resetUrl: string) => ({
-        subject: `Reset your password — Dr. Manolova-Peneva Pediatrics`,
+        subject: `Reset your password - Dr. Manolova-Peneva Pediatrics`,
         body: `Hello,\n\nWe received a request to reset the password for your Dr. Manolova-Peneva Pediatrics account.\n\nClick the link below to set a new password (valid for 1 hour):\n\n${resetUrl}\n\nIf you did not request a password reset, you can safely ignore this email. Your password will not be changed.\n\nWarm regards,\nDr. Manolova-Peneva Pediatrics Team`
     }),
 };

@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { NextResponse } from "next/server";
 import { readEncryptedFile, isAllowedStoredFileUrl, StoredFileNotFoundError } from "@/lib/storage";
 import { createAuditLog, AuditAction } from "@/lib/audit";
+import { clientIp } from "@/lib/client-ip";
 
 export async function GET(req: Request, { params }: { params: Promise<{ id: string }> }) {
     // Use getSession() — consistent with all other routes; respects inactivity
@@ -13,7 +14,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ id: stri
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const ip = (req as { headers: { get: (k: string) => string | null } }).headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
 
     try {
         const { id } = await params;

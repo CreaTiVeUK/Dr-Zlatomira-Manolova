@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { z } from "zod";
 import { rateLimit } from "@/lib/rate-limit";
 import { startOfDay, endOfDay, addDays } from "date-fns";
+import { clientIp } from "@/lib/client-ip";
 
 const querySchema = z.object({
     start: z.string().datetime().optional(),
@@ -11,8 +12,8 @@ const querySchema = z.object({
 
 export async function GET(request: NextRequest) {
     // 1. Security: Rate Limiting
-    const ip = request.headers.get("x-forwarded-for") || "unknown";
-    const limiter = await rateLimit(ip, 20, 60000); // 20 requests per minute
+    const ip = clientIp(request);
+    const limiter = await rateLimit(`availability:${ip}`, 20, 60000); // 20 requests per minute
 
     if (!limiter.success) {
         return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429 });

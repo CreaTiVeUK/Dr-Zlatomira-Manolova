@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
         if (record.expires < new Date()) {
             // Clean up expired token
             await prisma.verificationToken.delete({ where: { token } });
-            return NextResponse.json({ error: "Verification link has expired. Please register again." }, { status: 410 });
+            return NextResponse.json({ error: "Verification link has expired. Request a new link below." }, { status: 410 });
         }
 
         // Mark user as verified and delete the token atomically

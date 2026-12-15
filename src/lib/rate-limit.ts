@@ -105,7 +105,7 @@ export async function rateLimit(
         warnedAboutRedis = true;
         console.warn(
             "[RATE LIMIT] UPSTASH_REDIS_REST_URL/TOKEN not set. " +
-            "Using in-memory rate limiting — not safe for multi-instance deployments."
+            "Using in-memory rate limiting - not safe for multi-instance deployments."
         );
     }
     return memoryRateLimit(ip, limit, windowMs);

@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { sanitizeString } from "./sanitize";
 
-// Validate the text that will actually be saved, as well as the input size.
-export const messageContentSchema = z.string().max(2000)
-    .transform(sanitizeString).pipe(z.string().min(1).max(2000));
+// Stored and shown as plain text: React escapes it on render and emails are
+// text-only, so it is saved exactly as typed. Never strip "<" or ">": a
+// note like "temperature < 38, > 37.5" must reach the doctor intact.
+export const messageContentSchema = z.string().trim().min(1).max(2000);

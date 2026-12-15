@@ -6,6 +6,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { messageContentSchema } from "@/lib/message-content";
 import { AuditAction, createAuditLog } from "@/lib/audit";
 import { logger } from "@/lib/logger";
+import { clientIp } from "@/lib/client-ip";
 
 // Patients only talk to the clinic, never to each other. The "clinic inbox"
 // is role-based: a patient's thread includes messages to/from ANY admin, so
@@ -61,7 +62,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const ip = req.headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
     const limiter = await rateLimit(`msg:send:${session.user.id}`, 30, 60_000);
     if (!limiter.success) {
         return NextResponse.json({ error: "Too many messages. Please wait a moment." }, { status: 429 });

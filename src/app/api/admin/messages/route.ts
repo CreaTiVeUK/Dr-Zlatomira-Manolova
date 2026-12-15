@@ -6,6 +6,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { messageContentSchema } from "@/lib/message-content";
 import { AuditAction, createAuditLog } from "@/lib/audit";
 import { logger } from "@/lib/logger";
+import { clientIp } from "@/lib/client-ip";
 
 async function requireAdmin() {
     const session = await getSession();
@@ -107,7 +108,7 @@ export async function POST(req: Request) {
     const gate = await requireAdmin();
     if ("error" in gate) return gate.error;
 
-    const ip = req.headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
     const limiter = await rateLimit(`msg:admin:${gate.session.user.id}`, 60, 60_000);
     if (!limiter.success) {
         return NextResponse.json({ error: "Too many messages. Please wait a moment." }, { status: 429 });

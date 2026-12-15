@@ -1,24 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Award, Baby, CalendarCheck, Clock, HeartPulse, Hospital, MapPin, Phone, Star, Stethoscope } from "lucide-react";
+import { Award, Baby, CalendarCheck, Clock, HeartPulse, MapPin, Phone, Star, Stethoscope, TestTube } from "lucide-react";
 import HomeClient from "@/components/HomeClient";
 import CallBookPrompt from "@/components/CallBookPrompt";
 import PracticeFaq from "@/components/PracticeFaq";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
-import { PHONE_HREF, SUPERDOC_URL } from "@/lib/practice";
+import { PHONE_DISPLAY, PHONE_HREF, SUPERDOC_URL } from "@/lib/practice";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: { absolute: "Детски лекар Пловдив — Д-р Златомира Манолова-Пенева | Педиатър" },
-    description: "Д-р Манолова-Пенева — педиатър в кв. Тракия, Пловдив. Прегледи за деца 0–18 г., грижа за новородени, профилактични прегледи. Работим с НЗОК. Обадете се: 088 555 7110.",
+    title: { absolute: "Детски лекар Пловдив - Д-р Златомира Манолова-Пенева | Педиатър" },
+    description: "Д-р Манолова-Пенева - педиатър в кв. Тракия, Пловдив. Прегледи за деца 0–18 г., грижа за новородени, профилактични прегледи. Работим с НЗОК. Обадете се: 088 555 7110.",
     alternates: { canonical: getSiteUrl() },
     openGraph: {
-      title: "Детски лекар Пловдив — Д-р Манолова-Пенева",
+      title: "Детски лекар Пловдив - Д-р Манолова-Пенева",
       description: "Педиатър в Пловдив. Прегледи, новородени, профилактика, съвети за ваксини.",
       locale: "bg_BG",
-      images: [{ url: "/og-default.jpg", width: 1448, height: 758, alt: "Д-р Манолова-Пенева — Детски лекар Пловдив" }],
+      images: [{ url: "/og-default.jpg", width: 1448, height: 758, alt: "Д-р Манолова-Пенева - Детски лекар Пловдив" }],
     },
   };
 }
@@ -36,7 +36,7 @@ const credentialIcons = [Stethoscope, Award];
 
 export default async function Home() {
   const { dict, lang } = await getDictionary();
-  const { hero, trust, about, services } = dict.home;
+  const { hero, trust, about, services, tests } = dict.home;
 
   return (
     <div>
@@ -94,7 +94,8 @@ export default async function Home() {
               </a>
             </li>
             <li className="hero-fact">
-              <Hospital size={22} aria-hidden="true" className="hero-fact__icon" />
+              {/* Decorative: the text beside it already says НЗОК. */}
+              <Image src="/nzok-logo.svg" alt="" width={25} height={28} className="hero-fact__icon nzok-logo" />
               <span>
                 <strong>{hero.cards.nzok}</strong>
                 <span className="hero-fact__sub">{hero.cards.nzokSub}</span>
@@ -108,6 +109,40 @@ export default async function Home() {
               </span>
             </li>
           </ul>
+        </div>
+      </section>
+
+      {/* Rapid tests: what a parent with a coughing, feverish child needs to
+          know first, so it sits right under the hero. */}
+      <section className="site-section tests-section" aria-labelledby="tests-title" data-track-location="tests">
+        <div className="container">
+          <div className="tests-panel">
+            <div className="tests-panel__copy">
+              <span className="page-intro__eyebrow">{tests.eyebrow}</span>
+              <h2 id="tests-title" className="tests-panel__title">{tests.title}</h2>
+              <p className="tests-panel__lead">{tests.lead}</p>
+              <ul className="tests-list">
+                {tests.items.map((item) => (
+                  <li key={item.title} className="tests-list__item">
+                    <TestTube size={22} aria-hidden="true" className="tests-list__icon" />
+                    <span>
+                      <strong>{item.title}</strong>
+                      <span className="tests-list__text">{item.text}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="tests-panel__note">{tests.note}</p>
+            </div>
+            <div className="tests-panel__cta">
+              <p>{tests.cta}</p>
+              <a href={PHONE_HREF} className="btn btn-cta btn-lg">
+                <Phone size={20} aria-hidden="true" />
+                <span className="sr-only">{dict.practice.callLong}: </span>
+                {PHONE_DISPLAY}
+              </a>
+            </div>
+          </div>
         </div>
       </section>
 

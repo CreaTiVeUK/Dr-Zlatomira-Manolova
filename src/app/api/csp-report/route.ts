@@ -11,6 +11,7 @@
 
 import { NextRequest, NextResponse } from "next/server";
 import { rateLimit } from "@/lib/rate-limit";
+import { clientIp } from "@/lib/client-ip";
 
 interface CspReportLegacy {
     "csp-report": {
@@ -65,7 +66,7 @@ function normalize(payload: unknown): Record<string, unknown> | null {
 }
 
 export async function POST(request: NextRequest) {
-    const ip = request.headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(request);
     const limiter = await rateLimit(`csp:${ip}`, 30, 60_000);
     if (!limiter.success) return new NextResponse(null, { status: 429 });
 

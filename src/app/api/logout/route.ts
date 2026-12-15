@@ -3,10 +3,11 @@ import { signOut } from "@/auth";
 import { getSession } from "@/lib/auth";
 import { blockSession } from "@/lib/session-blocklist";
 import { createAuditLog, AuditAction } from "@/lib/audit";
+import { clientIp } from "@/lib/client-ip";
 
 export async function POST(request: NextRequest) {
     const session = await getSession();
-    const ip = request.headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(request);
 
     if (session?.user?.id) {
         // Blocklist the stable session ID so even older cookies cannot be replayed.

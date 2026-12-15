@@ -14,12 +14,12 @@ import { randomBytes } from "crypto";
 import { z } from "zod";
 import { rateLimit } from "@/lib/rate-limit";
 import { emailRateLimitKey } from "@/lib/rate-limit-key";
-import { sanitizeString } from "@/lib/sanitize";
 import { sendEmail, getBaseUrl, EMAIL_TEMPLATES } from "@/lib/email";
 import { createAuditLog, AuditAction } from "@/lib/audit";
+import { clientIp } from "@/lib/client-ip";
 
 const schema = z.object({
-    email: z.string().email().transform((v) => sanitizeString(v).toLowerCase()),
+    email: z.string().email().toLowerCase(),
 });
 
 // Always return the same response to prevent user enumeration
@@ -29,7 +29,7 @@ const GENERIC_RESPONSE = NextResponse.json(
 );
 
 export async function POST(request: NextRequest) {
-    const ip = request.headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(request);
     const ipLimiter = await rateLimit(`forgot:ip:${ip}`, 3, 60_000);
 
     if (!ipLimiter.success) {

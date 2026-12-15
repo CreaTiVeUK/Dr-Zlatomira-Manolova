@@ -23,7 +23,6 @@ import { CredentialsSignin } from "next-auth";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
-import { sanitizeString } from "@/lib/sanitize";
 import { decrypt, encrypt } from "@/lib/encryption";
 import { verifyCodeWithCounter } from "@/lib/totp";
 import { claimOnce } from "@/lib/session-blocklist";
@@ -49,7 +48,7 @@ const LOGIN_RATE_LIMIT = (() => {
 const DUMMY_HASH = "$2b$12$sujtrmU75Ak8708MewD.QukW764fk.Vz8RZzdhhdL4GYoXuhmPx3a";
 
 const credentialsSchema = z.object({
-    email: z.string().email().transform((v) => sanitizeString(v).toLowerCase()),
+    email: z.string().email().toLowerCase(),
     password: z.string().min(8),
     totp: z.string().trim().optional(),
 });

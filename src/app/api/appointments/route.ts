@@ -4,7 +4,6 @@ import { getSession } from "@/lib/auth";
 import { formatInTimeZone } from "date-fns-tz";
 import { z } from "zod";
 import { rateLimit } from "@/lib/rate-limit";
-import { sanitizeString } from "@/lib/sanitize";
 import { sendEmail, EMAIL_TEMPLATES } from "@/lib/email";
 import { logger } from "@/lib/logger";
 import { createAuditLog, AuditAction } from "@/lib/audit";
@@ -17,6 +16,7 @@ import {
     isWithinBusinessHours,
     runSerializableBooking,
 } from "@/lib/booking";
+import { clientIp } from "@/lib/client-ip";
 
 // date-fns's PPP/p tokens formatted server-side (Vercel runs UTC) without a
 // timezone silently showed patients and the clinic the wrong time — see
@@ -26,6 +26,26 @@ function clinicDate(date: Date): string {
 }
 function clinicTime(date: Date): string {
     return formatInTimeZone(date, CLINIC_TIMEZONE, "p");
+}
+
+function clinicRecipient(): string {
+    return process.env.CONTACT_EMAIL ?? "zlatomira.manolova@gmail.com";
+}
+
+// The clinic gets an email for every new booking, so it must also hear when a
+// patient cancels or moves one, or the doctor plans around a stale slot.
+function notifyClinicOfChange(
+    appointment: { id: string; user: { name: string | null; email: string | null } | null },
+    change: string,
+) {
+    sendEmail(
+        clinicRecipient(),
+        EMAIL_TEMPLATES.APPOINTMENT_CHANGED_ADMIN(
+            appointment.user?.name || "Patient",
+            appointment.user?.email || "-",
+            change,
+        ),
+    ).catch((err: unknown) => logger.error("Failed to send clinic change notification", err, { appointmentId: appointment.id }));
 }
 
 const bookingSchema = z.object({
@@ -38,7 +58,7 @@ const bookingSchema = z.object({
     duration: z.number().int().refine(d => ALLOWED_DURATIONS.includes(d), {
         message: "Invalid service duration",
     }),
-    notes: z.string().max(500).transform(v => sanitizeString(v)).optional(),
+    notes: z.string().trim().max(500).optional(),
     userId: z.string().uuid().optional(),
 });
 
@@ -82,8 +102,8 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
-    const ip = request.headers.get("x-forwarded-for") || "unknown";
-    const limiter = await rateLimit(ip, 10, 60000);
+    const ip = clientIp(request);
+    const limiter = await rateLimit(`book:${ip}`, 10, 60000);
 
     if (!limiter.success) {
         return NextResponse.json({ error: "Rate limit exceeded" }, { status: 429 });
@@ -166,12 +186,11 @@ export async function POST(request: NextRequest) {
 
         // Notify the clinic of every new booking (non-blocking, same as the
         // patient confirmation above).
-        const clinicRecipient = process.env.CONTACT_EMAIL ?? "zlatomira.manolova@gmail.com";
         sendEmail(
-            clinicRecipient,
+            clinicRecipient(),
             EMAIL_TEMPLATES.NEW_BOOKING_ADMIN(
                 newAppointment.user?.name || "Patient",
-                newAppointment.user?.email || "—",
+                newAppointment.user?.email || "-",
                 clinicDate(bookingDate),
                 clinicTime(bookingDate),
                 newAppointment.duration,
@@ -193,7 +212,7 @@ export async function POST(request: NextRequest) {
 }
 
 export async function PATCH(request: NextRequest) {
-    const ip = request.headers.get("x-forwarded-for") || "unknown";
+    const ip = clientIp(request);
     const session = await getSession();
     const { searchParams } = new URL(request.url);
     const id = searchParams.get('id');
@@ -273,6 +292,13 @@ export async function PATCH(request: NextRequest) {
                 ).catch((err: unknown) => logger.error("Failed to send reschedule email", err, { appointmentId: appointment.id }));
             }
 
+            if (session.user.role !== "ADMIN") {
+                notifyClinicOfChange(
+                    appointment,
+                    `Moved from: ${clinicDate(oldDate)} ${clinicTime(oldDate)}\nTo: ${clinicDate(newDate)} ${clinicTime(newDate)}`,
+                );
+            }
+
             return NextResponse.json({ success: true, appointment: updated.next });
         }
 
@@ -299,6 +325,13 @@ export async function PATCH(request: NextRequest) {
                 appointment.user.email,
                 EMAIL_TEMPLATES.CANCELLATION(appointment.user.name || "Patient", clinicDate(new Date(appointment.dateTime)))
             ).catch((err: unknown) => logger.error("Failed to send cancellation email", err, { appointmentId: appointment.id }));
+        }
+
+        if (status === "CANCELLED" && session.user.role !== "ADMIN") {
+            notifyClinicOfChange(
+                appointment,
+                `Cancelled: ${clinicDate(appointment.dateTime)} ${clinicTime(appointment.dateTime)}`,
+            );
         }
 
         return NextResponse.json({ success: true, appointment: updated });

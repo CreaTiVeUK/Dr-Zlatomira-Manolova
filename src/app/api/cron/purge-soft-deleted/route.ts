@@ -21,7 +21,7 @@ const PURGE_AFTER_DAYS = 30;
 export async function GET(request: NextRequest) {
     // Fail-closed when the secret isn't configured
     if (!env.CRON_SECRET) {
-        console.error("[purge-soft-deleted] CRON_SECRET not set — refusing to run");
+        console.error("[purge-soft-deleted] CRON_SECRET not set - refusing to run");
         return NextResponse.json({ error: "Cron not configured" }, { status: 503 });
     }
 
@@ -49,6 +49,9 @@ export async function GET(request: NextRequest) {
                 filesDeleted++;
             } catch (err) {
                 console.error(`[purge-soft-deleted] Failed to delete ${doc.fileUrl}:`, err);
+                // Keep the row: it is the only pointer to the file, so next
+                // week's run can retry. Deleting it would orphan the file forever.
+                continue;
             }
 
             try {

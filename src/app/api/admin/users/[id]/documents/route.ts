@@ -3,12 +3,13 @@ import { prisma } from "@/lib/prisma";
 import { saveEncryptedFile, FileValidationError } from "@/lib/storage";
 import { createAuditLog, AuditAction } from "@/lib/audit";
 import { NextResponse } from "next/server";
+import { clientIp } from "@/lib/client-ip";
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
     // Use getSession() — consistent with all other routes; respects inactivity
     // timeout and blocklist checks enforced by the proxy middleware.
     const session = await getSession();
-    const ip = (req as { headers: { get: (k: string) => string | null } }).headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
 
     if (!session?.user || session.user.role !== "ADMIN") {
         return NextResponse.json({ error: "Unauthorized: Admins only" }, { status: 403 });
@@ -63,7 +64,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
 
 export async function DELETE(req: Request, { params }: { params: Promise<{ id: string }> }) {
     const session = await getSession();
-    const ip = (req as { headers: { get: (k: string) => string | null } }).headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
 
     if (!session?.user || session.user.role !== "ADMIN") {
         return NextResponse.json({ error: "Unauthorized: Admins only" }, { status: 403 });

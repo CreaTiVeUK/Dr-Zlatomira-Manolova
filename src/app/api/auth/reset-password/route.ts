@@ -14,19 +14,19 @@ import { hash } from "bcryptjs";
 import { z } from "zod";
 import { rateLimit } from "@/lib/rate-limit";
 import { emailRateLimitKey } from "@/lib/rate-limit-key";
-import { sanitizeString } from "@/lib/sanitize";
 import { createAuditLog, AuditAction } from "@/lib/audit";
 import { checkPasswordStrength } from "@/lib/password-strength";
 import { revokeAllUserSessions } from "@/lib/session-blocklist";
+import { clientIp } from "@/lib/client-ip";
 
 const schema = z.object({
     token: z.string().min(1),
-    email: z.string().email().transform((v) => sanitizeString(v).toLowerCase()),
+    email: z.string().email().toLowerCase(),
     password: z.string().min(1).max(128),
 });
 
 export async function POST(request: NextRequest) {
-    const ip = request.headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(request);
     const ipLimiter = await rateLimit(`reset:ip:${ip}`, 5, 60_000);
 
     if (!ipLimiter.success) {

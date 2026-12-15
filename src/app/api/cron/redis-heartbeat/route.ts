@@ -27,7 +27,7 @@ const TTL_SECONDS = 8 * 24 * 60 * 60;
 
 export async function GET(request: NextRequest) {
     if (!env.CRON_SECRET) {
-        console.error("[redis-heartbeat] CRON_SECRET not set — refusing to run");
+        console.error("[redis-heartbeat] CRON_SECRET not set - refusing to run");
         return NextResponse.json({ error: "Cron not configured" }, { status: 503 });
     }
     if (request.headers.get("authorization") !== `Bearer ${env.CRON_SECRET}`) {
@@ -48,10 +48,10 @@ export async function GET(request: NextRequest) {
         const now = new Date().toISOString();
         const previous = await redis.get<string>(KEY);
         await redis.set(KEY, now, { ex: TTL_SECONDS });
-        console.log(`[redis-heartbeat] ok — previous run ${previous ?? "none"}`);
+        console.log(`[redis-heartbeat] ok - previous run ${previous ?? "none"}`);
         return NextResponse.json({ ok: true, at: now, previous });
     } catch (err) {
-        console.error("[redis-heartbeat] FAILED — Upstash unreachable:", err);
+        console.error("[redis-heartbeat] FAILED - Upstash unreachable:", err);
         return NextResponse.json({ ok: false, error: "redis_unreachable" }, { status: 500 });
     }
 }

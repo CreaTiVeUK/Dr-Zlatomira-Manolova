@@ -21,7 +21,7 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
     if (!env.CRON_SECRET) {
-        console.error("[send-reminders] CRON_SECRET not set — refusing to run");
+        console.error("[send-reminders] CRON_SECRET not set - refusing to run");
         return NextResponse.json({ error: "Cron not configured" }, { status: 503 });
     }
 

@@ -7,12 +7,13 @@ import { createAuditLog, AuditAction } from "@/lib/audit";
 import { logger } from "@/lib/logger";
 import { NextResponse } from "next/server";
 import { toFile } from "openai";
+import { clientIp } from "@/lib/client-ip";
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
     // Use getSession() — consistent with all other routes; respects inactivity
     // timeout and blocklist checks enforced by the proxy middleware.
     const session = await getSession();
-    const ip = (req as { headers: { get: (k: string) => string | null } }).headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
 
     if (!session?.user || session.user.role !== "ADMIN") {
         return NextResponse.json({ error: "Unauthorized: Admins only" }, { status: 403 });

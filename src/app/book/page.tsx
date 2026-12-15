@@ -19,10 +19,10 @@ export async function generateMetadata(): Promise<Metadata> {
         description: dict.bookPage.metaDescription,
         alternates: { canonical: `${getSiteUrl()}/book` },
         openGraph: {
-            title: `${dict.bookPage.metaTitle} — Д-р Манолова-Пенева`,
+            title: `${dict.bookPage.metaTitle} - Д-р Манолова-Пенева`,
             description: dict.bookPage.metaDescription,
             locale: "bg_BG",
-            images: [{ url: "/og-default.jpg", width: 1448, height: 758, alt: "Д-р Манолова-Пенева — педиатър Пловдив" }],
+            images: [{ url: "/og-default.jpg", width: 1448, height: 758, alt: "Д-р Манолова-Пенева - педиатър Пловдив" }],
         },
     };
 }

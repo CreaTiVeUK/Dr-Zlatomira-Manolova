@@ -8,14 +8,14 @@ import CallBookPrompt from "@/components/CallBookPrompt";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
-    title: { absolute: "Д-р Златомира Манолова-Пенева — педиатър в Пловдив" },
-    description: "Д-р Златомира Манолова-Пенева — педиатър в Пловдив. Специалност по педиатрия (2023), началник на Второ педиатрично отделение в МБАЛ Пазарджик. Грижа за новородени и профилактични прегледи.",
+    title: { absolute: "Д-р Златомира Манолова-Пенева - педиатър в Пловдив" },
+    description: "Д-р Златомира Манолова-Пенева - педиатър в Пловдив. Специалност по педиатрия (2023), началник на Второ педиатрично отделение в МБАЛ Пазарджик. Грижа за новородени и профилактични прегледи.",
     alternates: { canonical: `${getSiteUrl()}/about` },
     openGraph: {
-      title: "Д-р Златомира Манолова-Пенева — Педиатър Пловдив",
+      title: "Д-р Златомира Манолова-Пенева - Педиатър Пловдив",
       description: "Биография, квалификации и опит на д-р Манолова-Пенева, детски лекар в Пловдив.",
       locale: "bg_BG",
-      images: [{ url: "/dr_manolova.jpg", width: 802, height: 1000, alt: "Д-р Златомира Манолова-Пенева — Педиатър Пловдив" }],
+      images: [{ url: "/dr_manolova.jpg", width: 802, height: 1000, alt: "Д-р Златомира Манолова-Пенева - Педиатър Пловдив" }],
     },
   };
 }
@@ -48,7 +48,7 @@ export default async function AboutPage() {
     {
       title: lang === "bg"
         ? "Педиатрията не се побира в учебници, тя се живее"
-        : "Paediatrics cannot fit in textbooks — it is lived",
+        : "Paediatrics cannot fit in textbooks - it is lived",
       outlet: "Педиатрия плюс • 2025",
       href: "https://pediatria-bg.eu/д-р-златомира-манолова-пенева-педиа/",
     },

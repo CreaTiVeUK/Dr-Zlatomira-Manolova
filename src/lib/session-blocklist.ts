@@ -70,7 +70,7 @@ function warnIfMemoryFallback(): void {
         warnedAboutRedis = true;
         console.warn(
             "[SESSION BLOCKLIST] UPSTASH_REDIS_REST_URL/TOKEN not set. " +
-            "Using in-memory revocation — logout/revocation will NOT work " +
+            "Using in-memory revocation - logout/revocation will NOT work " +
             "across instances or restarts."
         );
     }

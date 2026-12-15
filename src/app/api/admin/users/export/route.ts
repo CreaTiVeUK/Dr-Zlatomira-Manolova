@@ -10,17 +10,10 @@ import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { tryDecrypt } from "@/lib/encryption";
 import { AuditAction, createAuditLog } from "@/lib/audit";
+import { clientIp } from "@/lib/client-ip";
+import { csvEscape } from "@/lib/csv";
 
 export const dynamic = "force-dynamic";
-
-function csvEscape(value: unknown): string {
-    if (value === null || value === undefined) return "";
-    const str = String(value);
-    if (/[",\n\r]/.test(str)) {
-        return `"${str.replace(/"/g, '""')}"`;
-    }
-    return str;
-}
 
 export async function GET(req: Request) {
     const session = await getSession();
@@ -28,7 +21,7 @@ export async function GET(req: Request) {
         return NextResponse.json({ error: "Unauthorized: Admins only" }, { status: 403 });
     }
 
-    const ip = req.headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
 
     const users = await prisma.user.findMany({
         where: { role: "PATIENT" },

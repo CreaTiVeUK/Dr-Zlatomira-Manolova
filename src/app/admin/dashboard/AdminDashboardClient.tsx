@@ -1033,7 +1033,7 @@ export default function AdminDashboardClient({
                     .admin-patient-grid {
                         grid-template-columns: 1fr;
                     }
-                    /* metric cards are compact — two-up still reads well on
+                    /* metric cards are compact - two-up still reads well on
                        tablets and large phones */
                     .admin-dashboard-metrics {
                         grid-template-columns: repeat(2, minmax(0, 1fr));

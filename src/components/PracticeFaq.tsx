@@ -1,14 +1,11 @@
+import Image from "next/image";
 import { ChevronDown } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/en";
-import { PRIVATE_PRICE, isFilled } from "@/lib/practice";
 
-export function practiceFaqItems(dict: Dictionary): { q: string; a: string }[] {
-    const price = isFilled(PRIVATE_PRICE)
-        ? dict.faq.priceA.replace("%s", PRIVATE_PRICE)
-        : dict.faq.priceUnknown;
+export function practiceFaqItems(dict: Dictionary): { q: string; a: string; nzok?: boolean }[] {
     return [
-        { q: dict.faq.nzokQ, a: dict.practice.nzokNote },
-        { q: dict.faq.priceQ, a: price },
+        { q: dict.faq.nzokQ, a: dict.practice.nzokNote, nzok: true },
+        { q: dict.faq.priceQ, a: dict.faq.priceA },
         { q: dict.faq.sameDayQ, a: dict.faq.sameDayA },
         { q: dict.faq.bringQ, a: dict.faq.bringA },
         { q: dict.faq.daysQ, a: dict.faq.daysA },
@@ -59,7 +56,11 @@ export default function PracticeFaq({
                 {items.map((item) => (
                     <details key={item.q} className="faq-accordion__item">
                         <summary>
-                            <span>{item.q}</span>
+                            <span className="faq-accordion__q">
+                                {/* Decorative: the question already names НЗОК. */}
+                                {item.nzok ? <Image src="/nzok-logo.svg" alt="" width={22} height={25} className="nzok-logo" /> : null}
+                                {item.q}
+                            </span>
                             <ChevronDown size={20} aria-hidden="true" className="faq-accordion__icon" />
                         </summary>
                         <div className="faq-accordion__answer">

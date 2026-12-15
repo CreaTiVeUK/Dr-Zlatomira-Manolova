@@ -13,6 +13,7 @@ import { tryDecrypt } from "@/lib/encryption";
 import { rateLimit } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
 import { createAuditLog, AuditAction } from "@/lib/audit";
+import { clientIp } from "@/lib/client-ip";
 
 export async function GET(req: Request) {
     const session = await getSession();
@@ -32,7 +33,7 @@ export async function GET(req: Request) {
         );
     }
 
-    const ip = (req as { headers: { get: (k: string) => string | null } }).headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
 
     try {
         const userId = session.user.id;

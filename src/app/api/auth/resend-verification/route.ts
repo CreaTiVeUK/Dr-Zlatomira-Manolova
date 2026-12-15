@@ -11,11 +11,11 @@ import { prisma } from "@/lib/prisma";
 import { randomBytes } from "crypto";
 import { z } from "zod";
 import { rateLimit } from "@/lib/rate-limit";
-import { sanitizeString } from "@/lib/sanitize";
 import { sendEmail, getBaseUrl, EMAIL_TEMPLATES } from "@/lib/email";
+import { clientIp } from "@/lib/client-ip";
 
 const schema = z.object({
-    email: z.string().email().transform((v) => sanitizeString(v).toLowerCase()),
+    email: z.string().email().toLowerCase(),
 });
 
 const GENERIC_RESPONSE = NextResponse.json(
@@ -24,8 +24,8 @@ const GENERIC_RESPONSE = NextResponse.json(
 );
 
 export async function POST(request: NextRequest) {
-    const ip = request.headers.get("x-forwarded-for") ?? "unknown";
-    const limiter = await rateLimit(ip, 3, 60_000); // 3 per minute — tighter than register
+    const ip = clientIp(request);
+    const limiter = await rateLimit(`resend:${ip}`, 3, 60_000); // 3 per minute — tighter than register
 
     if (!limiter.success) {
         return NextResponse.json({ error: "Too many requests. Please wait a moment." }, { status: 429 });

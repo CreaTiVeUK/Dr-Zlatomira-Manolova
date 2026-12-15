@@ -48,7 +48,7 @@ export default async function TermsPage() {
         ],
         sections: {
           agreementTitle: "1. Agreement to Terms",
-          agreementText1: "These Terms of Use form a legally binding agreement between you and Dr. Zlatomira Manolova-Peneva — Paediatric Practice regarding access to this website and its related services.",
+          agreementText1: "These Terms of Use form a legally binding agreement between you and Dr. Zlatomira Manolova-Peneva - Paediatric Practice regarding access to this website and its related services.",
           agreementText2: "By accessing the site, you confirm that you have read, understood, and agree to these terms. If you do not agree, you must stop using the site immediately.",
           medicalTitle: "2. Medical Disclaimer",
           medicalText1: "The site provides information about pediatric services and supports appointment booking. Its content is informational only and does not replace professional medical advice, diagnosis, or treatment.",

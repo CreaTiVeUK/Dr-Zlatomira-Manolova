@@ -16,6 +16,7 @@ import { prisma } from "@/lib/prisma";
 import { encrypt } from "@/lib/encryption";
 import { buildOtpAuthUrl, generateSecret } from "@/lib/totp";
 import { createAuditLog, AuditAction } from "@/lib/audit";
+import { clientIp } from "@/lib/client-ip";
 
 export async function POST(req: Request) {
     const session = await getSession();
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const ip = req.headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
 
     const user = await prisma.user.findUnique({
         where: { id: session.user.id },

@@ -29,6 +29,7 @@ import { NextResponse } from "next/server";
 import { AuditAction } from "@/lib/audit";
 import { revokeAllUserSessions } from "@/lib/session-blocklist";
 import { deleteStoredFile } from "@/lib/storage";
+import { clientIp } from "@/lib/client-ip";
 
 export async function DELETE(req: Request) {
     const session = await getSession();
@@ -37,7 +38,7 @@ export async function DELETE(req: Request) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const ip = (req as { headers: { get: (k: string) => string | null } }).headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
     const userId = session.user.id;
 
     try {
@@ -54,7 +55,7 @@ export async function DELETE(req: Request) {
                 data: {
                     userId,
                     action: AuditAction.ACCOUNT_DELETE,
-                    details: "User requested account deletion — record anonymised",
+                    details: "User requested account deletion - record anonymised",
                     ip,
                 },
             });

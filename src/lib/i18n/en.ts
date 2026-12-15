@@ -45,7 +45,7 @@ export const en = {
         desc: "Providing expert and compassionate pediatric care for children of all ages. Based in Plovdiv.",
         links: "QUICK LINKS",
         location: "LOCATION",
-        medicalCenter: "Dr. Zlatomira Manolova-Peneva — Paediatric Practice",
+        medicalCenter: "Dr. Zlatomira Manolova-Peneva - Paediatric Practice",
         addressMain: "A11, Zahari Zograf Neighbourhood, Trakiya, 4000 Plovdiv, Bulgaria",
         phone: "088 555 7110",
         hours: "OPENING HOURS",
@@ -61,14 +61,26 @@ export const en = {
         hero: {
             // The page's only H1 — keep "Plovdiv" in it (local SEO).
             title: "Children's doctor in Trakiya, Plovdiv",
-            subtitle: "Dr. Zlatomira Manolova-Peneva — paediatrician and head of a children's hospital department. Check-ups for babies and children aged 0 to 18.",
+            subtitle: "Dr. Zlatomira Manolova-Peneva - paediatrician and head of a children's hospital department. Check-ups for babies and children aged 0 to 18.",
             bookBtn: "Book an appointment",
             cards: {
                 ratingSource: "on Superdoc",
                 nzok: "We work with the NHIF (НЗОК)",
-                nzokSub: "Visits with a GP referral",
+                nzokSub: "With a code 17 referral from your GP",
                 location: "Trakiya, Plovdiv",
             },
+        },
+        // Rapid tests at the practice, from the owner's flyer (2026-12-15).
+        tests: {
+            eyebrow: "Tests at the practice",
+            title: "Runny nose, cough, fever?",
+            lead: "Rapid tests done at the practice, to support a quick diagnosis and a timely assessment by the doctor.",
+            items: [
+                { title: "Rapid combined 9-in-1 test", text: "For respiratory infections." },
+                { title: "Rapid scarlet fever test", text: "When scarlet fever is suspected." },
+            ],
+            note: "The result is assessed together with the symptoms and the examination.",
+            cta: "For information and appointments:",
         },
         trust: {
             // Superdoc figures, owner-confirmed 2026-12-15. Update both
@@ -109,7 +121,7 @@ export const en = {
             role: "Head of Second Pediatric Department, MHAT Pazardzhik",
             bio1: "Dr. Zlatomira Manolova-Peneva graduated from the Medical University of Plovdiv in 2018 and acquired a specialty in pediatrics in 2023. From the very start, she has believed that \"Pediatrics doesn't fit in textbooks, it is lived!\".",
             bio2: "Her professional path includes the Intensive Care Sector of the Second Pediatric Department at MHAT Pazardzhik and the Pediatric Clinic of UMHAT 'St. George' Plovdiv, where she gained invaluable experience in emergency and intensive pediatric care.",
-            bio3: "In 2025, Dr. Manolova-Peneva won an open competitive appointment to become Head of the Second Pediatric Department at MHAT Pazardzhik. Her vision includes fully renovating the environment for young patients — an initiative that began with the transformation of the ward by young artists, to turn children's tears into smiles.",
+            bio3: "In 2025, Dr. Manolova-Peneva won an open competitive appointment to become Head of the Second Pediatric Department at MHAT Pazardzhik. Her vision includes fully renovating the environment for young patients - an initiative that began with the transformation of the ward by young artists, to turn children's tears into smiles.",
             bio4: "She is a holder of the prestigious \"You are our future\" (2023) nomination from the Bulgarian Medical Association. Dr. Manolova-Peneva views medicine not just as a profession, but as a cause, driven by the belief that every child deserves not just treatment, but understanding and warmth.",
             qualifications: "QUALIFICATIONS & HONORS",
             qualList: ["• Member of the Bulgarian Medical Association and the Bulgarian Paediatric Association", "• 'You are our future 2023' nomination (BMA)", "• Participation in national congresses and seminars in the specialty", "• ALS (Advanced Life Support) course", "• Certificate - Fundamentals of Ultrasound Diagnostics, Level I", "• Certificate - Abdominal Ultrasound Diagnostics, Level II"],
@@ -124,7 +136,7 @@ export const en = {
             bioBtn: "Read Full Interview",
             imageAlt: "Dr. Manolova-Peneva with patient"
         },
-        heroImageAlt: "The practice waiting room — tree wall, bench and children's artwork",
+        heroImageAlt: "The practice waiting room - tree wall, bench and children's artwork",
     },
     // Shared by every call/book button: header, sticky bar, hero, prompts, footer.
     practice: {
@@ -136,10 +148,9 @@ export const en = {
         hoursLabel: "Opening hours",
         // Hand-mirrored from CLINIC_SCHEDULE (src/lib/clinic-hours.ts).
         hoursShort: "Tue 14–18 · Thu 9–18 · Sat 9–14",
-        otherDays: "Other days — please call.",
+        otherDays: "Other days - please call.",
         nzokShort: "We work with the NHIF (НЗОК)",
-        // TODO(owner): {{NZOK_NOTE}} — confirm the referral rules. This is the suggested default.
-        nzokNote: "We work with the NHIF (НЗОК) — bring a referral (form No. 3) from your GP.",
+        nzokNote: "We work with the NHIF (НЗОК) - bring a code 17 referral from your GP.",
         addressLabel: "Address",
         directions: "Get directions",
         newTab: "opens in a new tab",
@@ -161,7 +172,7 @@ export const en = {
         infoTitle: "Before your visit",
         nzokLabel: "NHIF (НЗОК)",
         priceLabel: "Visit without a referral",
-        priceUnknown: "Call us for the current price.",
+        priceLines: ["First visit: €35", "Follow-up visit (same issue): €20"],
     },
     // "Prices & NHIF" accordion: home page, /book and /contact.
     faq: {
@@ -169,12 +180,10 @@ export const en = {
         subtitle: "Quick answers to what parents ask most before a visit.",
         nzokQ: "Do you work with the NHIF (НЗОК)?",
         priceQ: "How much is a visit without a referral?",
-        // %s is replaced with PRIVATE_PRICE from src/lib/practice.ts.
-        priceA: "A visit without a referral costs %s.",
-        priceUnknown: "Call us on 088 555 7110 and we'll tell you the current price.",
+        priceA: "A first visit costs €35. A follow-up visit for the same issue costs €20.",
         sameDayQ: "Can I come in the same day with a sick child?",
         // TODO(owner): confirm the same-day policy. This is the suggested answer.
-        sameDayA: "Call us — whenever possible, we'll see you the same day.",
+        sameDayA: "Call us - whenever possible, we'll see you the same day.",
         bringQ: "What should I bring?",
         bringA: "Your child's health booklet / immunisation passport, a referral (for an NHIF visit), and any previous test results.",
         daysQ: "Which days are you open?",
@@ -206,7 +215,7 @@ export const en = {
         title: "Book an Appointment",
         subtitle: "Contact Dr. Manolova-Peneva for expert pediatric care and clinical diagnostics.",
         clinics: "Location",
-        medicalCenter: "Dr. Zlatomira Manolova-Peneva — Paediatric Practice",
+        medicalCenter: "Dr. Zlatomira Manolova-Peneva - Paediatric Practice",
         addressMain: "A11, Zahari Zograf Neighbourhood, Trakiya, 4000 Plovdiv, Bulgaria",
         tel: "Tel",
         email: "Email"
@@ -241,10 +250,10 @@ export const en = {
         faq: {
             title: "FREQUENTLY ASKED QUESTIONS",
             items: [
-                { q: "How do I book an urgent appointment?", a: "Call the practice on 088 555 7110 — if your child is unwell, we'll tell you what to do next. You can also book online through Superdoc." },
+                { q: "How do I book an urgent appointment?", a: "Call the practice on 088 555 7110 - if your child is unwell, we'll tell you what to do next. You can also book online through Superdoc." },
                 { q: "Do you work with private health insurance?", a: "We issue an invoice for the consultation, which you can submit to your health insurer for reimbursement." },
                 { q: "Do you offer video consultations?", a: "No. For follow-up questions after a visit, registered patients can message Dr. Manolova-Peneva through the secure messages in their account on this site." },
-                { q: "What age range do you accept?", a: "Dr. Manolova-Peneva sees children from age 0 to 18 — from newborns through to teenagers." },
+                { q: "What age range do you accept?", a: "Dr. Manolova-Peneva sees children from age 0 to 18 - from newborns through to teenagers." },
                 { q: "How do I prepare my child for their first appointment?", a: "Please bring your child's medical records and a form of ID. For infants, a favourite toy can help keep them calm." },
                 { q: "What should I do if my baby under 3 months has a fever?", a: "Any temperature above 38°C in a baby under 3 months requires immediate medical assessment. Call the clinic directly or contact emergency services (112)." },
                 { q: "Do you provide vaccinations on the national immunisation schedule?", a: "Vaccinations are administered by the child's general practitioner (GP). I can advise and give guidance on immunisations, but I do not carry out the vaccination itself." },
@@ -524,7 +533,7 @@ export const en = {
                 revenue12m: "Revenue (12m)",
             },
             charts: {
-                monthlyTitle: "Visits & revenue — last 12 months",
+                monthlyTitle: "Visits & revenue - last 12 months",
                 visits: "Visits",
                 revenue: "Revenue",
                 dowTitle: "Visits by day of week",

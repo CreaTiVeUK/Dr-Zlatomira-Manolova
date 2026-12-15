@@ -14,14 +14,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { z } from "zod";
 import { rateLimit } from "@/lib/rate-limit";
-import { sanitizeString } from "@/lib/sanitize";
+import { clientIp } from "@/lib/client-ip";
 
 const schema = z.object({
-    email: z.string().email().transform((v) => sanitizeString(v).toLowerCase()),
+    email: z.string().email().toLowerCase(),
 });
 
 export async function POST(request: NextRequest) {
-    const ip = request.headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(request);
     const limiter = await rateLimit(`lockout:${ip}`, 10, 60_000);
     if (!limiter.success) {
         return NextResponse.json({ locked: false }, { status: 429 });

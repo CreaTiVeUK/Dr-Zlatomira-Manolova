@@ -1,7 +1,7 @@
-import { Clock, ExternalLink, MapPin, ShieldCheck, Wallet } from "lucide-react";
+import Image from "next/image";
+import { Clock, ExternalLink, MapPin, Wallet } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/en";
 import { DIRECTIONS_URL } from "@/lib/google-business";
-import { PRIVATE_PRICE, isFilled } from "@/lib/practice";
 
 /**
  * НЗОК note, price, address with directions, and opening hours: what a
@@ -16,15 +16,13 @@ export default function PracticeInfo({
     location: string;
     title?: string;
 }) {
-    const price = isFilled(PRIVATE_PRICE) ? PRIVATE_PRICE : dict.bookPage.priceUnknown;
-
     return (
         <section className="practice-info" aria-labelledby={`practice-info-${location}`} data-track-location={location}>
             <h2 id={`practice-info-${location}`}>{title ?? dict.bookPage.infoTitle}</h2>
             <dl className="practice-info__grid">
                 <div className="practice-info__item">
                     <dt>
-                        <ShieldCheck size={18} aria-hidden="true" />
+                        <Image src="/nzok-logo.svg" alt="" width={18} height={20} className="nzok-logo" />
                         {dict.bookPage.nzokLabel}
                     </dt>
                     <dd>{dict.practice.nzokNote}</dd>
@@ -34,7 +32,11 @@ export default function PracticeInfo({
                         <Wallet size={18} aria-hidden="true" />
                         {dict.bookPage.priceLabel}
                     </dt>
-                    <dd>{price}</dd>
+                    <dd>
+                        {dict.bookPage.priceLines.map((line) => (
+                            <span key={line} className="practice-info__line">{line}</span>
+                        ))}
+                    </dd>
                 </div>
                 <div className="practice-info__item">
                     <dt>

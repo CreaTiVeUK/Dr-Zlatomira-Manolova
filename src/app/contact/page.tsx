@@ -12,10 +12,10 @@ export async function generateMetadata(): Promise<Metadata> {
     description: "Свържете се с д-р Манолова-Пенева в Пловдив. Адрес: А11, кв. „Захари Зограф“, ж.к. Тракия. Тел: 088 555 7110. Приемни дни вторник, четвъртък и събота. Работим с НЗОК.",
     alternates: { canonical: `${getSiteUrl()}/contact` },
     openGraph: {
-      title: "Контакти — Педиатър Пловдив Д-р Манолова-Пенева",
+      title: "Контакти - Педиатър Пловдив Д-р Манолова-Пенева",
       description: "Адрес, телефон и приемни дни на педиатъра в Пловдив.",
       locale: "bg_BG",
-      images: [{ url: "/og-default.jpg", width: 1448, height: 758, alt: "АИПСМП Д-р Манолова-Пенева — Пловдив" }],
+      images: [{ url: "/og-default.jpg", width: 1448, height: 758, alt: "АИПСМП Д-р Манолова-Пенева - Пловдив" }],
     },
   };
 }
@@ -52,10 +52,10 @@ export default async function ContactPage() {
                 covered, step-free approach — what a parent looks for on arrival. */}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "1rem" }}>
               <figure style={{ position: "relative", margin: 0, aspectRatio: "3 / 4", borderRadius: "20px", overflow: "hidden" }}>
-                <Image src="/photo-entrance.jpg" alt={lang === "bg" ? "Входът на кабинета — витрина с името на д-р Манолова-Пенева" : "Practice entrance — frosted door with Dr. Manolova-Peneva's name"} fill sizes="(max-width: 860px) 50vw, 410px" style={{ objectFit: "cover" }} />
+                <Image src="/photo-entrance.jpg" alt={lang === "bg" ? "Входът на кабинета - витрина с името на д-р Манолова-Пенева" : "Practice entrance - frosted door with Dr. Manolova-Peneva's name"} fill sizes="(max-width: 860px) 50vw, 410px" style={{ objectFit: "cover" }} />
               </figure>
               <figure style={{ position: "relative", margin: 0, aspectRatio: "3 / 4", borderRadius: "20px", overflow: "hidden" }}>
-                <Image src="/photo-access.jpg" alt={lang === "bg" ? "Достъп до кабинета — навес и равен вход без стъпала" : "Access to the practice — covered, step-free entrance"} fill sizes="(max-width: 860px) 50vw, 410px" style={{ objectFit: "cover" }} />
+                <Image src="/photo-access.jpg" alt={lang === "bg" ? "Достъп до кабинета - навес и равен вход без стъпала" : "Access to the practice - covered, step-free entrance"} fill sizes="(max-width: 860px) 50vw, 410px" style={{ objectFit: "cover" }} />
               </figure>
             </div>
 

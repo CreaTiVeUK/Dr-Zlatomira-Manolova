@@ -6,6 +6,7 @@ import { saveEncryptedFile, FileValidationError } from "@/lib/storage";
 import { AuditAction, createAuditLog } from "@/lib/audit";
 import { rateLimit } from "@/lib/rate-limit";
 import { NextResponse } from "next/server";
+import { clientIp } from "@/lib/client-ip";
 
 export async function GET() {
     const session = await getSession();
@@ -47,7 +48,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const ip = req.headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
     const limiter = await rateLimit(`docs:upload:${session.user.id}`, 10, 60 * 60_000);
     if (!limiter.success) {
         return NextResponse.json({ error: "Too many uploads. Please try again later." }, { status: 429 });
@@ -99,7 +100,7 @@ export async function DELETE(req: Request) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const ip = req.headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
     const { searchParams } = new URL(req.url);
     const docId = searchParams.get("id");
     if (!docId) {

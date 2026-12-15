@@ -48,7 +48,7 @@ export function redisCircuitOpen(): boolean {
 
 function recordSuccess(): void {
     if (consecutiveFailures > 0 || circuitOpenUntil !== 0) {
-        console.warn("[REDIS] recovered — resuming distributed rate limiting and revocation");
+        console.warn("[REDIS] recovered - resuming distributed rate limiting and revocation");
     }
     consecutiveFailures = 0;
     circuitOpenUntil = 0;
@@ -62,7 +62,7 @@ function recordFailure(label: string, err: unknown): void {
         // path runs on every request and would otherwise flood the log.
         console.error(
             `[REDIS] circuit OPEN after ${consecutiveFailures} consecutive failures (${label}). ` +
-            `Falling back to per-instance stores for ${CIRCUIT_COOLDOWN_MS / 1000}s — ` +
+            `Falling back to per-instance stores for ${CIRCUIT_COOLDOWN_MS / 1000}s - ` +
             "rate limits are no longer distributed and session revocation cannot see other instances.",
             err
         );

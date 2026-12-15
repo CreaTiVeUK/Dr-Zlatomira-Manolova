@@ -48,7 +48,7 @@ export function encrypt(text: string): string {
 const ENCRYPTED_FORMAT = /^[0-9a-f]{24}:[0-9a-f]+:[0-9a-f]{32}$/i;
 
 export class DecryptionError extends Error {
-    constructor(message = "Decryption failed — wrong key or corrupted ciphertext") {
+    constructor(message = "Decryption failed - wrong key or corrupted ciphertext") {
         super(message);
         this.name = "DecryptionError";
     }

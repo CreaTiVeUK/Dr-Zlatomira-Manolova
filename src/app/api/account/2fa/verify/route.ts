@@ -15,6 +15,7 @@ import { decrypt, encrypt } from "@/lib/encryption";
 import { generateBackupCodes, verifyCodeWithCounter } from "@/lib/totp";
 import { claimOnce } from "@/lib/session-blocklist";
 import { createAuditLog, AuditAction } from "@/lib/audit";
+import { clientIp } from "@/lib/client-ip";
 
 const schema = z.object({
     code: z.string().trim(),
@@ -26,7 +27,7 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const ip = req.headers.get("x-forwarded-for") ?? "unknown";
+    const ip = clientIp(req);
 
     const body = await req.json().catch(() => null);
     const parsed = schema.safeParse(body);
