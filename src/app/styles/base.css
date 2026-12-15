@@ -15,8 +15,8 @@ body {
   min-height: 100vh;
   font-family: var(--font-main);
   background:
-    radial-gradient(circle at top left, rgba(59, 130, 246, 0.08), transparent 25%),
-    radial-gradient(circle at top right, rgba(15, 76, 129, 0.08), transparent 25%),
+    radial-gradient(circle at top left, rgba(251, 146, 60, 0.07), transparent 25%),
+    radial-gradient(circle at top right, rgba(15, 76, 129, 0.05), transparent 25%),
     linear-gradient(180deg, var(--surface-page), var(--surface-page-alt));
   color: var(--text-charcoal);
   line-height: 1.65;
@@ -229,13 +229,14 @@ main.site-main {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary-teal), var(--accent-blue));
+  background: var(--btn-primary-bg);
   color: white;
-  box-shadow: 0 18px 36px rgba(15, 76, 129, 0.18);
+  box-shadow: 0 14px 30px rgba(15, 76, 129, 0.16);
 }
 
 .btn-primary:hover:not(:disabled) {
-  box-shadow: 0 22px 46px rgba(15, 76, 129, 0.24);
+  background: var(--btn-primary-hover);
+  box-shadow: 0 18px 38px rgba(15, 76, 129, 0.22);
 }
 
 .btn-outline {
@@ -286,14 +287,6 @@ main.site-main {
 
 .section-title::after {
   display: none;
-}
-
-
-
-.hero-subtitle {
-  font-size: clamp(1.05rem, 2.5vw, 1.35rem);
-  line-height: 1.75;
-  max-width: 62ch;
 }
 
 .page-shell {
@@ -723,7 +716,6 @@ textarea.input-focus {
 .hover-text-primary:hover {
   color: var(--primary-teal);
 }
-
 
 /* Screen-reader-only text: present for assistive tech, invisible on screen. */
 .sr-only {

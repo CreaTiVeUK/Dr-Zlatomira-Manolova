@@ -17,7 +17,9 @@ import { CONSENT_EVENT, hasAnalyticsConsent } from "@/lib/consent";
 
 /** Signed-in areas: nothing there is useful for SEO measurement, and their
  *  URLs can identify a patient. Never reported. */
-const PRIVATE_PREFIXES = ["/admin", "/profile", "/my-appointments", "/messages", "/book", "/auth"];
+// "/book/" (with the slash): the public /book page is measured; the
+// signed-in calendar (/book/online) and its confirmation are not.
+const PRIVATE_PREFIXES = ["/admin", "/profile", "/my-appointments", "/messages", "/book/", "/auth"];
 
 function beforeSend(event: BeforeSendEvent): BeforeSendEvent | null {
     const url = new URL(event.url);

@@ -46,10 +46,8 @@ export const en = {
         links: "QUICK LINKS",
         location: "LOCATION",
         medicalCenter: "Dr. Zlatomira Manolova-Peneva — Paediatric Practice",
-        partnerHospital: "MHAT Pazardzhik",
         addressMain: "A11, Zahari Zograf Neighbourhood, Trakiya, 4000 Plovdiv, Bulgaria",
-        addressSecond: "Pazardzhik, Bulgaria",
-        phone: "+359 88 5557110",
+        phone: "088 555 7110",
         hours: "OPENING HOURS",
         // Must match CLINIC_SCHEDULE in src/lib/clinic-hours.ts and the JSON-LD in layout.tsx.
         hoursDetails: {
@@ -61,17 +59,26 @@ export const en = {
     },
     home: {
         hero: {
-            title: "Elite Medical Care",
-            titleHighlight: "A Mission for Children.",
-            subtitle: "I see the youngest patients from the neonatal period and follow their health through infancy, childhood and adolescence. I diagnose and treat acute respiratory infections and other common childhood illnesses, and provide preventive check-ups, consultations and monitoring of the child's physical and neuro-psychological development.",
-            bookBtn: "Book Consultation",
-            servicesBtn: "View Services",
+            // The page's only H1 — keep "Plovdiv" in it (local SEO).
+            title: "Children's doctor in Trakiya, Plovdiv",
+            subtitle: "Dr. Zlatomira Manolova-Peneva — paediatrician and head of a children's hospital department. Check-ups for babies and children aged 0 to 18.",
+            bookBtn: "Book an appointment",
+            cards: {
+                ratingSource: "on Superdoc",
+                nzok: "We work with the NHIF (НЗОК)",
+                nzokSub: "Visits with a GP referral",
+                location: "Trakiya, Plovdiv",
+            },
         },
         trust: {
-            rating: "5.0/5",
-            reviewsCount: "14",
-            reviewsLabel: "VERIFIED REVIEWS",
-            partners: "PARTNERSHIP WITH LEADING CLINICS",
+            // Superdoc figures, owner-confirmed 2026-12-15. Update both
+            // dictionaries together when the profile's numbers change.
+            rating: "5/5",
+            reviewsCount: "32",
+            reviewsLabel: "reviews on Superdoc",
+            title: "What parents say",
+            fromReviews: "from %s reviews",
+            superdocCta: "Read all reviews on Superdoc",
             superdocTitle: "Patient reviews",
             superdocLink: "https://superdoc.bg/lekar/zlatomira-manolova",
             testimonials: [
@@ -88,12 +95,12 @@ export const en = {
             general: {
                 title: "General Pediatrics",
                 desc: "Expert management of acute childhood illnesses and routine health checks.",
-                btn: "VIEW SERVICE →"
+                btn: "View service →"
             },
             newborn: {
                 title: "Newborn Care",
                 desc: "Specialized support for newborn health, feeding issues, and early development screening.",
-                btn: "VIEW SERVICE →"
+                btn: "View service →"
             }
         },
         about: {
@@ -108,11 +115,70 @@ export const en = {
             qualList: ["• Member of the Bulgarian Medical Association and the Bulgarian Paediatric Association", "• 'You are our future 2023' nomination (BMA)", "• Participation in national congresses and seminars in the specialty", "• ALS (Advanced Life Support) course", "• Certificate - Fundamentals of Ultrasound Diagnostics, Level I", "• Certificate - Abdominal Ultrasound Diagnostics, Level II"],
             specialties: "EXPERTISE",
             specList: ["• Experience in paediatric intensive care and emergency conditions in children", "• Diagnosis and treatment of acute upper and lower respiratory tract illnesses", "• Preventive check-ups and monitoring of physical and neuro-psychological development"],
+            // Shown as credentials in the home-page About section. МБАЛ Пазарджик
+            // appears only here, as her role — never as a place to visit.
+            credentials: [
+                { title: "Heads a children's hospital department", text: "Head of the Second Paediatric Department, MHAT Pazardzhik" },
+                { title: "“You are our future” nomination", text: "Bulgarian Medical Association, 2023" },
+            ],
             bioBtn: "Read Full Interview",
             imageAlt: "Dr. Manolova-Peneva with patient"
         },
         heroImageAlt: "The practice waiting room — tree wall, bench and children's artwork",
-        partnerImageAlt: "Partner Hospital Logos"
+    },
+    // Shared by every call/book button: header, sticky bar, hero, prompts, footer.
+    practice: {
+        call: "Call",
+        callLong: "Call us",
+        callWithNumber: "Call: 088 555 7110",
+        book: "Book",
+        bookLong: "Book an appointment",
+        hoursLabel: "Opening hours",
+        // Hand-mirrored from CLINIC_SCHEDULE (src/lib/clinic-hours.ts).
+        hoursShort: "Tue 14–18 · Thu 9–18 · Sat 9–14",
+        otherDays: "Other days — please call.",
+        nzokShort: "We work with the NHIF (НЗОК)",
+        // TODO(owner): {{NZOK_NOTE}} — confirm the referral rules. This is the suggested default.
+        nzokNote: "We work with the NHIF (НЗОК) — bring a referral (form No. 3) from your GP.",
+        addressLabel: "Address",
+        directions: "Get directions",
+        newTab: "opens in a new tab",
+        promptTitle: "Have a question, or want an appointment?",
+        promptText: "Call us or book online, whichever is easier for you.",
+        quickActions: "Quick actions",
+    },
+    bookPage: {
+        metaTitle: "Book an appointment",
+        metaDescription: "Book a visit with Dr. Zlatomira Manolova-Peneva, paediatrician in Trakiya, Plovdiv: call 088 555 7110 or book online on Superdoc.",
+        eyebrow: "Book an appointment",
+        title: "Book a visit with Dr. Manolova-Peneva",
+        subtitle: "Choose whichever way is easier for you.",
+        callTitle: "Call us",
+        callSick: "If your child is unwell, call us and we'll tell you what to do next.",
+        superdocTitle: "Book on Superdoc",
+        superdocBtn: "Open Superdoc",
+        superdocNote: "Quick online booking, no sign-up needed here.",
+        infoTitle: "Before your visit",
+        nzokLabel: "NHIF (НЗОК)",
+        priceLabel: "Visit without a referral",
+        priceUnknown: "Call us for the current price.",
+    },
+    // "Prices & NHIF" accordion: home page, /book and /contact.
+    faq: {
+        title: "Prices & NHIF (НЗОК)",
+        subtitle: "Quick answers to what parents ask most before a visit.",
+        nzokQ: "Do you work with the NHIF (НЗОК)?",
+        priceQ: "How much is a visit without a referral?",
+        // %s is replaced with PRIVATE_PRICE from src/lib/practice.ts.
+        priceA: "A visit without a referral costs %s.",
+        priceUnknown: "Call us on 088 555 7110 and we'll tell you the current price.",
+        sameDayQ: "Can I come in the same day with a sick child?",
+        // TODO(owner): confirm the same-day policy. This is the suggested answer.
+        sameDayA: "Call us — whenever possible, we'll see you the same day.",
+        bringQ: "What should I bring?",
+        bringA: "Your child's health booklet / immunisation passport, a referral (for an NHIF visit), and any previous test results.",
+        daysQ: "Which days are you open?",
+        daysA: "Tuesday 14:00–18:00, Thursday 09:00–18:00 and Saturday 09:00–14:00. On other days, please call.",
     },
     booking: {
         title: "Online Booking",
@@ -175,7 +241,7 @@ export const en = {
         faq: {
             title: "FREQUENTLY ASKED QUESTIONS",
             items: [
-                { q: "How do I book an urgent appointment?", a: "You can call the practice directly on +359 88 5557110, or book online through SuperDoc or through our online booking platform." },
+                { q: "How do I book an urgent appointment?", a: "Call the practice on 088 555 7110 — if your child is unwell, we'll tell you what to do next. You can also book online through Superdoc." },
                 { q: "Do you work with private health insurance?", a: "We issue an invoice for the consultation, which you can submit to your health insurer for reimbursement." },
                 { q: "Do you offer video consultations?", a: "No. For follow-up questions after a visit, registered patients can message Dr. Manolova-Peneva through the secure messages in their account on this site." },
                 { q: "What age range do you accept?", a: "Dr. Manolova-Peneva sees children from age 0 to 18 — from newborns through to teenagers." },

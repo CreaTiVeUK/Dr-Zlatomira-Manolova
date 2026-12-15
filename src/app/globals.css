@@ -16,6 +16,10 @@
 /* ─── Responsive breakpoints ─────────────────────────────────── */
 @import "./styles/responsive.css";
 
+/* ─── Call/book conversion UI: hero, CTAs, /book, FAQ, sticky bar ─
+   Last on purpose: it overrides the generic ≤768px `.btn { width: 100% }`. */
+@import "./styles/conversion.css";
+
 .admin-messages-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

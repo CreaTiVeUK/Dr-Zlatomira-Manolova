@@ -188,7 +188,7 @@ export default function LoginPage() {
           router.push(callbackUrl);
         } else {
           const session = await getSession();
-          router.push(session?.user?.role === "ADMIN" ? "/admin/dashboard" : "/book");
+          router.push(session?.user?.role === "ADMIN" ? "/admin/dashboard" : "/book/online");
         }
         router.refresh();
       }

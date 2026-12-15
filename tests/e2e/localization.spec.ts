@@ -16,14 +16,14 @@ test.describe('Default language (no cookie)', () => {
         await page.goto('/');
 
         await expect(page.locator('html')).toHaveAttribute('lang', 'bg');
-        await expect(page.locator('h1').first()).toContainText('Педиатър в Пловдив');
+        await expect(page.locator('h1').first()).toContainText('Детски лекар в кв. Тракия, Пловдив');
 
         // The header settles in Bulgarian — and must not be left in English
         // by a late-arriving client dictionary
         await expect(page.locator('.logo-text').first()).toContainText('Д-р Златомира Манолова-Пенева');
 
         const bodyText = await page.evaluate(() => document.body.innerText);
-        expect(bodyText).not.toContain("Paediatrician in Plovdiv");
+        expect(bodyText).not.toContain("Children's doctor in Trakiya");
     });
 
     test('switches to English via the header toggle', async ({ page }) => {
@@ -33,7 +33,7 @@ test.describe('Default language (no cookie)', () => {
         await page.getByTitle('Switch to English').click();
         await expect(page.getByTitle('Switch to Bulgarian')).toBeVisible();
 
-        await expect(page.locator('h1').first()).toContainText("Paediatrician in Plovdiv");
+        await expect(page.locator('h1').first()).toContainText("Children's doctor in Trakiya, Plovdiv");
         await expect(page.locator('.logo-text').first()).toContainText('Dr. Zlatomira Manolova-Peneva');
     });
 
@@ -54,11 +54,11 @@ test.describe('Default language (no cookie)', () => {
 test.describe('English (suite default cookie)', () => {
     test('Contact page renders English and can switch to Bulgarian', async ({ page }) => {
         await page.goto('/contact');
-        await expect(page.locator('h1').first()).toContainText('Book an Appointment');
+        await expect(page.locator('h1').first()).toContainText('Contact');
 
         await page.getByTitle('Switch to Bulgarian').click();
         await expect(page.getByTitle('Switch to English')).toBeVisible();
-        await expect(page.locator('h1').first()).toContainText('Запишете час');
+        await expect(page.locator('h1').first()).toContainText('Контакти');
     });
 
     test('Login page renders English and can switch to Bulgarian', async ({ page }) => {

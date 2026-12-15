@@ -212,7 +212,6 @@
     display: block;
   }
 
-  .trust-panel,
   .about-grid,
   .resource-layout,
   .contact-layout,
@@ -222,41 +221,10 @@
     grid-template-columns: 1fr;
   }
 
-  .hero-trust-grid,
   .appointments-summary,
   .form-grid--two,
   .qual-grid {
     grid-template-columns: 1fr 1fr;
-  }
-
-  .hero-section {
-    min-height: auto;
-    padding: 5rem 0 3.75rem;
-  }
-
-  .hero-content {
-    width: min(960px, 100%);
-  }
-
-  .hero-subtitle {
-    max-width: 42ch;
-    font-size: clamp(1.2rem, 1.9vw, 1.55rem);
-  }
-
-  .trust-bar {
-    padding-top: 1.25rem;
-  }
-
-  .trust-panel__cell {
-    padding: 1.15rem;
-  }
-
-  .partner-logo-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .partner-logo:last-child:nth-child(odd) {
-    grid-column: auto;
   }
 
   .date-strip {
@@ -351,26 +319,6 @@
     line-height: 1.25;
   }
 
-  .hero-section {
-    min-height: auto;
-    padding: 4.75rem 0 3rem;
-  }
-
-  .hero-content {
-    width: min(100%, 720px);
-    gap: 1.5rem;
-  }
-
-  .hero-copy-block {
-    gap: 1.1rem;
-  }
-
-  .hero-subtitle {
-    max-width: 36ch;
-    font-size: clamp(1.1rem, 3.2vw, 1.3rem);
-    line-height: 1.72;
-  }
-
   .field input,
   .field select,
   .field textarea,
@@ -379,7 +327,6 @@
     font-size: 16px !important;
   }
 
-  .hero-actions,
   .btn-group,
   .page-intro__actions,
   .cookie-banner__actions {
@@ -391,25 +338,10 @@
     width: 100%;
   }
 
-  .hero-trust-grid,
   .appointments-summary,
   .qual-grid,
   .form-grid--two,
-  .footer-grid,
-  .trust-panel {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-trust-card {
-    min-height: unset;
-    padding: 1.2rem 1.1rem;
-  }
-
-  .trust-bar {
-    padding-top: 1rem;
-  }
-
-  .partner-logo-grid {
+  .footer-grid {
     grid-template-columns: 1fr;
   }
 
@@ -496,13 +428,8 @@
     font-size: clamp(1.9rem, 9vw, 2.4rem);
   }
 
-  .hero-subtitle,
   .page-intro__subtitle {
     font-size: 1rem;
-  }
-
-  .hero-copy-block {
-    width: 100%;
   }
 
   .cookie-banner {
@@ -511,7 +438,6 @@
     bottom: 0.75rem;
   }
 
-  .trust-panel,
   .booking-card,
   .premium-card,
   .surface-card,

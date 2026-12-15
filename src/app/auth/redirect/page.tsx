@@ -12,5 +12,5 @@ export default async function AuthRedirect() {
     redirect("/admin/dashboard");
   }
 
-  redirect("/book");
+  redirect("/book/online");
 }

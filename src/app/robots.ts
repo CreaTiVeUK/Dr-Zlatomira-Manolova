@@ -17,7 +17,9 @@ export default function robots(): MetadataRoute.Robots {
                     "/profile",
                     "/my-appointments",
                     "/messages",
-                    "/book",
+                    // /book is public and indexable; only the signed-in calendar is not.
+                    "/book/online",
+                    "/book/success",
                 ],
             },
         ],

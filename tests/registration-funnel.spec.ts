@@ -52,7 +52,7 @@ test.describe('Registration funnel', () => {
             await page.fill('input[name="email"]', email);
             await page.fill('input[name="password"]', password);
             await page.click('button:has-text("Login")');
-            await page.waitForURL((url: URL) => ['/', '/book'].includes(url.pathname), { timeout: 15000 });
+            await page.waitForURL((url: URL) => ['/', '/book', '/book/online'].includes(url.pathname), { timeout: 15000 });
         } finally {
             // Audit logs reference the user — clear them first (FK constraint)
             const created = await prisma.user.findUnique({ where: { email }, select: { id: true } });

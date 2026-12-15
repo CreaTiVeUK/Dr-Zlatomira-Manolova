@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Pause, Play, Star } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/en";
+import CallBookPrompt from "@/components/CallBookPrompt";
 
 interface Testimonial {
   text: string;
@@ -90,9 +90,11 @@ function ReviewCarousel({ testimonials, lang }: { testimonials: Testimonial[]; l
             animation: reducedMotion ? "none" : "fadeInScale 0.7s ease-out",
           }}
         >
-          <p style={{ fontSize: "1rem", color: "var(--text-charcoal)", lineHeight: 1.7 }}>
-            &quot;{rev.text}&quot;
-          </p>
+          {/* Plain text: React escapes it once. Entities were decoded by the API
+              (a review once showed a literal "&lt;3"). */}
+          <blockquote className="review-quote">
+            <p>{lang === "bg" ? `„${rev.text}“` : `“${rev.text}”`}</p>
+          </blockquote>
           <span
             style={{
               fontFamily: "var(--font-heading)",
@@ -158,34 +160,28 @@ interface Props {
 }
 
 /**
- * Client island for the homepage:
- * - Fetches live trust stats (rating, reviews, testimonials) from /api/trust-stats
- * - Renders the trust bar with ReviewCarousel
- * - Sets up IntersectionObserver for .reveal scroll animations
+ * Client island for the homepage, rendered directly under the hero:
+ * - Superdoc reviews: the rating summary (fixed, owner-confirmed figures in
+ *   the dictionary) plus a carousel of review texts from /api/trust-stats
+ * - IntersectionObserver for the .reveal scroll animations on the page
  */
 export default function HomeClient({ dict, lang }: Props) {
-  const [trustStats, setTrustStats] = useState<{
-    rating: string;
-    reviewsCount: string;
-    testimonials: Testimonial[];
-  } | null>(null);
+  const [testimonials, setTestimonials] = useState<Testimonial[] | null>(null);
+  const { trust } = dict.home;
 
   useEffect(() => {
     fetch("/api/trust-stats")
       .then((res) => res.json())
       .then((data) => {
         if (data.testimonials && Array.isArray(data.testimonials) && data.testimonials.length > 0) {
-          const testimonials = data.testimonials.map(
-            (t: { textEn: string; textBg: string; authorEn: string; authorBg: string }) => ({
-              text: lang === "en" ? t.textEn : t.textBg,
-              author: lang === "en" ? t.authorEn : t.authorBg,
-            }),
+          setTestimonials(
+            data.testimonials.map(
+              (t: { textEn: string; textBg: string; authorEn: string; authorBg: string }) => ({
+                text: lang === "en" ? t.textEn : t.textBg,
+                author: lang === "en" ? t.authorEn : t.authorBg,
+              }),
+            ),
           );
-          setTrustStats({
-            rating: data.rating || dict.home.trust.rating,
-            reviewsCount: data.reviewsCount || dict.home.trust.reviewsCount,
-            testimonials,
-          });
         }
       })
       .catch((err) => console.error("Stats fetch error:", err));
@@ -200,56 +196,38 @@ export default function HomeClient({ dict, lang }: Props) {
     );
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [dict.home.trust.rating, dict.home.trust.reviewsCount, lang]);
-
-  const stats = trustStats || {
-    rating: dict.home.trust.rating,
-    reviewsCount: dict.home.trust.reviewsCount,
-    testimonials: dict.home.trust.testimonials,
-  };
+  }, [lang]);
 
   return (
-    <section className="trust-bar reveal">
-      <div className="container">
-        <div className="trust-panel">
-          <a
-            href={dict.home.trust.superdocLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="trust-panel__cell"
-            title={dict.home.trust.superdocTitle}
-          >
-            <div>
-              <div className="trust-rating">{stats.rating}</div>
-              <div className="trust-stars" aria-hidden="true">
+    <section className="reviews-section" aria-labelledby="reviews-title" data-track-location="reviews">
+      <div className="container stack-lg">
+        <div className="reviews-panel">
+          <div className="reviews-summary">
+            <h2 id="reviews-title" className="reviews-summary__title">{trust.title}</h2>
+            <div className="reviews-score">
+              <span className="reviews-score__value">{trust.rating}</span>
+              <span className="reviews-score__stars" aria-hidden="true">
                 {[1, 2, 3, 4, 5].map((s) => (
-                  <Star key={s} size={16} fill="currentColor" />
+                  <Star key={s} size={22} fill="currentColor" />
                 ))}
-              </div>
+              </span>
             </div>
-            <div>
-              <div className="trust-label">{dict.home.trust.reviewsLabel}</div>
-              <p style={{ marginTop: "0.35rem" }}>{stats.reviewsCount} Superdoc</p>
-            </div>
-          </a>
-
-          <div className="trust-panel__cell trust-panel__cell--column">
-            <div className="trust-label">{dict.home.trust.superdocTitle}</div>
-            <ReviewCarousel testimonials={stats.testimonials} lang={lang} />
+            <p className="reviews-score__count">
+              <strong>{trust.reviewsCount}</strong> {trust.reviewsLabel}
+            </p>
+            <a href={trust.superdocLink} target="_blank" rel="noopener" className="btn btn-outline reviews-summary__link">
+              {trust.superdocCta}
+              <ExternalLink size={16} aria-hidden="true" />
+              <span className="sr-only"> ({dict.practice.newTab})</span>
+            </a>
           </div>
 
-          <div className="trust-panel__cell trust-panel__cell--column">
-            <div className="trust-label">{dict.home.trust.partners}</div>
-            <div className="partner-logo-grid">
-              <a href="https://www.mbal-pz.com" target="_blank" rel="noopener noreferrer" className="partner-logo">
-                <Image src="/mbal_logo.png" alt="MBAL Pazardzhik" width={120} height={44} style={{ objectFit: "contain" }} />
-              </a>
-              <a href={dict.home.trust.superdocLink} target="_blank" rel="noopener noreferrer" className="partner-logo">
-                <Image src="/superdoc_logo.svg" alt="Superdoc" width={120} height={44} style={{ objectFit: "contain" }} />
-              </a>
-            </div>
+          <div className="reviews-carousel">
+            <ReviewCarousel testimonials={testimonials ?? trust.testimonials} lang={lang} />
           </div>
         </div>
+
+        <CallBookPrompt dict={dict} location="reviews" />
       </div>
     </section>
   );

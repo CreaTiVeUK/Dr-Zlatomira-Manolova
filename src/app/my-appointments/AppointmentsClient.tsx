@@ -204,7 +204,7 @@ export default function AppointmentsClient({ session }: AppointmentsClientProps)
           subtitle={language === "bg" ? "Следете предстоящите посещения, сваляйте календарни покани и управлявайте промените навреме." : "Track upcoming visits, download calendar invites, and manage changes before the appointment."}
           actions={
             <div className="btn-group" style={{ width: "100%" }}>
-              <Link href="/book" className="btn btn-primary">
+              <Link href="/book/online" className="btn btn-primary">
                 {language === "bg" ? "Нов час" : "Book another visit"}
               </Link>
             </div>

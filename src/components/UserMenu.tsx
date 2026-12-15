@@ -56,17 +56,11 @@ export default function UserMenu({ user, inline = false, onNavigate }: UserMenuP
         });
     };
 
-    if (!user) {
-        return (
-            <Link
-                href="/login"
-                className={inline ? undefined : "header-login-link"}
-                onClick={inline ? onNavigate : undefined}
-            >
-                {dict.userMenu.login}
-            </Link>
-        );
-    }
+    // The login link is hidden while booking goes through phone and Superdoc.
+    // /login and the portal still work for existing accounts; to bring the
+    // link back, render <Link href="/login">{dict.userMenu.login}</Link> here
+    // (class "header-login-link" when not inline).
+    if (!user) return null;
 
     const accountLinks = [
         { href: "/profile", label: dict.userMenu.profile },

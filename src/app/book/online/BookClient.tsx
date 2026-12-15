@@ -158,7 +158,7 @@ export default function BookClient({ session }: BookClientProps) {
               description={dict.booking.loginRequired || "Please log in to book an appointment."}
               action={
                 <div className="btn-group" style={{ justifyContent: "center" }}>
-                  <button onClick={() => signIn(undefined, { callbackUrl: "/book" })} className="btn btn-primary" type="button">
+                  <button onClick={() => signIn(undefined, { callbackUrl: "/book/online" })} className="btn btn-primary" type="button">
                     {dict.auth.login.btn || "Log In"}
                   </button>
                   <button onClick={() => router.push("/")} className="btn btn-outline" type="button">

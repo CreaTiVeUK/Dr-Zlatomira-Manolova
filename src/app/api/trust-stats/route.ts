@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { decodeHtmlEntities } from '@/lib/html-entities';
 
 export async function GET() {
     try {
@@ -15,9 +16,11 @@ export async function GET() {
         const body = {
             rating: stats?.rating || "5.0/5",
             reviewsCount: stats?.reviewsCount || "14",
+            // Rows scraped before the scraper decoded entities still hold
+            // "&lt;3" etc. Decoding is idempotent on already-clean text.
             testimonials: reviews.map(r => ({
-                textEn: r.textEn,
-                textBg: r.textBg,
+                textEn: decodeHtmlEntities(r.textEn),
+                textBg: decodeHtmlEntities(r.textBg),
                 authorEn: r.authorEn,
                 authorBg: r.authorBg
             }))

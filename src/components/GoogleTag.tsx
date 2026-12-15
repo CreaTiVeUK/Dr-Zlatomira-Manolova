@@ -3,6 +3,7 @@
 import Script from "next/script";
 import { useEffect, useSyncExternalStore } from "react";
 import { CONSENT_EVENT, privacySignalDenies, readConsentDecision } from "@/lib/consent";
+import { conversionEventFor } from "@/lib/conversion-events";
 
 /**
  * Loads gtag.js for the Google Ads / GA4 property — but only once consent
@@ -40,6 +41,12 @@ function consentGranted(): boolean {
     return readConsentDecision() === "granted" && !privacySignalDenies();
 }
 
+/** Nearest data-track-location (hero, sticky_bar, book_page…), else the page path. */
+function trackLocation(anchor: Element): string {
+    const tagged = anchor.closest<HTMLElement>("[data-track-location]");
+    return tagged?.dataset.trackLocation ?? `page:${window.location.pathname}`;
+}
+
 function subscribe(onChange: () => void) {
     window.addEventListener(CONSENT_EVENT, onChange);
     window.addEventListener("storage", onChange);
@@ -60,6 +67,21 @@ export default function GoogleTag() {
         if (!GA_ID) return;
         const state = granted ? "granted" : "denied";
         gtag("consent", "update", Object.fromEntries(SIGNALS.map((s) => [s, state])));
+    }, [granted]);
+
+    // Delegated listener: one handler covers every call/Superdoc link on the
+    // site. Only active with consent, so no event is ever queued in a denied
+    // state (a denied queue would still go out as a cookieless ping).
+    useEffect(() => {
+        if (!GA_ID || !granted) return;
+        const onClick = (e: MouseEvent) => {
+            const anchor = (e.target as Element | null)?.closest?.("a[href]");
+            if (!anchor) return;
+            const name = conversionEventFor(anchor.getAttribute("href") ?? "");
+            if (name) gtag("event", name, { location: trackLocation(anchor) });
+        };
+        document.addEventListener("click", onClick, { capture: true });
+        return () => document.removeEventListener("click", onClick, { capture: true });
     }, [granted]);
 
     if (!GA_ID || !granted) return null;

@@ -14,7 +14,7 @@ async function login(page: Page, email: string, password = 'password123') {
     await page.fill('input[name="email"]', email);
     await page.fill('input[name="password"]', password);
     await page.click('button:has-text("Login")');
-    await page.waitForURL((url: URL) => ['/', '/book', '/admin/dashboard'].includes(url.pathname), { timeout: 15000 });
+    await page.waitForURL((url: URL) => ['/', '/book', '/book/online', '/admin/dashboard'].includes(url.pathname), { timeout: 15000 });
 }
 
 test.describe('Session revocation', () => {

@@ -8,8 +8,8 @@ test.describe('Booking Flow', () => {
         await page.fill('input[name="password"]', 'password123');
         await page.click('button:has-text("Login")');
 
-        await page.waitForURL((url: URL) => ['/', '/book'].includes(url.pathname), { timeout: 15000 });
-        await page.goto('/book');
+        await page.waitForURL((url: URL) => ['/', '/book', '/book/online'].includes(url.pathname), { timeout: 15000 });
+        await page.goto('/book/online');
 
         // Ensure page is ready and authenticated (wait for step 1 to appear)
         await expect(page.getByText('1. Select Service')).toBeVisible({ timeout: 15000 });

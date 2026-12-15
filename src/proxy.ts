@@ -3,7 +3,9 @@ import { auth } from "@/auth";
 import { isSessionBlocked, isUserRevoked } from "@/lib/session-blocklist";
 
 // Routes that require any authenticated session
-const PROTECTED = ["/my-appointments", "/profile", "/book"];
+// /book itself is public (call or Superdoc). Only the signed-in calendar and
+// its confirmation page under it need a session.
+const PROTECTED = ["/my-appointments", "/profile", "/book/online", "/book/success"];
 // Routes that require ADMIN role
 const ADMIN = ["/admin"];
 

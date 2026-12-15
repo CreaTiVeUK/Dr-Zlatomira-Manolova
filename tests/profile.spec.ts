@@ -11,7 +11,7 @@ test.describe('Patient profile', () => {
         await page.fill('input[name="password"]', 'password123');
         await page.click('button:has-text("Login")');
 
-        await page.waitForURL(url => ['/', '/book'].includes(url.pathname), { timeout: 15000 });
+        await page.waitForURL(url => ['/', '/book', '/book/online'].includes(url.pathname), { timeout: 15000 });
 
         await page.goto('/profile');
         await expect(page.getByText(/Medical documents|Медицински документи/)).toBeVisible({ timeout: 15000 });

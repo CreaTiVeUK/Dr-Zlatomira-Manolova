@@ -11,8 +11,11 @@ export function Providers({ children, initialLanguage }: { children: React.React
             <LanguageProvider initialLanguage={initialLanguage}>
                 <ThemeProvider
                     attribute="class"
-                    defaultTheme="system"
-                    enableSystem
+                    // Light by default: the audience is mostly parents on phones,
+                    // and the light theme is the warm one. The toggle still
+                    // switches to dark and remembers the choice.
+                    defaultTheme="light"
+                    enableSystem={false}
                     disableTransitionOnChange
                 >
                     {children}

@@ -94,7 +94,8 @@ const structuredData = {
         { "@type": "City", "name": "Пловдив" },
         { "@type": "AdministrativeArea", "name": "Пловдивска област" },
       ],
-      "medicalSpecialty": "https://schema.org/Pediatric",
+      "medicalSpecialty": "Pediatric",
+      "isAcceptingNewPatients": true,
       "inLanguage": ["bg", "en"],
       // Must stay identical to CLINIC_SCHEDULE (clinic-hours.ts) and the footer.
       "openingHoursSpecification": [
@@ -102,6 +103,17 @@ const structuredData = {
         { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "09:00", "closes": "18:00" },
         { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" },
       ],
+      // /book is the public booking page: call, or book on Superdoc.
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": `${SITE_URL}/book`,
+          "inLanguage": "bg",
+          "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"],
+        },
+        "result": { "@type": "Reservation", "name": "Преглед при педиатър" },
+      },
       "hasMap": GOOGLE_BUSINESS_PROFILE_URL,
       "sameAs": [GOOGLE_BUSINESS_PROFILE_URL, "https://superdoc.bg/lekar/zlatomira-manolova"],
       "employee": { "@id": DOCTOR_ID },
@@ -149,6 +161,7 @@ import CookieConsent from "@/components/CookieConsent";
 import ConsentedAnalytics from "@/components/ConsentedAnalytics";
 import GoogleConsentDefaults from "@/components/GoogleConsentDefaults";
 import GoogleTag from "@/components/GoogleTag";
+import MobileCtaBar from "@/components/MobileCtaBar";
 import { getSession } from "@/lib/auth";
 import { Providers } from "@/components/Providers";
 import { getSiteUrl } from "@/lib/site-url";
@@ -182,7 +195,8 @@ export default async function RootLayout({
           <main id="main-content" className="site-main">
             {children}
           </main>
-          <Footer user={user} />
+          <Footer />
+          <MobileCtaBar />
           <CookieConsent />
           <ConsentedAnalytics />
           <GoogleTag />

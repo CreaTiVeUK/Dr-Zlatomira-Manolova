@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import CallBookPrompt from "@/components/CallBookPrompt";
+import PracticeFaq from "@/components/PracticeFaq";
+import PracticeInfo from "@/components/PracticeInfo";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Контакти и запазване на час",
-    description: "Свържете се с д-р Манолова-Пенева в Пловдив. Адрес: А11, кв. „Захари Зограф“, ж.к. Тракия. Тел: +359 88 5557110. Приемни дни вторник, четвъртък и събота. Запазете час онлайн.",
+    description: "Свържете се с д-р Манолова-Пенева в Пловдив. Адрес: А11, кв. „Захари Зограф“, ж.к. Тракия. Тел: 088 555 7110. Приемни дни вторник, четвъртък и събота. Работим с НЗОК.",
     alternates: { canonical: `${getSiteUrl()}/contact` },
     openGraph: {
       title: "Контакти — Педиатър Пловдив Д-р Манолова-Пенева",
@@ -21,7 +24,7 @@ export default async function ContactPage() {
   const { dict, lang } = await getDictionary();
 
   return (
-    <div className="page-shell page-shell--soft">
+    <div className="page-shell page-shell--soft" data-track-location="contact">
       <div className="container">
         {/* Just the badge, no visible title — the map leads — but the page
             still needs one h1. */}
@@ -55,6 +58,10 @@ export default async function ContactPage() {
                 <Image src="/photo-access.jpg" alt={lang === "bg" ? "Достъп до кабинета — навес и равен вход без стъпала" : "Access to the practice — covered, step-free entrance"} fill sizes="(max-width: 860px) 50vw, 410px" style={{ objectFit: "cover" }} />
               </figure>
             </div>
+
+            <CallBookPrompt dict={dict} location="contact" />
+            <PracticeInfo dict={dict} location="contact" />
+            <PracticeFaq dict={dict} lang={lang} />
           </div>
         </div>
       </div>

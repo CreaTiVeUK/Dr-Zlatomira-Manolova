@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("./prisma", () => ({
     prisma: {
         superdocStat: { upsert: mocks.statUpsert },
-        superdocReview: { findUnique: mocks.reviewFindUnique, create: mocks.reviewCreate },
+        superdocReview: { findFirst: mocks.reviewFindUnique, create: mocks.reviewCreate },
     },
 }));
 import { syncSuperdocReviews } from "./superdoc";

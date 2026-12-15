@@ -12,7 +12,7 @@ const publicRoutes = [
   "/terms",
 ];
 
-const patientRoutes = ["/book", "/my-appointments", "/profile"];
+const patientRoutes = ["/book/online", "/my-appointments", "/profile"];
 const adminRoutes = ["/admin/dashboard", "/admin/appointments", "/admin/users", "/admin/sessions"];
 
 const devices = [

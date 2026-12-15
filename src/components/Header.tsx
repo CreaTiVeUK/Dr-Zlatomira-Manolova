@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import ThemeToggle from "./ThemeToggle";
 import { Menu, X, Phone } from "lucide-react";
+import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/practice";
 
 interface HeaderProps {
     user: {
@@ -75,10 +76,9 @@ export default function Header({ user }: HeaderProps) {
         { href: "/services", label: dict.header.nav.services },
         { href: "/conditions", label: dict.header.nav.conditions },
         { href: "/resources", label: dict.header.nav.resources },
-        // Anonymous visitors cannot use /book (it redirects to login) — send them
-        // straight there instead, with callbackUrl so they land on /book right
-        // after signing in. Account holders get the booking tool directly.
-        { href: user ? "/book" : "/login?callbackUrl=%2Fbook", label: dict.header.nav.book },
+        // /book is public: call or book on Superdoc. The account-based
+        // calendar lives at /book/online and is not linked publicly for now.
+        { href: "/book", label: dict.header.nav.book },
         { href: "/contact", label: dict.header.nav.contact },
     ];
 
@@ -86,10 +86,8 @@ export default function Header({ user }: HeaderProps) {
         <>
             <div className="header-utility-bar">
                 <div className="container header-utility-bar__inner">
+                    {/* The phone number is the header's call button now, not small text up here. */}
                     <div className="contact-info">
-                        <a href="tel:+359885557110">
-                            <span style={{ opacity: 0.7 }}>{dict.header.contact.tel}:</span> +359 88 5557110
-                        </a>
                         <div className="clinical-badge">
                             {dict.header.ageGroup}
                         </div>
@@ -113,7 +111,7 @@ export default function Header({ user }: HeaderProps) {
                 </div>
             </div>
 
-            <header className="header-main">
+            <header className="header-main" data-track-location="header">
                 <div className="container header-container">
                     <div className="header-logo">
                         <Link href="/" className="logo-section">
@@ -137,11 +135,16 @@ export default function Header({ user }: HeaderProps) {
                     </nav>
 
                     <div className="header-actions">
-                        {/* On a phone the one action a parent needs is to call. Login lives
-                            in the menu; it serves returning account-holders only. */}
-                        <a href="tel:+359885557110" className="btn btn-primary header-call">
-                            <Phone size={16} aria-hidden="true" />
-                            {language === "bg" ? "Обади се" : "Call"}
+                        {/* Calling is the main action at every width: the number on
+                            desktop, a short "Call" label on phones. Login is hidden for
+                            now; UserMenu renders only for people already signed in. */}
+                        <a href={PHONE_HREF} className="btn btn-cta header-call">
+                            <Phone size={18} aria-hidden="true" />
+                            <span className="header-call__number">
+                                <span className="sr-only">{dict.practice.callLong}: </span>
+                                {PHONE_DISPLAY}
+                            </span>
+                            <span className="header-call__short">{dict.practice.call}</span>
                         </a>
                         <div className="header-user">
                             <UserMenu user={user} />

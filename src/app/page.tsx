@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Award, Baby, HeartPulse, MapPin, Stethoscope } from "lucide-react";
+import { Award, Baby, CalendarCheck, Clock, HeartPulse, Hospital, MapPin, Phone, Star, Stethoscope } from "lucide-react";
 import HomeClient from "@/components/HomeClient";
+import CallBookPrompt from "@/components/CallBookPrompt";
+import PracticeFaq from "@/components/PracticeFaq";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
-import { getSession } from "@/lib/auth";
+import { PHONE_HREF, SUPERDOC_URL } from "@/lib/practice";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: "Детски лекар Пловдив — Д-р Златомира Манолова-Пенева | Педиатър" },
-    description: "Д-р Манолова-Пенева — педиатър в Пловдив. Прегледи за деца 0–18 г., грижа за новородени, профилактични прегледи. Запазете час онлайн.",
+    description: "Д-р Манолова-Пенева — педиатър в кв. Тракия, Пловдив. Прегледи за деца 0–18 г., грижа за новородени, профилактични прегледи. Работим с НЗОК. Обадете се: 088 555 7110.",
     alternates: { canonical: getSiteUrl() },
     openGraph: {
       title: "Детски лекар Пловдив — Д-р Манолова-Пенева",
@@ -30,119 +32,137 @@ const servicesLead = {
   en: "From preventive checkups to specialized diagnostics and newborn support.",
 };
 
+const credentialIcons = [Stethoscope, Award];
+
 export default async function Home() {
-  const [{ dict, lang }, session] = await Promise.all([getDictionary(), getSession()]);
-  // /book needs an account; never send an anonymous visitor into a redirect.
-  const bookHref = session?.user ? "/book" : "/login?callbackUrl=%2Fbook";
+  const { dict, lang } = await getDictionary();
+  const { hero, trust, about, services } = dict.home;
 
   return (
     <div>
-      <section className="hero-section">
-        <Image
-          src="/photo-waiting-room.jpg"
-          alt={dict.home.heroImageAlt}
-          fill
-          style={{ objectFit: "cover", opacity: 0.52 }}
-          priority
-        />
-        <div className="container" style={{ position: "relative", zIndex: 1 }}>
-          <div className="hero-content reveal">
-            {/* Only credentials she holds. The template's UK letters (MBBS,
-                MRCPCH, FRCP…) sat here on the live site until 2026-09-09. */}
-            <div className="clinical-badge">
-              <Award size={14} />
-              {lang === "bg"
-                ? "Специалист по педиатрия · Началник отделение"
-                : "Paediatric specialist · Head of department"}
+      {/* Hero: copy on a solid panel next to the photo, not over it, so the
+          text contrast does not depend on what the picture shows. */}
+      <section className="home-hero" data-track-location="hero">
+        <div className="container home-hero__grid">
+          <div className="home-hero__copy">
+            <h1 className="home-hero__title">{hero.title}</h1>
+            <p className="home-hero__lead">{hero.subtitle}</p>
+            <div className="home-hero__actions">
+              <a href={PHONE_HREF} className="btn btn-cta btn-lg">
+                <Phone size={20} aria-hidden="true" />
+                {dict.practice.callWithNumber}
+              </a>
+              <Link href="/book" className="btn btn-cta-outline btn-lg">
+                <CalendarCheck size={20} aria-hidden="true" />
+                {dict.practice.bookLong}
+              </Link>
             </div>
-
-            <div className="hero-copy-block">
-              <h1 className="hero-subtitle">
-                {lang === "bg"
-                  ? "Педиатър в Пловдив – грижа за детското здраве от първите дни до юношеството"
-                  : "Paediatrician in Plovdiv – children's health care from the first days to adolescence"}
-              </h1>
-              <p style={{ marginTop: "0.5rem", opacity: 0.9 }}>{dict.home.hero.subtitle}</p>
-
-              <div className="hero-actions">
-                <Link href={bookHref} className="btn btn-primary">
-                  {dict.home.hero.bookBtn}
-                </Link>
-                <Link
-                  href="/services"
-                  className="btn btn-outline"
-                  style={{
-                    background: "rgba(255,255,255,0.08)",
-                    borderColor: "rgba(255,255,255,0.18)",
-                    color: "white",
-                  }}
-                >
-                  {dict.home.hero.servicesBtn}
-                </Link>
-              </div>
-            </div>
-
-            <div className="hero-trust-grid">
-              <div className="hero-trust-card">
-                {/* A schedule chip sat here — logistics, not a trust signal, and
-                    thin next to the other two cards' credentials. This is her
-                    one verified award not yet represented in the trust bar. */}
-                <Award size={18} color="white" />
-                <strong>{lang === "bg" ? "„Ти си нашето бъдеще“" : "“You are our future”"}</strong>
-                <span>{lang === "bg" ? "Номинация от Българския лекарски съюз (2023)" : "Bulgarian Medical Association nomination (2023)"}</span>
-              </div>
-              <div className="hero-trust-card">
-                <Stethoscope size={18} color="white" />
-                <strong>{dict.home.about.role}</strong>
-                <span>{dict.home.about.badge}</span>
-              </div>
-              <div className="hero-trust-card">
-                <MapPin size={18} color="white" />
-                <strong>{dict.contact.medicalCenter}</strong>
-                <span>{dict.footer.addressMain}</span>
-              </div>
-            </div>
+            <p className="home-hero__info">
+              <Clock size={18} aria-hidden="true" />
+              <span>
+                {dict.practice.hoursShort}
+                <span aria-hidden="true"> · </span>
+                <span className="sr-only">. </span>
+                {dict.practice.nzokShort}
+              </span>
+            </p>
           </div>
+          <div className="home-hero__media">
+            <Image
+              src="/photo-waiting-room.jpg"
+              alt={dict.home.heroImageAlt}
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 560px"
+              style={{ objectFit: "cover" }}
+            />
+          </div>
+        </div>
+
+        <div className="container">
+          <ul className="home-hero__facts">
+            <li>
+              <a href={SUPERDOC_URL} target="_blank" rel="noopener" className="hero-fact hero-fact--link">
+                <Star size={22} aria-hidden="true" className="hero-fact__icon hero-fact__icon--star" />
+                <span>
+                  <strong>
+                    {trust.rating} {trust.fromReviews.replace("%s", trust.reviewsCount)}
+                  </strong>
+                  <span className="hero-fact__sub">({hero.cards.ratingSource})</span>
+                  <span className="sr-only"> ({dict.practice.newTab})</span>
+                </span>
+              </a>
+            </li>
+            <li className="hero-fact">
+              <Hospital size={22} aria-hidden="true" className="hero-fact__icon" />
+              <span>
+                <strong>{hero.cards.nzok}</strong>
+                <span className="hero-fact__sub">{hero.cards.nzokSub}</span>
+              </span>
+            </li>
+            <li className="hero-fact">
+              <MapPin size={22} aria-hidden="true" className="hero-fact__icon" />
+              <span>
+                <strong>{hero.cards.location}</strong>
+                <span className="hero-fact__sub">{dict.footer.addressMain}</span>
+              </span>
+            </li>
+          </ul>
         </div>
       </section>
 
-      <section className="section-padding bg-soft site-section reveal" id="about">
+      {/* Client island: Superdoc reviews carousel, plus the scroll-reveal observer. */}
+      <HomeClient dict={dict} lang={lang} />
+
+      <section className="section-padding bg-soft site-section reveal" id="about" data-track-location="about">
         <div className="container about-grid">
           <div className="about-image">
             <Image
               src="/dr_manolova.jpg"
-              alt={dict.home.about.imageAlt}
+              alt={about.imageAlt}
               fill
+              sizes="(max-width: 1024px) 100vw, 420px"
               style={{ objectFit: "cover" }}
             />
           </div>
 
           <div className="surface-card surface-card--elevated about-copy">
-            <span className="page-intro__eyebrow">{dict.home.about.badge}</span>
+            <span className="page-intro__eyebrow">{about.badge}</span>
             <h2 className="page-intro__title" style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)" }}>
-              {dict.home.about.name}
+              {about.name}
             </h2>
-            <p style={{ fontSize: "1.05rem", color: "var(--text-charcoal)", fontWeight: 600 }}>
-              {dict.home.about.role}
-            </p>
-            <p>{dict.home.about.bio1}</p>
-            <p>{dict.home.about.bio2}</p>
-            <p>{dict.home.about.bio3}</p>
-            <p>{dict.home.about.bio4}</p>
+            <ul className="credential-list">
+              {about.credentials.map((item, i) => {
+                const Icon = credentialIcons[i] ?? Award;
+                return (
+                  <li key={item.title} className="credential">
+                    <Icon size={20} aria-hidden="true" className="credential__icon" />
+                    <span>
+                      <strong>{item.title}</strong>
+                      <span className="credential__text">{item.text}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+            <p>{about.bio1}</p>
+            <p>{about.bio2}</p>
+            <p>{about.bio3}</p>
+            <p>{about.bio4}</p>
 
             <div className="qual-grid">
               <div className="qual-card">
-                <h4>{dict.home.about.qualifications}</h4>
+                <h3 className="qual-card__title">{about.qualifications}</h3>
                 <ul className="list-checked">
-                  {dict.home.about.qualList.map((item, i) => (
+                  {about.qualList.map((item, i) => (
                     <li key={i}>{stripLeadingBullet(item)}</li>
                   ))}
                 </ul>
               </div>
               <div className="qual-card">
-                <h4>{dict.home.about.specialties}</h4>
+                <h3 className="qual-card__title">{about.specialties}</h3>
                 <ul className="list-checked">
-                  {dict.home.about.specList.map((item, i) => (
+                  {about.specList.map((item, i) => (
                     <li key={i}>{stripLeadingBullet(item)}</li>
                   ))}
                 </ul>
@@ -150,22 +170,22 @@ export default async function Home() {
             </div>
 
             <div className="btn-group">
-              <Link href="/about" className="btn btn-primary">
-                {dict.home.about.bioBtn}
-              </Link>
-              <Link href={bookHref} className="btn btn-outline">
-                {dict.home.hero.bookBtn}
+              <Link href="/about" className="btn btn-outline">
+                {about.bioBtn}
               </Link>
             </div>
           </div>
         </div>
+        <div className="container">
+          <CallBookPrompt dict={dict} location="about" />
+        </div>
       </section>
 
-      <section className="section-padding site-section">
+      <section className="section-padding site-section" data-track-location="services">
         <div className="container stack-lg">
           <div className="page-intro page-intro--center reveal">
             <div className="page-intro__copy">
-              <h2 className="page-intro__title">{dict.home.services.title}</h2>
+              <h2 className="page-intro__title">{services.title}</h2>
               <p className="page-intro__subtitle">{servicesLead[lang]}</p>
             </div>
           </div>
@@ -175,18 +195,19 @@ export default async function Home() {
               <div className="service-media">
                 <Image
                   src="/photo-consulting-room.jpg"
-                  alt={dict.home.services.general.title}
+                  alt={services.general.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 560px"
                   style={{ objectFit: "cover" }}
                 />
               </div>
               <div className="icon-badge">
                 <HeartPulse size={18} />
               </div>
-              <h3>{dict.home.services.general.title}</h3>
-              <p>{dict.home.services.general.desc}</p>
-              <Link href="/services" className="btn btn-outline">
-                {dict.home.services.general.btn}
+              <h3>{services.general.title}</h3>
+              <p>{services.general.desc}</p>
+              <Link href="/services" className="card-link service-card__link">
+                {services.general.btn}
               </Link>
             </article>
 
@@ -194,26 +215,35 @@ export default async function Home() {
               <div className="service-media">
                 <Image
                   src="/photo-newborn-exam.jpg"
-                  alt={dict.home.services.newborn.title}
+                  alt={services.newborn.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, 560px"
                   style={{ objectFit: "cover" }}
                 />
               </div>
               <div className="icon-badge">
                 <Baby size={18} />
               </div>
-              <h3>{dict.home.services.newborn.title}</h3>
-              <p>{dict.home.services.newborn.desc}</p>
-              <Link href="/services#newborn" className="btn btn-primary">
-                {dict.home.services.newborn.btn}
+              <h3>{services.newborn.title}</h3>
+              <p>{services.newborn.desc}</p>
+              <Link href="/services#newborn" className="card-link service-card__link">
+                {services.newborn.btn}
               </Link>
             </article>
           </div>
+
+          <CallBookPrompt dict={dict} location="services" />
         </div>
       </section>
 
-      {/* Client island: live trust stats + ReviewCarousel + IntersectionObserver */}
-      <HomeClient dict={dict} lang={lang} />
+      {/* Prices & NHIF, the last block above the footer. The FAQPage
+          JSON-LD is emitted here only; /book and /contact show the same
+          accordion without markup (Google: mark up a repeated FAQ once). */}
+      <section className="section-padding bg-soft site-section">
+        <div className="container">
+          <PracticeFaq dict={dict} lang={lang} withSchema />
+        </div>
+      </section>
     </div>
   );
 }

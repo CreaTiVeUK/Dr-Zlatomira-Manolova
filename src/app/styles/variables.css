@@ -5,8 +5,9 @@
   --accent-blue: #3b82f6;
   --accent-gold: #b7791f;
   --accent-rose: #c2415f;
-  --surface-page: #f4f8fc;
-  --surface-page-alt: #eef4fb;
+  /* Warm cream rather than cool blue-grey: the audience is parents. */
+  --surface-page: #fffaf3;
+  --surface-page-alt: #fbf3e8;
   --surface-card: rgba(255, 255, 255, 0.9);
   --surface-card-strong: #ffffff;
   --surface-muted: #f8fbff;
@@ -18,7 +19,7 @@
      text (it's used for .helper-text, .trust-label, and other secondary
      copy, not just decorative fills). Darkened to clear AA (~4.76:1) while
      keeping the same blue-gray hue. */
-  --text-soft: #64748b;
+  --text-soft: #56606e;
   --border: rgba(16, 35, 59, 0.12);
   --border-strong: rgba(16, 35, 59, 0.2);
   --shadow-sm: 0 10px 30px rgba(8, 31, 61, 0.06);
@@ -56,6 +57,21 @@
   --accent-bluish: var(--accent-blue);
   --bg-white: var(--surface-card-strong);
   --bg-soft: var(--surface-page);
+
+  /* ── Call / book buttons: ONE colour site-wide ─────────────────────────
+     White on --cta measures 5.65:1, white on --cta-hover 7.31:1, and
+     --cta-ink on the cream page 7.04:1, all above WCAG AA's 4.5:1. */
+  --cta: #b93c0a;
+  --cta-hover: #9a3412;
+  --cta-ink: #9a3412;
+  --cta-border: #b93c0a;
+  --cta-tint: #fff1e6;
+  --cta-band: #fff3e8;
+  --cta-band-border: rgba(185, 60, 10, 0.18);
+  /* Non-CTA primary buttons. Solid navy (8.86:1 with white). The old
+     navy-to-#3b82f6 gradient fell to 3.68:1 at its light end. */
+  --btn-primary-bg: #0f4c81;
+  --btn-primary-hover: #0a365c;
 }
 
 .dark {
@@ -103,4 +119,15 @@
   --text-warning: #f6e3a1;
   --border-warning: rgba(251, 191, 36, 0.24);
   --input-border-focus: var(--accent-blue);
+
+  /* White text stays on the same orange; outline buttons switch to a light
+     orange ink (9.85:1 on dark cards). The old dark-mode primary button,
+     white on #86b8eb, measured 2.09:1. */
+  --cta-ink: #fdba74;
+  --cta-border: #f08a50;
+  --cta-tint: rgba(253, 186, 116, 0.12);
+  --cta-band: rgba(253, 186, 116, 0.08);
+  --cta-band-border: rgba(253, 186, 116, 0.22);
+  --btn-primary-bg: #1e5a96;
+  --btn-primary-hover: #174a7d;
 }

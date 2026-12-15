@@ -4,7 +4,7 @@ import Image from "next/image";
 import PageIntro from "@/components/PageIntro";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
-import { getSession } from "@/lib/auth";
+import CallBookPrompt from "@/components/CallBookPrompt";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -25,9 +25,7 @@ function stripLeadingBullet(value: string) {
 }
 
 export default async function AboutPage() {
-  const [{ dict, lang }, session] = await Promise.all([getDictionary(), getSession()]);
-  // /book needs an account; never send an anonymous visitor into a redirect.
-  const bookHref = session?.user ? "/book" : "/login?callbackUrl=%2Fbook";
+  const { dict, lang } = await getDictionary();
 
   const profileSchema = {
     "@context": "https://schema.org",
@@ -124,7 +122,7 @@ export default async function AboutPage() {
               </div>
 
               <div className="btn-group">
-                <Link href={bookHref} className="btn btn-primary">
+                <Link href="/book" className="btn btn-cta">
                   {dict.home.hero.bookBtn}
                 </Link>
                 <Link href="/contact" className="btn btn-outline">
@@ -160,20 +158,8 @@ export default async function AboutPage() {
             </div>
           </section>
 
-          {/* CTA */}
-          <div className="surface-card surface-card--accent" style={{ textAlign: "center", padding: "3rem 2rem" }}>
-            <h2 style={{ marginBottom: "0.75rem" }}>
-              {lang === "bg" ? "Запазете час при д-р Манолова-Пенева" : "Book an appointment with Dr. Manolova-Peneva"}
-            </h2>
-            <p style={{ marginBottom: "1.5rem", opacity: 0.9 }}>
-              {lang === "bg"
-                ? "Прегледи за деца 0–18 г. в Пловдив и Пазарджик."
-                : "Consultations for children aged 0–18 in Plovdiv and Pazardzhik."}
-            </p>
-            <Link href={bookHref} className="btn btn-primary">
-              {dict.home.hero.bookBtn}
-            </Link>
-          </div>
+          {/* CTA. Plovdiv only: Pazardzhik is her hospital role, not a place to visit. */}
+          <CallBookPrompt dict={dict} location="about_page" />
         </div>
       </div>
     </>

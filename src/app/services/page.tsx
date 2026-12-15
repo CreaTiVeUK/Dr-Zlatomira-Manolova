@@ -132,7 +132,7 @@ export default async function ServicesPage() {
                   <li key={i}>{stripLeadingBullet(item)}</li>
                 ))}
               </ul>
-              <Link href="/contact" className="btn btn-primary">
+              <Link href="/book" className="btn btn-cta">
                 {dict.servicesPage.general.btn}
               </Link>
             </div>
@@ -159,7 +159,7 @@ export default async function ServicesPage() {
                   <li key={i}>{item}</li>
                 ))}
               </ul>
-              <Link href="/contact" className="btn btn-primary">
+              <Link href="/book" className="btn btn-cta">
                 {dict.home.hero.bookBtn}
               </Link>
             </div>

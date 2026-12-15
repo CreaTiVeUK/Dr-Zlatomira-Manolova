@@ -15,7 +15,7 @@ test.describe('Patient messaging', () => {
         await page.fill('input[name="password"]', 'password123');
         await page.click('button:has-text("Login")');
 
-        await page.waitForURL(url => ['/', '/book'].includes(url.pathname), { timeout: 15000 });
+        await page.waitForURL(url => ['/', '/book', '/book/online'].includes(url.pathname), { timeout: 15000 });
 
         await page.goto('/messages');
         await expect(page.getByRole('heading', { name: /Clinic conversation|Разговор с клиниката/ })).toBeVisible({ timeout: 15000 });
@@ -34,7 +34,7 @@ test('Patient sends a message, sees it after reload, and cannot use the admin in
     await page.fill('input[name="email"]', 'patient@example.com');
     await page.fill('input[name="password"]', 'password123');
     await page.getByRole('button', { name: 'Login', exact: true }).click();
-    await page.waitForURL(url => ['/', '/book'].includes(url.pathname));
+    await page.waitForURL(url => ['/', '/book', '/book/online'].includes(url.pathname));
 
     const invalid = await page.request.post('/api/user/messages', { data: { content: '<b> </b>' } });
     expect(invalid.status()).toBe(400);

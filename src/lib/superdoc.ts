@@ -1,4 +1,5 @@
 import { prisma } from "./prisma";
+import { decodeHtmlEntities } from "./html-entities";
 
 const PROFILE_URL = "https://superdoc.bg/lekar/zlatomira-manolova";
 const FETCH_TIMEOUT_MS = 8_000;
@@ -88,10 +89,17 @@ export async function syncSuperdocReviews() {
 
         for (const chunk of reviewChunks) {
             const contentMatch = chunk.match(/<div class="content">([\s\S]*?)<\/div>/);
-            const textBg = contentMatch?.[1].replace(/<[^>]*>/g, "").trim() ?? "";
+            // Strip tags first, then decode entities once: a review that says
+            // "<3" arrives as "&lt;3" and must display as "<3".
+            const rawText = contentMatch?.[1].replace(/<[^>]*>/g, "").trim() ?? "";
+            const textBg = decodeHtmlEntities(rawText).trim();
             if (!textBg || textBg.length < 10) continue;
 
-            const existing = await prisma.superdocReview.findUnique({ where: { textBg } });
+            // Rows stored before decoding was added hold the raw form —
+            // match either so a re-sync doesn't duplicate them.
+            const existing = await prisma.superdocReview.findFirst({
+                where: { textBg: { in: rawText === textBg ? [textBg] : [textBg, rawText] } },
+            });
             if (existing) { skipped++; continue; }
 
             // The single itemprop="ratingValue" meta in a review chunk is its
