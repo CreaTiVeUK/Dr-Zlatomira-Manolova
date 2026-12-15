@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import CallBookPrompt from "@/components/CallBookPrompt";
 import PracticeFaq from "@/components/PracticeFaq";
 import PracticeInfo from "@/components/PracticeInfo";
 import { getDictionary } from "@/lib/i18n/getDictionary";
@@ -59,7 +58,6 @@ export default async function ContactPage() {
               </figure>
             </div>
 
-            <CallBookPrompt dict={dict} location="contact" />
             <PracticeInfo dict={dict} location="contact" />
             <PracticeFaq dict={dict} lang={lang} />
           </div>

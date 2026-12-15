@@ -154,9 +154,6 @@ export const en = {
         addressLabel: "Address",
         directions: "Get directions",
         newTab: "opens in a new tab",
-        promptTitle: "Have a question, or want an appointment?",
-        promptText: "Call us or book online, whichever is easier for you.",
-        quickActions: "Quick actions",
     },
     bookPage: {
         metaTitle: "Book an appointment",

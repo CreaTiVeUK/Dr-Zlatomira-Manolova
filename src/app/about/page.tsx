@@ -4,7 +4,6 @@ import Image from "next/image";
 import PageIntro from "@/components/PageIntro";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
-import CallBookPrompt from "@/components/CallBookPrompt";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -157,9 +156,6 @@ export default async function AboutPage() {
               ))}
             </div>
           </section>
-
-          {/* CTA. Plovdiv only: Pazardzhik is her hospital role, not a place to visit. */}
-          <CallBookPrompt dict={dict} location="about_page" />
         </div>
       </div>
     </>

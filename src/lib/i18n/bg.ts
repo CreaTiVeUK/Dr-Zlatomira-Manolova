@@ -152,9 +152,6 @@ export const bg: Dictionary = {
         addressLabel: "Адрес",
         directions: "Как да стигна",
         newTab: "отваря се в нов раздел",
-        promptTitle: "Имате въпрос или искате час?",
-        promptText: "Обадете се или запишете час онлайн - както ви е по-удобно.",
-        quickActions: "Бързи действия",
     },
     bookPage: {
         metaTitle: "Запишете час",

@@ -161,7 +161,7 @@ import CookieConsent from "@/components/CookieConsent";
 import ConsentedAnalytics from "@/components/ConsentedAnalytics";
 import GoogleConsentDefaults from "@/components/GoogleConsentDefaults";
 import GoogleTag from "@/components/GoogleTag";
-import MobileCtaBar from "@/components/MobileCtaBar";
+import FloatingCallButton from "@/components/FloatingCallButton";
 import { getSession } from "@/lib/auth";
 import { Providers } from "@/components/Providers";
 import { getSiteUrl } from "@/lib/site-url";
@@ -177,7 +177,8 @@ export default async function RootLayout({
   const lang = cookieStore.get("language")?.value === "en" ? "en" : "bg";
 
   return (
-    <html lang={lang} className={`${montserrat.variable} ${openSans.variable}`}>
+    // next-themes sets the theme class on <html> before React hydrates.
+    <html suppressHydrationWarning lang={lang} className={`${montserrat.variable} ${openSans.variable}`}>
       <head>
         {/* Consent Mode defaults must precede everything else that could load a tag. */}
         <GoogleConsentDefaults />
@@ -196,7 +197,7 @@ export default async function RootLayout({
             {children}
           </main>
           <Footer />
-          <MobileCtaBar />
+          <FloatingCallButton />
           <CookieConsent />
           <ConsentedAnalytics />
           <GoogleTag />

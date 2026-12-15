@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { Award, Baby, CalendarCheck, Clock, HeartPulse, MapPin, Phone, Star, Stethoscope, TestTube } from "lucide-react";
 import HomeClient from "@/components/HomeClient";
-import CallBookPrompt from "@/components/CallBookPrompt";
 import PracticeFaq from "@/components/PracticeFaq";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
@@ -211,9 +210,6 @@ export default async function Home() {
             </div>
           </div>
         </div>
-        <div className="container">
-          <CallBookPrompt dict={dict} location="about" />
-        </div>
       </section>
 
       <section className="section-padding site-section" data-track-location="services">
@@ -266,8 +262,6 @@ export default async function Home() {
               </Link>
             </article>
           </div>
-
-          <CallBookPrompt dict={dict} location="services" />
         </div>
       </section>
 

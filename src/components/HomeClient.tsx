@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, Pause, Play, Star } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/en";
-import CallBookPrompt from "@/components/CallBookPrompt";
 
 interface Testimonial {
   text: string;
@@ -226,8 +225,6 @@ export default function HomeClient({ dict, lang }: Props) {
             <ReviewCarousel testimonials={testimonials ?? trust.testimonials} lang={lang} />
           </div>
         </div>
-
-        <CallBookPrompt dict={dict} location="reviews" />
       </div>
     </section>
   );
