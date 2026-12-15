@@ -411,9 +411,22 @@
   justify-content: center;
   width: 3.5rem;
   height: 3.5rem;
-  border-radius: 0.8em; /* same shape as before, scaled */
+  border-radius: 999px;
   background: var(--cta-band);
   color: var(--cta-ink);
+}
+/* Same height as the round phone badge, so both card headings line up. */
+.book-option__logo {
+  display: flex;
+  align-items: center;
+  height: 3.5rem;
+}
+/* The wordmark's dark grey letters vanish on the dark-theme card. */
+.dark .superdoc-logo {
+  background: #fff;
+  border-radius: 6px;
+  padding: 4px 8px;
+  box-sizing: content-box;
 }
 .book-option h2 {
   font-size: clamp(1.5rem, 3vw, 2rem);

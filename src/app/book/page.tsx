@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CalendarCheck, ExternalLink, Phone } from "lucide-react";
 import PageIntro from "@/components/PageIntro";
 import PracticeInfo from "@/components/PracticeInfo";
@@ -53,8 +54,9 @@ export default async function BookPage() {
                     </section>
 
                     <section className="book-option" aria-labelledby="book-option-superdoc">
-                        <span className="book-option__icon" aria-hidden="true">
-                            <CalendarCheck size={26} />
+                        {/* Decorative: the heading below already says Superdoc. */}
+                        <span className="book-option__logo">
+                            <Image src="/superdoc_logo.svg" alt="" width={160} height={28} className="superdoc-logo" />
                         </span>
                         <h2 id="book-option-superdoc">{dict.bookPage.superdocTitle}</h2>
                         {/* rel="noopener" without noreferrer: Superdoc may see the
