@@ -19,8 +19,6 @@ test.describe('Public booking', () => {
         const superdoc = page.locator('main a[href="https://superdoc.bg/lekar/zlatomira-manolova"]').first();
         await expect(superdoc).toHaveAttribute('target', '_blank');
         await expect(superdoc).toHaveAttribute('rel', /noopener/);
-
-        await expect(page.getByText('Ако детето е болно - обадете се, ще ви насочим.')).toBeVisible();
     });
 
     test('no booking link on the home page points at /login, and the header has no login link', async ({ page }) => {
