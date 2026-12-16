@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { getDictionary } from "@/lib/i18n/getDictionary";
-import { PHONE_HREF, PHONE_DISPLAY } from "@/lib/practice";
 
 export const metadata: Metadata = { title: "Страницата не е намерена" };
 
 export default async function NotFound() {
   await cookies(); // opt into dynamic rendering
-  const { dict, lang } = await getDictionary();
+  const { lang } = await getDictionary();
 
   const copy = lang === "bg"
     ? {
@@ -42,12 +41,6 @@ export default async function NotFound() {
           <Link href="/" className="btn btn-outline">{copy.home}</Link>
           <Link href="/book" className="btn btn-cta">{copy.book}</Link>
         </div>
-        <p className="text-muted" style={{ marginTop: "3rem", fontSize: "1rem" }}>
-          <a href={PHONE_HREF} className="inline-link">
-            <span className="sr-only">{dict.practice.callLong}: </span>
-            {PHONE_DISPLAY}
-          </a>
-        </p>
       </div>
     </div>
   );

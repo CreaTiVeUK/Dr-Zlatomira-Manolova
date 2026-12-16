@@ -1,11 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarCheck, ExternalLink, Phone } from "lucide-react";
+import { CalendarCheck, ExternalLink } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { usePathname } from "next/navigation";
 import { DIRECTIONS_URL } from "@/lib/google-business";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/practice";
 
 export default function Footer() {
     const { dict } = useLanguage();
@@ -23,11 +22,6 @@ export default function Footer() {
                             {dict.footer.desc}
                         </p>
                         <div className="btn-group footer-cta" style={{ marginTop: "1rem" }}>
-                            <a href={PHONE_HREF} className="btn btn-cta">
-                                <Phone size={18} aria-hidden="true" />
-                                <span className="sr-only">{dict.practice.callLong}: </span>
-                                {PHONE_DISPLAY}
-                            </a>
                             <Link href="/book" className="btn btn-cta-outline">
                                 <CalendarCheck size={18} aria-hidden="true" />
                                 {dict.practice.bookLong}

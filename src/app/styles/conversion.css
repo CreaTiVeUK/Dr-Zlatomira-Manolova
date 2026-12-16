@@ -195,9 +195,6 @@
 }
 .tests-panel {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1.5rem 2.5rem;
   padding: clamp(1.25rem, 3vw, 2.25rem);
   border-radius: 24px;
   background: var(--surface-card-strong);
@@ -249,27 +246,9 @@
   font-style: italic;
   color: var(--text-muted);
 }
-.tests-panel__cta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.6rem;
-}
-.tests-panel__cta p {
-  font-weight: 700;
-}
-@media (max-width: 900px) {
-  .tests-panel {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 @media (max-width: 560px) {
   .tests-list {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .tests-panel__cta,
-  .tests-panel__cta .btn {
-    width: 100%;
   }
 }
 

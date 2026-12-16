@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Award, Baby, CalendarCheck, Clock, HeartPulse, MapPin, Phone, Star, Stethoscope, TestTube } from "lucide-react";
+import { Award, Baby, CalendarCheck, Clock, HeartPulse, MapPin, Star, Stethoscope, TestTube } from "lucide-react";
 import HomeClient from "@/components/HomeClient";
 import PracticeFaq from "@/components/PracticeFaq";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
-import { PHONE_DISPLAY, PHONE_HREF, SUPERDOC_URL } from "@/lib/practice";
+import { SUPERDOC_URL } from "@/lib/practice";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -47,11 +47,9 @@ export default async function Home() {
             <h1 className="home-hero__title">{hero.title}</h1>
             <p className="home-hero__lead">{hero.subtitle}</p>
             <div className="home-hero__actions">
-              <a href={PHONE_HREF} className="btn btn-cta btn-lg">
-                <Phone size={20} aria-hidden="true" />
-                {dict.practice.callWithNumber}
-              </a>
-              <Link href="/book" className="btn btn-cta-outline btn-lg">
+              {/* No call button here: the header and the floating button already
+                  have one, and the owner asked for no repeats. */}
+              <Link href="/book" className="btn btn-cta btn-lg">
                 <CalendarCheck size={20} aria-hidden="true" />
                 {dict.practice.bookLong}
               </Link>
@@ -132,14 +130,6 @@ export default async function Home() {
                 ))}
               </ul>
               <p className="tests-panel__note">{tests.note}</p>
-            </div>
-            <div className="tests-panel__cta">
-              <p>{tests.cta}</p>
-              <a href={PHONE_HREF} className="btn btn-cta btn-lg">
-                <Phone size={20} aria-hidden="true" />
-                <span className="sr-only">{dict.practice.callLong}: </span>
-                {PHONE_DISPLAY}
-              </a>
             </div>
           </div>
         </div>

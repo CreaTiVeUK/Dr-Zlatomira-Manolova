@@ -80,7 +80,6 @@ export const en = {
                 { title: "Rapid scarlet fever test", text: "When scarlet fever is suspected." },
             ],
             note: "The result is assessed together with the symptoms and the examination.",
-            cta: "For information and appointments:",
         },
         trust: {
             // Superdoc figures, owner-confirmed 2026-12-15. Update both
@@ -142,7 +141,6 @@ export const en = {
     practice: {
         call: "Call",
         callLong: "Call us",
-        callWithNumber: "Call: 088 555 7110",
         book: "Book",
         bookLong: "Book an appointment",
         hoursLabel: "Opening hours",
