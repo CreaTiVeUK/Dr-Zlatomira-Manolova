@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { Award, Baby, CalendarCheck, Clock, HeartPulse, MapPin, Star, Stethoscope, TestTube } from "lucide-react";
 import HomeClient from "@/components/HomeClient";
-import PracticeFaq from "@/components/PracticeFaq";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
 import { SUPERDOC_URL } from "@/lib/practice";
@@ -235,13 +234,6 @@ export default async function Home() {
               </Link>
             </article>
           </div>
-        </div>
-      </section>
-
-      {/* Prices & NHIF, the last block above the footer, with FAQPage JSON-LD. */}
-      <section className="section-padding bg-soft site-section">
-        <div className="container">
-          <PracticeFaq dict={dict} lang={lang} />
         </div>
       </section>
     </div>

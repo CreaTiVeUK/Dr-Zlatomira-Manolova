@@ -161,20 +161,6 @@ export const en = {
         priceLines: ["First visit: €35", "Follow-up visit (same issue): €20"],
     },
     // "Prices & NHIF" accordion: home page, /book and /contact.
-    faq: {
-        title: "Prices & NHIF (НЗОК)",
-        subtitle: "Quick answers to what parents ask most before a visit.",
-        nzokQ: "Do you work with the NHIF (НЗОК)?",
-        priceQ: "How much is a visit without a referral?",
-        priceA: "A first visit costs €35. A follow-up visit for the same issue costs €20.",
-        sameDayQ: "Can I come in the same day with a sick child?",
-        // TODO(owner): confirm the same-day policy. This is the suggested answer.
-        sameDayA: "Call us - whenever possible, we'll see you the same day.",
-        bringQ: "What should I bring?",
-        bringA: "Your child's health booklet / immunisation passport, a referral (for an NHIF visit), and any previous test results.",
-        daysQ: "Which days are you open?",
-        daysA: "Tuesday 14:00–18:00, Thursday 09:00–18:00 and Saturday 09:00–14:00. On other days, please call.",
-    },
     booking: {
         title: "Online Booking",
         subtitle: "Book your consultation with Dr. Manolova-Peneva in a few easy steps.",
