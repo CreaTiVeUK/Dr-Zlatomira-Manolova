@@ -138,7 +138,6 @@ export const bg: Dictionary = {
         heroImageAlt: "Чакалнята на кабинета - стена с дърво, пейка и детски рисунки",
     },
     practice: {
-        call: "Обади се",
         callLong: "Обадете се",
         book: "Запиши час",
         bookLong: "Запишете час",

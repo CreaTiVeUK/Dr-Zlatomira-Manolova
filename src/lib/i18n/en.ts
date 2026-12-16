@@ -139,7 +139,6 @@ export const en = {
     },
     // Shared by every call/book button: header, sticky bar, hero, prompts, footer.
     practice: {
-        call: "Call",
         callLong: "Call us",
         book: "Book",
         bookLong: "Book an appointment",

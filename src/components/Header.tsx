@@ -6,8 +6,7 @@ import UserMenu from "@/components/UserMenu";
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import ThemeToggle from "./ThemeToggle";
-import { Menu, X, Phone } from "lucide-react";
-import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/practice";
+import { Menu, X } from "lucide-react";
 
 interface HeaderProps {
     user: {
@@ -135,17 +134,9 @@ export default function Header({ user }: HeaderProps) {
                     </nav>
 
                     <div className="header-actions">
-                        {/* Calling is the main action at every width: the number on
-                            desktop, a short "Call" label on phones. Login is hidden for
-                            now; UserMenu renders only for people already signed in. */}
-                        <a href={PHONE_HREF} className="btn btn-cta header-call">
-                            <Phone size={18} aria-hidden="true" />
-                            <span className="header-call__number">
-                                <span className="sr-only">{dict.practice.callLong}: </span>
-                                {PHONE_DISPLAY}
-                            </span>
-                            <span className="header-call__short">{dict.practice.call}</span>
-                        </a>
+                        {/* No call button here: the floating button is the one call
+                            action outside /book. Login is hidden for now; UserMenu
+                            renders only for people already signed in. */}
                         <div className="header-user">
                             <UserMenu user={user} />
                         </div>

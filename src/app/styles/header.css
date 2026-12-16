@@ -330,14 +330,6 @@
   color: var(--primary-teal);
   background: color-mix(in srgb, var(--primary-teal) 9%, transparent 91%);
 }
-/* Tap-to-call is the dominant header action on phones only; desktop has the
-   number in the utility bar. */
-.header-call {
-  display: none;
-  min-height: 44px;
-  padding: 0.6rem 0.9rem;
-  gap: 0.4rem;
-}
 .nav-center a {
   min-height: 44px;
 }
@@ -345,9 +337,7 @@
   min-width: 44px;
   flex: 0 0 44px;
 }
-/* Must match the width at which responsive.css hides .nav-center — a gap
-   between the two leaves laptops with no nav and no call button. */
+/* Must match the width at which responsive.css hides .nav-center. */
 @media (max-width: 1280px) {
-  .header-call { display: inline-flex; }
   .header-user { display: none; }
 }

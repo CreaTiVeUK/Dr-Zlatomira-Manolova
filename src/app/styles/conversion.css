@@ -42,24 +42,11 @@
   color: #fff;
 }
 
-/* ── Header call button (all widths) ──────────────────────────────────── */
-.header-call {
-  display: inline-flex;
-  width: auto;
-  min-height: 46px;
-  padding: 0.6rem 1.05rem;
-  gap: 0.5rem;
-  font-size: 1rem;
-  white-space: nowrap;
-}
-.header-call__short {
-  display: none;
-}
 /* Anonymous visitors have no account menu: drop the empty slot and its gap. */
 .header-user:empty {
   display: none;
 }
-/* Desktop: logo, six nav items and the phone button must fit the 1200px
+/* Desktop: logo and six nav items must fit the 1200px
    container in Bulgarian (the longest labels). Measured 2026-12-15: they
    needed 1324px before these reductions, about 1170px after. */
 @media (min-width: 1281px) {
@@ -625,16 +612,6 @@ html:has(.floating-actions) {
 }
 
 @media (max-width: 768px) {
-  .header-call {
-    padding: 0.55rem 0.85rem;
-  }
-  .header-call__number {
-    display: none;
-  }
-  .header-call__short {
-    display: inline;
-  }
-
   .home-hero__actions .btn {
     width: 100%;
   }

@@ -10,7 +10,7 @@ import { PHONE_DISPLAY, PHONE_HREF, SUPERDOC_URL } from "@/lib/practice";
 
 /**
  * Public booking page: no account and no auth redirect. Two equal options,
- * call or book on Superdoc. Every "Book" button on the site leads here.
+ * book on Superdoc (first) or call. Every "Book" button on the site leads here.
  * The account-based calendar that used to live here is at /book/online.
  */
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,22 +37,6 @@ export default async function BookPage() {
                 <PageIntro eyebrow={dict.bookPage.eyebrow} title={dict.bookPage.title} subtitle={dict.bookPage.subtitle} />
 
                 <div className="book-options">
-                    <section className="book-option" aria-labelledby="book-option-call">
-                        <span className="book-option__icon" aria-hidden="true">
-                            <Phone size={26} />
-                        </span>
-                        <h2 id="book-option-call">{dict.bookPage.callTitle}</h2>
-                        <a href={PHONE_HREF} className="btn btn-cta book-option__btn book-option__phone">
-                            <Phone size={22} aria-hidden="true" />
-                            <span className="sr-only">{dict.practice.callLong}: </span>
-                            {PHONE_DISPLAY}
-                        </a>
-                        <p className="book-option__hours">
-                            <strong>{dict.practice.hoursLabel}:</strong> {dict.practice.hoursShort}
-                        </p>
-                        <p className="book-option__note">{dict.bookPage.callSick}</p>
-                    </section>
-
                     <section className="book-option" aria-labelledby="book-option-superdoc">
                         {/* Decorative: the heading below already says Superdoc. */}
                         <span className="book-option__logo">
@@ -68,6 +52,22 @@ export default async function BookPage() {
                             <span className="sr-only"> ({dict.practice.newTab})</span>
                         </a>
                         <p className="book-option__note">{dict.bookPage.superdocNote}</p>
+                    </section>
+
+                    <section className="book-option" aria-labelledby="book-option-call">
+                        <span className="book-option__icon" aria-hidden="true">
+                            <Phone size={26} />
+                        </span>
+                        <h2 id="book-option-call">{dict.bookPage.callTitle}</h2>
+                        <a href={PHONE_HREF} className="btn btn-cta book-option__btn book-option__phone">
+                            <Phone size={22} aria-hidden="true" />
+                            <span className="sr-only">{dict.practice.callLong}: </span>
+                            {PHONE_DISPLAY}
+                        </a>
+                        <p className="book-option__hours">
+                            <strong>{dict.practice.hoursLabel}:</strong> {dict.practice.hoursShort}
+                        </p>
+                        <p className="book-option__note">{dict.bookPage.callSick}</p>
                     </section>
                 </div>
 

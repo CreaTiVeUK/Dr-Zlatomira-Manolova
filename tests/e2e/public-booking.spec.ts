@@ -29,10 +29,10 @@ test.describe('Public booking', () => {
         await expect(page.locator('header a[href="/book"]').first()).toBeAttached();
     });
 
-    test('outside /book, the only call links are the header and the floating button', async ({ page }) => {
+    test('outside /book, the floating button is the only call link', async ({ page }) => {
         for (const path of ['/', '/about', '/services', '/contact']) {
             await page.goto(path);
-            await expect(page.locator('a[href^="tel:+359"]'), path).toHaveCount(2);
+            await expect(page.locator('a[href^="tel:+359"]'), path).toHaveCount(1);
         }
     });
 
