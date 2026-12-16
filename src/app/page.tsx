@@ -22,10 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-function stripLeadingBullet(value: string) {
-  return value.replace(/^[•\-\s]+/, "").trim();
-}
-
 const servicesLead = {
   bg: "От профилактични прегледи до специализирана диагностика и неонатална подкрепа.",
   en: "From preventive checkups to specialized diagnostics and newborn support.",
@@ -56,12 +52,7 @@ export default async function Home() {
             </div>
             <p className="home-hero__info">
               <Clock size={18} aria-hidden="true" />
-              <span>
-                {dict.practice.hoursShort}
-                <span aria-hidden="true"> · </span>
-                <span className="sr-only">. </span>
-                {dict.practice.nzokShort}
-              </span>
+              <span>{dict.practice.hoursShort}</span>
             </p>
           </div>
           <div className="home-hero__media">
@@ -169,29 +160,8 @@ export default async function Home() {
                 );
               })}
             </ul>
+            {/* Short on purpose: the full bio and qualifications are on /about. */}
             <p>{about.bio1}</p>
-            <p>{about.bio2}</p>
-            <p>{about.bio3}</p>
-            <p>{about.bio4}</p>
-
-            <div className="qual-grid">
-              <div className="qual-card">
-                <h3 className="qual-card__title">{about.qualifications}</h3>
-                <ul className="list-checked">
-                  {about.qualList.map((item, i) => (
-                    <li key={i}>{stripLeadingBullet(item)}</li>
-                  ))}
-                </ul>
-              </div>
-              <div className="qual-card">
-                <h3 className="qual-card__title">{about.specialties}</h3>
-                <ul className="list-checked">
-                  {about.specList.map((item, i) => (
-                    <li key={i}>{stripLeadingBullet(item)}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
 
             <div className="btn-group">
               <Link href="/about" className="btn btn-outline">
@@ -255,12 +225,10 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* Prices & NHIF, the last block above the footer. The FAQPage
-          JSON-LD is emitted here only; /book and /contact show the same
-          accordion without markup (Google: mark up a repeated FAQ once). */}
+      {/* Prices & NHIF, the last block above the footer, with FAQPage JSON-LD. */}
       <section className="section-padding bg-soft site-section">
         <div className="container">
-          <PracticeFaq dict={dict} lang={lang} withSchema />
+          <PracticeFaq dict={dict} lang={lang} />
         </div>
       </section>
     </div>

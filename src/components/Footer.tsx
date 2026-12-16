@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CalendarCheck, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { usePathname } from "next/navigation";
 import { DIRECTIONS_URL } from "@/lib/google-business";
@@ -21,12 +21,6 @@ export default function Footer() {
                         <p>
                             {dict.footer.desc}
                         </p>
-                        <div className="btn-group footer-cta" style={{ marginTop: "1rem" }}>
-                            <Link href="/book" className="btn btn-cta-outline">
-                                <CalendarCheck size={18} aria-hidden="true" />
-                                {dict.practice.bookLong}
-                            </Link>
-                        </div>
                     </div>
                     <div className="footer-card">
                         <h3>{dict.footer.links}</h3>

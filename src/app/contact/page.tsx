@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import PracticeFaq from "@/components/PracticeFaq";
-import PracticeInfo from "@/components/PracticeInfo";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -58,8 +56,6 @@ export default async function ContactPage() {
               </figure>
             </div>
 
-            <PracticeInfo dict={dict} location="contact" />
-            <PracticeFaq dict={dict} lang={lang} />
           </div>
         </div>
       </div>

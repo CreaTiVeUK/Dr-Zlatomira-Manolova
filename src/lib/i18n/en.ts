@@ -131,7 +131,7 @@ export const en = {
                 { title: "Heads a children's hospital department", text: "Head of the Second Paediatric Department, MHAT Pazardzhik" },
                 { title: "“You are our future” nomination", text: "Bulgarian Medical Association, 2023" },
             ],
-            bioBtn: "Read Full Interview",
+            bioBtn: "Full biography",
             imageAlt: "Dr. Manolova-Peneva with patient"
         },
         heroImageAlt: "The practice waiting room - tree wall, bench and children's artwork",
@@ -145,7 +145,6 @@ export const en = {
         // Hand-mirrored from CLINIC_SCHEDULE (src/lib/clinic-hours.ts).
         hoursShort: "Tue 14–18 · Thu 9–18 · Sat 9–14",
         otherDays: "Other days - please call.",
-        nzokShort: "We work with the NHIF (НЗОК)",
         nzokNote: "We work with the NHIF (НЗОК) - bring a code 17 referral from your GP.",
         addressLabel: "Address",
         directions: "Get directions",
@@ -239,11 +238,9 @@ export const en = {
         faq: {
             title: "FREQUENTLY ASKED QUESTIONS",
             items: [
-                { q: "How do I book an urgent appointment?", a: "Call the practice on 088 555 7110 - if your child is unwell, we'll tell you what to do next. You can also book online through Superdoc." },
                 { q: "Do you work with private health insurance?", a: "We issue an invoice for the consultation, which you can submit to your health insurer for reimbursement." },
                 { q: "Do you offer video consultations?", a: "No. For follow-up questions after a visit, registered patients can message Dr. Manolova-Peneva through the secure messages in their account on this site." },
                 { q: "What age range do you accept?", a: "Dr. Manolova-Peneva sees children from age 0 to 18 - from newborns through to teenagers." },
-                { q: "How do I prepare my child for their first appointment?", a: "Please bring your child's medical records and a form of ID. For infants, a favourite toy can help keep them calm." },
                 { q: "What should I do if my baby under 3 months has a fever?", a: "Any temperature above 38°C in a baby under 3 months requires immediate medical assessment. Call the clinic directly or contact emergency services (112)." },
                 { q: "Do you provide vaccinations on the national immunisation schedule?", a: "Vaccinations are administered by the child's general practitioner (GP). I can advise and give guidance on immunisations, but I do not carry out the vaccination itself." },
                 { q: "Is parking available near the clinic?", a: "The clinic is located in Zh.K. Trakiya, with ample parking near address A11, Zahari Zograf neighbourhood." }

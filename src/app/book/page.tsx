@@ -3,7 +3,6 @@ import Image from "next/image";
 import { CalendarCheck, ExternalLink, Phone } from "lucide-react";
 import PageIntro from "@/components/PageIntro";
 import PracticeInfo from "@/components/PracticeInfo";
-import PracticeFaq from "@/components/PracticeFaq";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
 import { PHONE_DISPLAY, PHONE_HREF, SUPERDOC_URL } from "@/lib/practice";
@@ -29,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BookPage() {
-    const { dict, lang } = await getDictionary();
+    const { dict } = await getDictionary();
 
     return (
         <div className="page-shell page-shell--soft" data-track-location="book_page">
@@ -72,7 +71,6 @@ export default async function BookPage() {
                 </div>
 
                 <PracticeInfo dict={dict} location="book_page" />
-                <PracticeFaq dict={dict} lang={lang} />
             </div>
         </div>
     );

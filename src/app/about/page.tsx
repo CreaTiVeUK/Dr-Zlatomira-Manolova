@@ -43,29 +43,6 @@ export default async function AboutPage() {
     ],
   };
 
-  const pressLinks = [
-    {
-      title: lang === "bg"
-        ? "Педиатрията не се побира в учебници, тя се живее"
-        : "Paediatrics cannot fit in textbooks - it is lived",
-      outlet: "Педиатрия плюс • 2025",
-      href: "https://pediatria-bg.eu/д-р-златомира-манолова-пенева-педиа/",
-    },
-    {
-      title: lang === "bg"
-        ? "Хуманност и изкуство в педиатрията"
-        : "Humanity and art in paediatrics",
-      outlet: "Darik News • 2024",
-      href: "https://darik.bg/osmoklasnici-preobraziha-steni-vav-vtoro-detsko-otdelenie-na-mbal-pazardzik",
-    },
-    {
-      title: lang === "bg"
-        ? "Назначение за Началник на Второ отделение"
-        : "Appointed Head of Second Paediatric Ward",
-      outlet: "МБАЛ Пазарджик • 2023",
-      href: "https://www.mbal-pz.com/home/685-%D0%B4-%D1%80-%D0%B7-%D0%BC%D0%B0%D0%BD%D0%BE%D0%BB%D0%BE%D0%B2%D0%B0-%D0%B4%D0%B5%D1%86%D0%B0%D1%82%D0%B0-%D0%B8%D0%BC%D0%B0%D1%82-%D1%81%D0%BF%D0%B5%D1%86%D0%B8%D1%84%D0%B8%D1%87%D0%B5%D0%BD-%D0%B7%D0%B0%D1%80%D1%8F%D0%B4-%D0%BA%D0%BE%D0%B9%D1%82%D0%BE-%D0%BC%D0%B5-%D0%BC%D0%BE%D1%82%D0%B2%D0%B8%D1%80%D0%B0-%D0%B4%D0%B0-%D1%81%D1%8A%D0%BC-%D0%B4%D0%B5%D1%82%D1%81%D0%BA%D0%B8-%D0%BB%D0%B5%D0%BA%D0%B0%D1%80",
-    },
-  ];
 
   return (
     <>
@@ -131,31 +108,6 @@ export default async function AboutPage() {
             </div>
           </div>
 
-          {/* Press & recognition */}
-          <section style={{ marginBottom: "4rem" }}>
-            <h2 style={{ marginBottom: "1.5rem" }}>
-              {lang === "bg" ? "В медиите и академичната общност" : "Press & recognition"}
-            </h2>
-            <div className="article-list">
-              {pressLinks.map((item) => (
-                <article key={item.href} className="article-card">
-                  <div className="article-card__meta">{item.outlet}</div>
-                  <h3>{item.title}</h3>
-                  <div className="article-card__footer">
-                    <a
-                      href={item.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="card-link"
-                      style={{ color: "var(--primary-teal)", fontWeight: 700 }}
-                    >
-                      {lang === "bg" ? "ПРОЧЕТЕТЕ →" : "READ →"}
-                    </a>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
         </div>
       </div>
     </>

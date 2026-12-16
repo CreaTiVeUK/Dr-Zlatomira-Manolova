@@ -13,23 +13,19 @@ export function practiceFaqItems(dict: Dictionary): { q: string; a: string; nzok
 }
 
 /**
- * "Prices & NHIF" accordion, shown on the home page, /book and /contact.
+ * "Prices & NHIF" accordion, shown on the home page only (with FAQPage
+ * JSON-LD). Don't repeat it on other pages: the owner asked for no repeats,
+ * and Google wants a repeated Q&A marked up once.
  *
  * Uses native <details>/<summary>: keyboard and screen-reader support comes
  * built in, and every answer is in the HTML for crawlers.
- *
- * withSchema: emit FAQPage JSON-LD. Pass it on ONE page only (the home
- * page). Google's FAQ guidelines say a Q&A repeated across a site should be
- * marked up once.
  */
 export default function PracticeFaq({
     dict,
     lang,
-    withSchema = false,
 }: {
     dict: Dictionary;
     lang: "en" | "bg";
-    withSchema?: boolean;
 }) {
     const items = practiceFaqItems(dict);
     const schema = {
@@ -45,9 +41,7 @@ export default function PracticeFaq({
 
     return (
         <section className="practice-faq" aria-labelledby="practice-faq-title" data-track-location="faq">
-            {withSchema ? (
-                <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-            ) : null}
+            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
             <div className="practice-faq__intro">
                 <h2 id="practice-faq-title">{dict.faq.title}</h2>
                 <p>{dict.faq.subtitle}</p>

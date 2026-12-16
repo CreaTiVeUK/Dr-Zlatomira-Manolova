@@ -335,14 +335,6 @@
   margin-top: 0.15rem;
   color: var(--primary-teal);
 }
-.qual-card__title {
-  margin-bottom: 0.8rem;
-  font-size: 0.82rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--primary-teal);
-  text-align: center;
-}
 .service-card__link {
   font-family: var(--font-heading);
   font-weight: 700;
@@ -587,10 +579,11 @@
   width: 1.3em;
   height: 1.3em;
 }
-/* Room under the footer so its last line never sits behind the buttons, and
+/* Room inside the footer so its last line never sits behind the buttons
+   (on body it showed as a cream strip under the dark footer), and
    keyboard-focus scrolling stays clear of them. */
-body:has(.floating-actions) {
-  padding-bottom: calc(3 * var(--floating-call-font) + 1.75rem + env(safe-area-inset-bottom) + var(--cookie-banner-space, 0px));
+body:has(.floating-actions) .footer {
+  padding-bottom: calc(3 * var(--floating-call-font) + 2.75rem + env(safe-area-inset-bottom) + var(--cookie-banner-space, 0px));
 }
 html:has(.floating-actions) {
   scroll-padding-bottom: calc(3 * var(--floating-call-font) + 1.75rem + var(--cookie-banner-space, 0px));
