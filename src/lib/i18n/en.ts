@@ -18,7 +18,6 @@ export const en = {
         loadError: "Failed to load messages. Please reload the page to try again.",
         sendError: "Your message was not sent. Please try again."
     },
-    emergency: "In an emergency, call 112",
     header: {
         utility: "Specialized pediatric care in Plovdiv",
         ageGroup: "Ages 0-18 years",
@@ -40,14 +39,9 @@ export const en = {
         closeMenu: "Close navigation menu",
     },
     footer: {
-        title: "Manolova-Peneva Pediatrics",
-        desc: "Providing expert and compassionate pediatric care for children of all ages. Based in Plovdiv.",
-        links: "QUICK LINKS",
-        location: "LOCATION",
         medicalCenter: "Dr. Zlatomira Manolova-Peneva - Paediatric Practice",
         addressMain: "A11, Zahari Zograf Neighbourhood, Trakiya, 4000 Plovdiv, Bulgaria",
         phone: "088 555 7110",
-        hours: "OPENING HOURS",
         // Must match CLINIC_SCHEDULE in src/lib/clinic-hours.ts and the JSON-LD in layout.tsx.
         hoursDetails: {
             lines: ["Tue: 14:00 – 18:00", "Thu: 09:00 – 18:00", "Sat: 09:00 – 14:00"]
@@ -204,6 +198,7 @@ export const en = {
         loginRequired: "Please log in to book an appointment."
     },
     contact: {
+        infoTitle: "Address and opening hours",
         title: "Book an Appointment",
         subtitle: "Contact Dr. Manolova-Peneva for expert pediatric care and clinical diagnostics.",
         clinics: "Location",

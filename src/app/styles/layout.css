@@ -667,7 +667,7 @@
   position: relative;
   overflow: clip;
   margin-top: 4rem;
-  padding: 5rem 0 2rem;
+  padding: 1.5rem 0;
   background:
     radial-gradient(circle at top right, rgba(134, 184, 235, 0.14), transparent 28%),
     linear-gradient(180deg, color-mix(in srgb, var(--bg-footer) 92%, white 8%), var(--bg-footer));
@@ -682,113 +682,8 @@
   pointer-events: none;
 }
 
-.footer-grid {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1.2fr repeat(3, minmax(0, 1fr));
-  gap: 1.2rem;
-}
-
-.footer-card {
-  padding: 1.35rem;
-  border-radius: 22px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(14px);
-}
-
-.footer-card h3,
-.footer-card h4 {
-  margin-bottom: 1rem;
-  color: white;
-  font-size: 0.92rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.footer-list {
-  display: grid;
-  gap: 0.75rem;
-}
-
-.footer-list a,
-.footer p,
-.footer li {
+.footer p {
   color: var(--text-footer-muted);
-}
-
-/* The global `strong { color: var(--text-charcoal) }` rule (dark navy, meant
-   for light backgrounds) otherwise wins over this section's inherited light
-   color for any <strong> nested in it — direct rules on an element always
-   beat an ancestor's color, regardless of the ancestor selector's
-   specificity — rendering near-invisible dark-on-near-black text. */
-.footer strong {
-  color: white;
-}
-
-.footer-card--link {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
-}
-
-.footer-card--link:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.09);
-}
-
-.footer-location-link {
-  display: block;
-  line-height: 1.6;
-}
-
-.footer-location-link__icon {
-  display: inline;
-  vertical-align: middle;
-  margin-left: 0.35rem;
-  opacity: 0.7;
-}
-
-.footer-location-link:hover .footer-location-link__icon {
-  opacity: 1;
-}
-
-.footer-list a:hover {
-  color: white;
-}
-
-.footer-emergency {
-  margin-top: 1rem;
-}
-
-.emergency-link {
-  display: inline-flex;
-  align-items: center;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0.5rem;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  border-radius: 8px;
-  touch-action: manipulation;
-}
-
-.emergency-link:hover {
-  text-decoration-thickness: 2px;
-}
-
-.emergency-link:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-
-.emergency-link--contact {
-  color: var(--text-error);
-  background: var(--bg-error);
-  border-inline-start: 3px solid currentColor;
 }
 
 .footer-bottom {
@@ -797,9 +692,6 @@
   justify-content: space-between;
   gap: 1rem;
   align-items: center;
-  padding-top: 1.8rem;
-  margin-top: 2rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
   color: var(--text-footer-muted);
 }
 
@@ -877,12 +769,6 @@
 }
 
 /* ── 44px targets in the footer ─────────────────────────────────────────── */
-/* :not(.footer-location-link) matters — that link wraps a bold heading plus
-   an address across several lines, and inline-flex turns each of its text
-   runs into a separate flex item (a "columns" split, heading in one, address
-   in another) instead of letting it flow as one block. Its own multi-line
-   content already clears 44px without this rule. */
-.footer-list a:not(.footer-location-link),
 .footer-bottom__links a {
   display: inline-flex;
   align-items: center;

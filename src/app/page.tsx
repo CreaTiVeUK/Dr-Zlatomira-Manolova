@@ -50,10 +50,23 @@ export default async function Home() {
                 {dict.practice.bookLong}
               </Link>
             </div>
-            <p className="home-hero__info">
-              <Clock size={18} aria-hidden="true" />
-              <span>{dict.practice.hoursShort}</span>
-            </p>
+            <div className="home-hero__hours">
+              <Clock size={20} aria-hidden="true" />
+              <div>
+                <strong>{dict.practice.hoursLabel}</strong>
+                <ul>
+                  {dict.footer.hoursDetails.lines.map((line) => {
+                    const [day, time] = line.split(": ");
+                    return (
+                      <li key={line}>
+                        <span className="home-hero__day">{day}</span>
+                        {time}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
           </div>
           <div className="home-hero__media">
             <Image

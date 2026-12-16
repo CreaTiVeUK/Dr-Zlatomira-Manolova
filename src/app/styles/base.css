@@ -120,10 +120,10 @@ strong {
   color: var(--text-charcoal);
 }
 
+/* No bottom padding for the cookie banner here: the footer below already
+   reserves that room (conversion.css), so this only left an empty band. */
 main.site-main {
   min-height: calc(100vh - 220px);
-  padding-bottom: calc(env(safe-area-inset-bottom) + var(--cookie-banner-space, 0px));
-  transition: padding-bottom var(--transition-fast);
 }
 
 .skip-link {

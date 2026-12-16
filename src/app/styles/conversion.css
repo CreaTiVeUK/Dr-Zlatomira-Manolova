@@ -1,5 +1,5 @@
 /* ═══ Call / book conversion UI ════════════════════════════════════════════
-   Every call and book button uses .btn-cta (filled) or .btn-cta-outline.
+   Every call and book button uses .btn-cta.
    Colours come from the --cta tokens in variables.css (contrast noted there).
    This file loads after responsive.css, so its rules win equal-specificity
    ties with the generic breakpoints. */
@@ -16,30 +16,10 @@
   border-color: var(--cta-hover);
   color: #fff;
 }
-.btn-cta-outline {
-  background: var(--surface-card-strong);
-  border: 2px solid var(--cta-border);
-  color: var(--cta-ink);
-}
-.btn-cta-outline:hover:not(:disabled) {
-  background: var(--cta-tint);
-  color: var(--cta-ink);
-}
 .btn-lg {
   min-height: 56px;
   padding: 0.95rem 1.5rem;
   font-size: 1.02rem;
-}
-
-/* On the dark footer the outline variant goes white. */
-.footer .btn-cta-outline {
-  background: transparent;
-  border-color: rgba(255, 255, 255, 0.72);
-  color: #fff;
-}
-.footer .btn-cta-outline:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
 }
 
 /* Anonymous visitors have no account menu: drop the empty slot and its gap. */
@@ -95,18 +75,35 @@
   gap: 0.85rem;
   margin-top: 1.6rem;
 }
-.home-hero__info {
+/* Opening hours under the hero button: one day per line, days aligned. */
+.home-hero__hours {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
-  margin-top: 1.15rem;
-  font-weight: 600;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
   color: var(--text-charcoal);
 }
-.home-hero__info svg {
+.home-hero__hours svg {
   flex: none;
-  margin-top: 0.2rem;
+  margin-top: 0.15rem;
   color: var(--primary-teal);
+}
+.home-hero__hours strong {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.home-hero__hours ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.home-hero__day {
+  display: inline-block;
+  min-width: 3rem;
+  font-weight: 700;
 }
 .home-hero__media {
   position: relative;
@@ -583,7 +580,7 @@
    (on body it showed as a cream strip under the dark footer), and
    keyboard-focus scrolling stays clear of them. */
 body:has(.floating-actions) .footer {
-  padding-bottom: calc(3 * var(--floating-call-font) + 2.75rem + env(safe-area-inset-bottom) + var(--cookie-banner-space, 0px));
+  padding-bottom: calc(3 * var(--floating-call-font) + 2.5rem + env(safe-area-inset-bottom) + var(--cookie-banner-space, 0px));
 }
 html:has(.floating-actions) {
   scroll-padding-bottom: calc(3 * var(--floating-call-font) + 1.75rem + var(--cookie-banner-space, 0px));

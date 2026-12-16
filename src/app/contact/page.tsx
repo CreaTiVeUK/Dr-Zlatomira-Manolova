@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import PracticeInfo from "@/components/PracticeInfo";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
 
@@ -55,6 +56,8 @@ export default async function ContactPage() {
                 <Image src="/photo-access.jpg" alt={lang === "bg" ? "Достъп до кабинета - навес и равен вход без стъпала" : "Access to the practice - covered, step-free entrance"} fill sizes="(max-width: 860px) 50vw, 410px" style={{ objectFit: "cover" }} />
               </figure>
             </div>
+
+            <PracticeInfo dict={dict} location="contact" title={dict.contact.infoTitle} visitOnly />
 
           </div>
         </div>

@@ -5,39 +5,46 @@ import { DIRECTIONS_URL } from "@/lib/google-business";
 
 /**
  * НЗОК note, price, address with directions, and opening hours: what a
- * parent checks before deciding to call. Used on /book and /contact.
+ * parent checks before deciding to call. /book shows all four; /contact
+ * shows only address and hours (visitOnly), since the footer no longer has them.
  */
 export default function PracticeInfo({
     dict,
     location,
     title,
+    visitOnly = false,
 }: {
     dict: Dictionary;
     location: string;
     title?: string;
+    visitOnly?: boolean;
 }) {
     return (
         <section className="practice-info" aria-labelledby={`practice-info-${location}`} data-track-location={location}>
             <h2 id={`practice-info-${location}`}>{title ?? dict.bookPage.infoTitle}</h2>
             <dl className="practice-info__grid">
-                <div className="practice-info__item">
-                    <dt>
-                        <Image src="/nzok-logo.svg" alt="" width={32} height={36} className="nzok-logo" />
-                        {dict.bookPage.nzokLabel}
-                    </dt>
-                    <dd>{dict.practice.nzokNote}</dd>
-                </div>
-                <div className="practice-info__item">
-                    <dt>
-                        <Wallet size={18} aria-hidden="true" />
-                        {dict.bookPage.priceLabel}
-                    </dt>
-                    <dd>
-                        {dict.bookPage.priceLines.map((line) => (
-                            <span key={line} className="practice-info__line">{line}</span>
-                        ))}
-                    </dd>
-                </div>
+                {visitOnly ? null : (
+                    <>
+                        <div className="practice-info__item">
+                            <dt>
+                                <Image src="/nzok-logo.svg" alt="" width={32} height={36} className="nzok-logo" />
+                                {dict.bookPage.nzokLabel}
+                            </dt>
+                            <dd>{dict.practice.nzokNote}</dd>
+                        </div>
+                        <div className="practice-info__item">
+                            <dt>
+                                <Wallet size={18} aria-hidden="true" />
+                                {dict.bookPage.priceLabel}
+                            </dt>
+                            <dd>
+                                {dict.bookPage.priceLines.map((line) => (
+                                    <span key={line} className="practice-info__line">{line}</span>
+                                ))}
+                            </dd>
+                        </div>
+                    </>
+                )}
                 <div className="practice-info__item">
                     <dt>
                         <MapPin size={18} aria-hidden="true" />

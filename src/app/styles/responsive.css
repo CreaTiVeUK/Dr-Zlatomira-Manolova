@@ -231,10 +231,6 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .footer-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .admin-sidebar {
     transform: translateX(-100%);
     opacity: 0;
@@ -340,8 +336,7 @@
 
   .appointments-summary,
   .qual-grid,
-  .form-grid--two,
-  .footer-grid {
+  .form-grid--two {
     grid-template-columns: 1fr;
   }
 
@@ -391,7 +386,6 @@
     align-items: flex-start;
   }
 
-  .footer-card,
   .footer-bottom,
   .footer-bottom__links {
     justify-content: center;
