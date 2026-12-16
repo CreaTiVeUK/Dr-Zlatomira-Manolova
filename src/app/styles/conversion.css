@@ -46,7 +46,7 @@
 .header-user:empty {
   display: none;
 }
-/* Desktop: logo and six nav items must fit the 1200px
+/* Desktop: logo and the nav items must fit the 1200px
    container in Bulgarian (the longest labels). Measured 2026-12-15: they
    needed 1324px before these reductions, about 1170px after. */
 @media (min-width: 1281px) {

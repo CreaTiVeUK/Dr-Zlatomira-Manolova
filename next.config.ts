@@ -45,6 +45,9 @@ const nextConfig: NextConfig = {
       // Newborn care merged into the main services page as its own section
       // on 2026-09-15, rather than living on its own route.
       { source: "/services/newborn", destination: "/services#newborn", permanent: true },
+      // The thin "conditions" list page was removed on 2026-12-16; /services
+      // covers the same care and keeps the neonatal list.
+      { source: "/conditions", destination: "/services", permanent: true },
     ];
   },
   experimental: {

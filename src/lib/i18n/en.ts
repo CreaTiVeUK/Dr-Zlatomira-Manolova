@@ -31,7 +31,6 @@ export const en = {
         nav: {
             home: "HOME",
             services: "SERVICES",
-            conditions: "CONDITIONS",
             resources: "RESOURCES",
             book: "BOOK NOW",
             contact: "CONTACT",
@@ -230,12 +229,8 @@ export const en = {
         },
     },
     conditions: {
-        title: "Treated Conditions",
-        subtitle: "Dr. Manolova-Peneva provides expert assessment and management of a wide range of pediatric conditions - from common childhood illnesses to complex chronic diseases.",
-        respiratory: { title: "Respiratory", list: ["• Wheezing", "• Chronic Cough", "• Chest Infections"] },
-        gastro: { title: "Gastrointestinal", list: ["• Reflux & Vomiting", "• Abdominal Pain", "• Constipation"] },
-        neonatal: { title: "Neonatal", list: ["• Colic", "• Breastfeeding and feeding support", "• Regurgitation and gastro-oesophageal reflux", "• Insufficient weight gain", "• Weaning and introducing solid foods", "• Jaundice monitoring", "• Umbilical stump care", "• Skin changes and rashes", "• Sleep disturbances and prolonged crying", "• Changes in stools (constipation or diarrhoea)"] },
-        general: { title: "Acute Conditions", list: ["• High Fever", "• Acute Viral Infections", "• Respiratory Distress"] }
+        // Shown on /services (newborn section); the /conditions page was removed.
+        neonatal: { list: ["• Colic", "• Breastfeeding and feeding support", "• Regurgitation and gastro-oesophageal reflux", "• Insufficient weight gain", "• Weaning and introducing solid foods", "• Jaundice monitoring", "• Umbilical stump care", "• Skin changes and rashes", "• Sleep disturbances and prolonged crying", "• Changes in stools (constipation or diarrhoea)"] },
     },
     resources: {
         title: "Knowledge Base",

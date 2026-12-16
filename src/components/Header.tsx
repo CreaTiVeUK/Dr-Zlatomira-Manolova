@@ -73,7 +73,6 @@ export default function Header({ user }: HeaderProps) {
     const navItems = [
         { href: "/", label: dict.header.nav.home },
         { href: "/services", label: dict.header.nav.services },
-        { href: "/conditions", label: dict.header.nav.conditions },
         { href: "/resources", label: dict.header.nav.resources },
         // /book is public: call or book on Superdoc. The account-based
         // calendar lives at /book/online and is not linked publicly for now.

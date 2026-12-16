@@ -3,7 +3,6 @@ import { expect, test, type Page } from "@playwright/test";
 const publicRoutes = [
   "/",
   "/services",
-  "/conditions",
   "/resources",
   "/contact",
   "/login",
