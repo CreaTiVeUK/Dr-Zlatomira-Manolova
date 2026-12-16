@@ -50,7 +50,6 @@ export default async function BookPage() {
                             <ExternalLink size={18} aria-hidden="true" />
                             <span className="sr-only"> ({dict.practice.newTab})</span>
                         </a>
-                        <p className="book-option__note">{dict.bookPage.superdocNote}</p>
                     </section>
 
                     <section className="book-option" aria-labelledby="book-option-call">
@@ -58,15 +57,11 @@ export default async function BookPage() {
                             <Phone size={26} />
                         </span>
                         <h2 id="book-option-call">{dict.bookPage.callTitle}</h2>
-                        <a href={PHONE_HREF} className="btn btn-cta book-option__btn book-option__phone">
+                        <a href={PHONE_HREF} className="btn btn-cta book-option__btn">
                             <Phone size={22} aria-hidden="true" />
                             <span className="sr-only">{dict.practice.callLong}: </span>
                             {PHONE_DISPLAY}
                         </a>
-                        <p className="book-option__hours">
-                            <strong>{dict.practice.hoursLabel}:</strong> {dict.practice.hoursShort}
-                        </p>
-                        <p className="book-option__note">{dict.bookPage.callSick}</p>
                     </section>
                 </div>
 

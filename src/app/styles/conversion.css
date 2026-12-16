@@ -386,23 +386,11 @@
 .book-option h2 {
   font-size: clamp(1.5rem, 3vw, 2rem);
 }
+/* Both options get the same button: same height, same text size. */
 .book-option__btn {
   width: 100%;
-  min-height: 60px;
-  font-size: 1.1rem;
-}
-.book-option__phone {
-  min-height: 72px;
-  font-size: clamp(1.45rem, 4vw, 1.9rem);
-  letter-spacing: 0.02em;
-}
-.book-option__hours {
-  font-size: 1.02rem;
-}
-.book-option__note {
-  font-size: 1.02rem;
-  font-weight: 600;
-  color: var(--text-charcoal);
+  min-height: 68px;
+  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
 }
 
 /* ── Practice info (НЗОК, price, address, hours) ──────────────────────── */

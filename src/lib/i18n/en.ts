@@ -137,7 +137,6 @@ export const en = {
         bookLong: "Book an appointment",
         hoursLabel: "Opening hours",
         // Hand-mirrored from CLINIC_SCHEDULE (src/lib/clinic-hours.ts).
-        hoursShort: "Tue 14–18 · Thu 9–18 · Sat 9–14",
         otherDays: "Other days - please call.",
         nzokNote: "We work with the NHIF (НЗОК) - bring a code 17 referral from your GP.",
         addressLabel: "Address",
@@ -151,10 +150,8 @@ export const en = {
         title: "Book a visit with Dr. Manolova-Peneva",
         subtitle: "Choose whichever way is easier for you.",
         callTitle: "Call us",
-        callSick: "If your child is unwell, call us and we'll tell you what to do next.",
         superdocTitle: "Book on Superdoc",
         superdocBtn: "Open Superdoc",
-        superdocNote: "Quick online booking, no sign-up needed here.",
         infoTitle: "Before your visit",
         nzokLabel: "NHIF (НЗОК)",
         priceLabel: "Visit without a referral",
