@@ -44,7 +44,7 @@ export const bg: Dictionary = {
         phone: "088 555 7110",
         // Must match CLINIC_SCHEDULE in src/lib/clinic-hours.ts and the JSON-LD in layout.tsx.
         hoursDetails: {
-            lines: ["Вт: 14:00 – 18:00", "Чт: 09:00 – 18:00", "Сб: 09:00 – 14:00"]
+            lines: ["Вторник: 14:00 – 18:00", "Четвъртък: 09:00 – 18:00", "Събота: 09:00 – 14:00"]
         },
         rights: "Д-р Златомира Манолова-Пенева. Всички права запазени.",
         privacy: "Политика за поверителност",

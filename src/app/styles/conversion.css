@@ -102,7 +102,7 @@
 }
 .home-hero__day {
   display: inline-block;
-  min-width: 3rem;
+  min-width: 7.5rem; /* fits "Четвъртък" / "Thursday" so the times line up */
   font-weight: 700;
 }
 .home-hero__media {

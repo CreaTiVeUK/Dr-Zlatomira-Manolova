@@ -44,7 +44,7 @@ export const en = {
         phone: "088 555 7110",
         // Must match CLINIC_SCHEDULE in src/lib/clinic-hours.ts and the JSON-LD in layout.tsx.
         hoursDetails: {
-            lines: ["Tue: 14:00 – 18:00", "Thu: 09:00 – 18:00", "Sat: 09:00 – 14:00"]
+            lines: ["Tuesday: 14:00 – 18:00", "Thursday: 09:00 – 18:00", "Saturday: 09:00 – 14:00"]
         },
         rights: "Dr. Zlatomira Manolova-Peneva. All rights reserved.",
         privacy: "Privacy Policy",
