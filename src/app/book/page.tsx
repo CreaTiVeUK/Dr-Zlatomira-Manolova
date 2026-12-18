@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { CalendarCheck, ExternalLink, Phone } from "lucide-react";
-import PageIntro from "@/components/PageIntro";
 import PracticeInfo from "@/components/PracticeInfo";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
@@ -33,7 +32,8 @@ export default async function BookPage() {
     return (
         <div className="page-shell page-shell--soft" data-track-location="book_page">
             <div className="container stack-lg">
-                <PageIntro eyebrow={dict.bookPage.eyebrow} title={dict.bookPage.title} subtitle={dict.bookPage.subtitle} />
+                {/* Not shown (the owner wants the two options first), but the page still needs an h1 for search engines and screen readers. */}
+                <h1 className="sr-only">{dict.bookPage.title}</h1>
 
                 <div className="book-options">
                     <section className="book-option" aria-labelledby="book-option-superdoc">

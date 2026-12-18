@@ -146,9 +146,7 @@ export const en = {
     bookPage: {
         metaTitle: "Book an appointment",
         metaDescription: "Book a visit with Dr. Zlatomira Manolova-Peneva, paediatrician in Trakiya, Plovdiv: call 088 555 7110 or book online on Superdoc.",
-        eyebrow: "Book an appointment",
         title: "Book a visit with Dr. Manolova-Peneva",
-        subtitle: "Choose whichever way is easier for you.",
         callTitle: "Call us",
         superdocTitle: "Book on Superdoc",
         superdocBtn: "Open Superdoc",

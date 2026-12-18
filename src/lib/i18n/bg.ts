@@ -144,9 +144,7 @@ export const bg: Dictionary = {
     bookPage: {
         metaTitle: "Запишете час",
         metaDescription: "Запишете час при д-р Златомира Манолова-Пенева, педиатър в кв. Тракия, Пловдив: обадете се на 088 555 7110 или запишете час онлайн в Superdoc.",
-        eyebrow: "Запишете час",
         title: "Запишете час при д-р Манолова-Пенева",
-        subtitle: "Изберете по-удобния за вас начин.",
         callTitle: "Обадете се",
         superdocTitle: "Запишете час в Superdoc",
         superdocBtn: "Към Superdoc",
