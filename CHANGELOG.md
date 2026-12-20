@@ -1,3 +1,9 @@
+## [1.5.2](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.5.1...v1.5.2) (2026-12-20)
+
+### Bug Fixes
+
+* **seo:** drop invalid inLanguage from MedicalClinic schema; remove English '5 min read' from BG resources cards ([3fcb18c](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/3fcb18c9b35f5e4afaf6fe47764dde8075c6134c))
+
 ## [1.5.1](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.5.0...v1.5.1) (2026-12-20)
 
 ### Bug Fixes
