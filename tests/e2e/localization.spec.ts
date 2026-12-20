@@ -42,8 +42,12 @@ test.describe('Default language (no cookie)', () => {
         await page.getByTitle('Switch to English').click();
         await expect(page.getByTitle('Switch to Bulgarian')).toBeVisible();
 
-        const servicesLink = page.locator('footer a[href="/services"]');
-        await expect(servicesLink).toContainText('SERVICES');
+        // The footer has no nav links any more (copyright and legal only), so use the
+        // header; below the desktop breakpoint its links sit behind the menu button.
+        const menu = page.getByRole('button', { name: 'Open navigation menu' });
+        if (await menu.isVisible()) await menu.click();
+        const servicesLink = page.locator('a[href="/services"]:visible').first();
+        await expect(servicesLink).toContainText(/services/i);
         await servicesLink.click();
 
         await expect(page).toHaveURL(/.*services/);
