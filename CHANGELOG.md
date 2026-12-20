@@ -1,3 +1,9 @@
+# [1.7.0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.6.0...v1.7.0) (2026-12-20)
+
+### Features
+
+* holiday closure notice (23 Dec - 4 Jan); Facebook page in doctor sameAs ([4b0bbcd](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/4b0bbcdd6e7fe6a5457addae31e8762c8fef9643))
+
 # [1.6.0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.5.2...v1.6.0) (2026-12-20)
 
 ### Features
