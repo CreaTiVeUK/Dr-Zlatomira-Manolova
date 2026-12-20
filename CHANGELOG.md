@@ -1,3 +1,49 @@
+# [1.5.0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.4.1...v1.5.0) (2026-12-20)
+
+### Bug Fixes
+
+* **ci:** lockfile missing [@emnapi](https://github.com/emnapi) entries, so npm ci failed in CI and Docker ([5bca8dd](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/5bca8dd70bb17ab1e5952a6be6a4d01ed750c526))
+* **deps:** clear all production CVEs — Next 16.4.2, drop unused node-forge ([ac1ea07](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/ac1ea07c98958e4a1f5a74457070586a60b987e5))
+* **deps:** patch dev/CI CVEs — Storybook 10.6.3, Vitest 4.1.12, npm 11.21.1 ([4d5eb9e](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/4d5eb9e0f37cb0c0fcb2357930fd857fee9c8cd7))
+* floating call button at a moderate size for phones, tablets and desktops ([b752520](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/b7525201e25eee727b1808ca4b329c67e58f2330))
+* **gdpr:** purge expired auth tokens and rate-limit the data export ([7f80666](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/7f8066658ae573274d5696d80401bdfaf3c21035))
+* **header:** close the mobile menu on account actions and align the logout row ([93c08d6](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/93c08d6c024b9277c75bb7b5ffd8cc41d2defc1e))
+* point the Superdoc policy link at its real URL ([83efb2b](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/83efb2b716b7fa2749e60e4701a683288d003b95))
+* **privacy:** keep patient email addresses out of the Redis keyspace ([3761407](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/3761407148eb7cac1afc4d312bf6703a6a27bef5))
+* **privacy:** scrub the error-tracker payload before it leaves the server ([d169bfb](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/d169bfbfe44c7a6281486ccb8ecbe5893a451395))
+* remove MBAL Pazardzhik location from the contact page ([4300bf5](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/4300bf532af58e68e7f98e7d41a4821bb095ad70))
+* render admin appointment times in clinic timezone, fix squished taken-slot label ([796568a](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/796568a275d668a1e64b929644e058606ccaf33d))
+* **security:** enforce admin role in the pages, not only in middleware ([a96786d](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/a96786dda65af0a07027fd9c05d30402a844c0a0))
+* stop over-cropping the homepage service card photos ([b6ea241](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/b6ea241919ede132c3f9d754cfc550e919fa0213))
+* use the real photograph for the admin sidebar avatar ([bc6a782](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/bc6a78257e3216821d92c564455d6deb6fcfb7f0))
+
+### Features
+
+* /book buttons the same size; drop the hours and notes under them ([33903eb](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/33903eb7535361008085fe64ca416ca8f285f367))
+* /book opens on the two options; title kept as a hidden h1 ([1316c4d](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/1316c4def1525173eddf121e9e836142fc472147))
+* bigger floating call button and НЗОК emblem ([c53a368](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/c53a368d43534802a10222c096758d7c7bd95444))
+* **book:** Superdoc logo on the Superdoc option; restore round icon badge ([a3ec97d](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/a3ec97db21b47b7e200355d570d2a8f7ac270ad4))
+* call buttons only in the header, the floating button and /book ([d48268d](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/d48268dbc31f9f1cfb7c387edb5c51f9cec65dfc))
+* **contact:** map first, photos side by side, badge renamed to Локация ([0e4003e](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/0e4003e29b04f128e3f9184a0e9572b2818e5e69))
+* **contact:** remove the Administration & Payments card ([9f87bb4](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/9f87bb42ffd8f290bcb032886f991d04823a3d7c))
+* **contact:** remove the inquiry form from the contact page ([58b26a0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/58b26a0f31755c0965a359553f2e346534bd47a2))
+* **contact:** remove the Нашите Локации location card ([81b384d](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/81b384d2c4609395b7410029790d91558ab2d5d7))
+* **conversion:** public /book page, call-first CTAs, Prices & NHIF FAQ, GA4 call/Superdoc events ([9780e0b](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/9780e0b8dff2159e28e4df22925a2157f9d4c04e))
+* floating call button twice as big ([ed62153](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/ed621537bb69c75e87619d780d76d4d953f799fb))
+* floating Superdoc button beside a round icon-only call button ([3a1f4d7](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/3a1f4d7813b25f3a2d14b9b6cbacc605518bb16e))
+* hero hours one day per line; footer down to copyright and legal links ([d8fcd03](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/d8fcd03a099d9adc2fbb9e755f3a932936ed15b0))
+* no header call button; Superdoc first on /book ([db41326](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/db41326905877c61e39f3dcf47178b6972f74dc2))
+* notify the clinic by email on every new booking ([0760af6](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/0760af642cd9315f743fa3f72e1a3ecf1390a206))
+* one floating call button instead of repeated call bands ([d160dc0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/d160dc0ab8bca38cad2d704c15f9d6b8b38e82a0))
+* opening hours use full day names in both languages ([4590ab0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/4590ab055c84d9e7a23ccc3a6eea7bee3879fcc6))
+* remove repeated content across pages ([da2f42b](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/da2f42b0e02e8098d367ce3075cfb5887f3c771c))
+* remove the "Цени и НЗОК" FAQ section from the home page ([27a4490](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/27a4490f41c44d547809c29c7d9b695ca62030c9))
+* remove the thin /conditions page, 308 to /services ([344af05](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/344af056060503dba2daca4e4959f8dc673b643d))
+* replace the Next.js starter favicon with the practice logo ([dc3a2c3](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/dc3a2c3f7ee94fd3b20be049e4b31babe98504ed))
+* **seo:** say "педиатър" on the homepage and link the site to the Maps listing ([614cf99](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/614cf990af51209ab1d8fd9a51d3783b74946d38))
+* use real photographs for the doctor and newborn care ([bd3eafe](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/bd3eafea3d7d536460923df1fdf0a6bd175b5578))
+* НЗОК logo, rapid tests section, real prices; audit fixes ([9033d62](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/9033d629bbf6721aa4e8e3a20061377f9d5a5a4e))
+
 ## [1.4.1](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.4.0...v1.4.1) (2026-09-17)
 
 
