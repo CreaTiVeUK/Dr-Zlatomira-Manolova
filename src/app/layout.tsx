@@ -76,7 +76,7 @@ const structuredData = {
       "telephone": "+359885557110",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "А11, кв. „Захари Зограф“, ж.к. Тракия",
+        "streetAddress": "ж.к. Тракия, бл. 52, вх. В",
         "addressLocality": "Пловдив",
         "addressRegion": "Пловдивска област",
         "postalCode": "4000",

@@ -1,11 +1,11 @@
 import Image from "next/image";
-import { Clock, ExternalLink, MapPin, Wallet } from "lucide-react";
+import { Backpack, Clock, ExternalLink, MapPin, Wallet } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/en";
 import { DIRECTIONS_URL } from "@/lib/google-business";
 
 /**
- * НЗОК note, price, address with directions, and opening hours: what a
- * parent checks before deciding to call. /book shows all four; /contact
+ * НЗОК note, price, address with directions, opening hours and what to bring:
+ * what a parent checks before deciding to call. /book shows all five; /contact
  * shows only address and hours (visitOnly), since the footer no longer has them.
  */
 export default function PracticeInfo({
@@ -72,9 +72,19 @@ export default function PracticeInfo({
                         {dict.footer.hoursDetails.lines.map((line) => (
                             <span key={line} className="practice-info__line">{line}</span>
                         ))}
+                        <span className="practice-info__line">{dict.practice.sameDay}</span>
                         <span className="practice-info__line">{dict.practice.otherDays}</span>
                     </dd>
                 </div>
+                {visitOnly ? null : (
+                    <div className="practice-info__item practice-info__item--wide">
+                        <dt>
+                            <Backpack size={18} aria-hidden="true" />
+                            {dict.bookPage.bringLabel}
+                        </dt>
+                        <dd>{dict.bookPage.bringText}</dd>
+                    </div>
+                )}
             </dl>
         </section>
     );

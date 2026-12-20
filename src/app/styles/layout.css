@@ -697,7 +697,12 @@
 
 .footer-bottom__links {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.footer-bottom__links a {
+  white-space: nowrap;
 }
 
 .cookie-banner {

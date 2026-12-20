@@ -410,6 +410,9 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem 1.5rem;
 }
+.practice-info__item--wide {
+  grid-column: 1 / -1;
+}
 .practice-info__item dt {
   display: flex;
   align-items: center;

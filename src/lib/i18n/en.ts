@@ -40,7 +40,8 @@ export const en = {
     },
     footer: {
         medicalCenter: "Dr. Zlatomira Manolova-Peneva - Paediatric Practice",
-        addressMain: "A11, Zahari Zograf Neighbourhood, Trakiya, 4000 Plovdiv, Bulgaria",
+        addressMain: "Bl. 52, Entrance V, Trakiya, 4000 Plovdiv, Bulgaria",
+        about: "About the doctor",
         phone: "088 555 7110",
         // Must match CLINIC_SCHEDULE in src/lib/clinic-hours.ts and the JSON-LD in layout.tsx.
         hoursDetails: {
@@ -137,6 +138,7 @@ export const en = {
         bookLong: "Book an appointment",
         hoursLabel: "Opening hours",
         // Hand-mirrored from CLINIC_SCHEDULE (src/lib/clinic-hours.ts).
+        sameDay: "Same-day appointments are possible on opening days.",
         otherDays: "Other days - please call.",
         nzokNote: "We work with the NHIF (НЗОК) - bring a code 17 referral from your GP.",
         addressLabel: "Address",
@@ -153,6 +155,8 @@ export const en = {
         infoTitle: "Before your visit",
         nzokLabel: "NHIF (НЗОК)",
         priceLabel: "Visit without a referral",
+        bringLabel: "What to bring",
+        bringText: "Your child's health booklet and an ID document. For a baby, bring a favourite toy to help them settle.",
         priceLines: ["First visit: €35", "Follow-up visit (same issue): €20"],
     },
     // "Prices & NHIF" accordion: home page, /book and /contact.
@@ -184,7 +188,7 @@ export const en = {
         subtitle: "Contact Dr. Manolova-Peneva for expert pediatric care and clinical diagnostics.",
         clinics: "Location",
         medicalCenter: "Dr. Zlatomira Manolova-Peneva - Paediatric Practice",
-        addressMain: "A11, Zahari Zograf Neighbourhood, Trakiya, 4000 Plovdiv, Bulgaria",
+        addressMain: "Bl. 52, Entrance V, Trakiya, 4000 Plovdiv, Bulgaria",
         tel: "Tel",
         email: "Email"
     },
@@ -219,7 +223,7 @@ export const en = {
                 { q: "What age range do you accept?", a: "Dr. Manolova-Peneva sees children from age 0 to 18 - from newborns through to teenagers." },
                 { q: "What should I do if my baby under 3 months has a fever?", a: "Any temperature above 38°C in a baby under 3 months requires immediate medical assessment. Call the clinic directly or contact emergency services (112)." },
                 { q: "Do you provide vaccinations on the national immunisation schedule?", a: "Vaccinations are administered by the child's general practitioner (GP). I can advise and give guidance on immunisations, but I do not carry out the vaccination itself." },
-                { q: "Is parking available near the clinic?", a: "The clinic is located in Zh.K. Trakiya, with ample parking near address A11, Zahari Zograf neighbourhood." }
+                { q: "Is parking available near the clinic?", a: "The clinic is located in Zh.K. Trakiya, with ample parking near Bl. 52, Entrance V." }
             ]
         },
         cta: {
