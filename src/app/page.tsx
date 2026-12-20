@@ -5,7 +5,6 @@ import { Award, Baby, CalendarCheck, Clock, HeartPulse, MapPin, Stethoscope, Tes
 import HomeClient from "@/components/HomeClient";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
-import { SUPERDOC_URL } from "@/lib/practice";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -30,7 +29,7 @@ const credentialIcons = [Stethoscope, Award];
 
 export default async function Home() {
   const { dict, lang } = await getDictionary();
-  const { hero, trust, about, services, tests } = dict.home;
+  const { hero, about, services, tests } = dict.home;
 
   return (
     <div>
@@ -81,18 +80,6 @@ export default async function Home() {
 
         <div className="container">
           <ul className="home-hero__facts">
-            <li>
-              <a href={SUPERDOC_URL} target="_blank" rel="noopener" className="hero-fact hero-fact--link">
-                {/* The logo names the source, so its alt carries it for screen readers. */}
-                <Image src="/superdoc_logo.svg" alt="Superdoc" width={110} height={19} className="superdoc-logo hero-fact__logo" />
-                <span>
-                  <strong>
-                    {trust.rating} {trust.fromReviews.replace("%s", trust.reviewsCount)}
-                  </strong>
-                  <span className="sr-only"> ({dict.practice.newTab})</span>
-                </span>
-              </a>
-            </li>
             <li className="hero-fact">
               {/* Decorative: the text beside it already says НЗОК. */}
               <Image src="/nzok-logo.svg" alt="" width={53} height={60} className="hero-fact__icon nzok-logo" />

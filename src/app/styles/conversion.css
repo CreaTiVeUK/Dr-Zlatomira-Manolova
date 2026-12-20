@@ -115,7 +115,7 @@
 .home-hero__facts {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin-top: clamp(1.5rem, 3vw, 2.5rem);
 }
@@ -150,9 +150,6 @@
   flex: none;
   color: var(--primary-teal);
 }
-.hero-fact__logo {
-  flex: none;
-}
 .nzok-logo {
   flex: none;
 }
@@ -163,10 +160,6 @@
   border-radius: 4px;
   padding: 2px;
   box-sizing: content-box;
-}
-.hero-fact--link:hover {
-  border-color: var(--cta-band-border);
-  box-shadow: var(--shadow-md);
 }
 
 /* ── Rapid tests (home, under the hero) ───────────────────────────────── */

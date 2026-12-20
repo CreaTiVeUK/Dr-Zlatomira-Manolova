@@ -81,7 +81,6 @@ export const en = {
             reviewsCount: "32",
             reviewsLabel: "reviews on Superdoc",
             title: "What parents say",
-            fromReviews: "from %s ratings",
             superdocCta: "Read all reviews on Superdoc",
             superdocTitle: "Patient reviews",
             superdocLink: "https://superdoc.bg/lekar/zlatomira-manolova",
