@@ -79,7 +79,7 @@ export const en = {
             // dictionaries together when the profile's numbers change.
             rating: "5/5",
             reviewsCount: "32",
-            reviewsLabel: "reviews on Superdoc",
+            reviewsLabel: "ratings on Superdoc",
             title: "What parents say",
             superdocCta: "Read all reviews on Superdoc",
             superdocTitle: "Patient reviews",

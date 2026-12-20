@@ -79,7 +79,7 @@ export const bg: Dictionary = {
             // обновете и двата речника.
             rating: "5/5",
             reviewsCount: "32",
-            reviewsLabel: "отзива в Superdoc",
+            reviewsLabel: "оценки в Superdoc",
             title: "Какво казват родителите",
             superdocCta: "Вижте всички отзиви в Superdoc",
             superdocTitle: "Отзиви от пациенти",
