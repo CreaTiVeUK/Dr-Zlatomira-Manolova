@@ -1,3 +1,9 @@
+## [1.5.1](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.5.0...v1.5.1) (2026-12-20)
+
+### Bug Fixes
+
+* **seo,security:** legal pages noindex, shorter titles, nonce-based CSP ([b0e37b6](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/b0e37b62c631b8024a1cf6c42cf9a9ca3306749e))
+
 # [1.5.0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.4.1...v1.5.0) (2026-12-20)
 
 ### Bug Fixes
