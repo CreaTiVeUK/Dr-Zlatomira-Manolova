@@ -58,7 +58,6 @@ export const en = {
             subtitle: "Dr. Zlatomira Manolova-Peneva - paediatrician and head of a children's hospital department. Check-ups for babies and children aged 0 to 18.",
             bookBtn: "Book an appointment",
             cards: {
-                ratingSource: "on Superdoc",
                 nzok: "We work with the NHIF (НЗОК)",
                 nzokSub: "With a code 17 referral from your GP",
                 location: "Trakiya, Plovdiv",

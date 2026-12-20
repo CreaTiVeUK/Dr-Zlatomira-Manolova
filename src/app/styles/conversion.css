@@ -150,9 +150,8 @@
   flex: none;
   color: var(--primary-teal);
 }
-.hero-fact__icon--star {
-  color: var(--accent-gold);
-  fill: currentColor;
+.hero-fact__logo {
+  flex: none;
 }
 .nzok-logo {
   flex: none;
@@ -164,10 +163,6 @@
   border-radius: 4px;
   padding: 2px;
   box-sizing: content-box;
-}
-.hero-fact__ext {
-  vertical-align: -0.1em;
-  margin-left: 0.3rem;
 }
 .hero-fact--link:hover {
   border-color: var(--cta-band-border);

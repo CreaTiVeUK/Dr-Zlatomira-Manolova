@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Award, Baby, CalendarCheck, Clock, ExternalLink, HeartPulse, MapPin, Star, Stethoscope, TestTube } from "lucide-react";
+import { Award, Baby, CalendarCheck, Clock, HeartPulse, MapPin, Stethoscope, TestTube } from "lucide-react";
 import HomeClient from "@/components/HomeClient";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
@@ -83,15 +83,12 @@ export default async function Home() {
           <ul className="home-hero__facts">
             <li>
               <a href={SUPERDOC_URL} target="_blank" rel="noopener" className="hero-fact hero-fact--link">
-                <Star size={22} aria-hidden="true" className="hero-fact__icon hero-fact__icon--star" />
+                {/* The logo names the source, so its alt carries it for screen readers. */}
+                <Image src="/superdoc_logo.svg" alt="Superdoc" width={110} height={19} className="superdoc-logo hero-fact__logo" />
                 <span>
                   <strong>
                     {trust.rating} {trust.fromReviews.replace("%s", trust.reviewsCount)}
                   </strong>
-                  <span className="hero-fact__sub">
-                    {hero.cards.ratingSource}
-                    <ExternalLink size={14} aria-hidden="true" className="hero-fact__ext" />
-                  </span>
                   <span className="sr-only"> ({dict.practice.newTab})</span>
                 </span>
               </a>
