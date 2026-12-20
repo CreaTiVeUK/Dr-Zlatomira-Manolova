@@ -1,3 +1,9 @@
+# [1.10.0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.9.0...v1.10.0) (2026-12-20)
+
+### Features
+
+* **home:** on-site nose and throat swab for microbiology in the tests section ([b798dd2](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/b798dd21d6332eaf891a164a9e0704bc80ba73cd))
+
 # [1.9.0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.8.0...v1.9.0) (2026-12-20)
 
 ### Features
