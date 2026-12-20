@@ -1,3 +1,9 @@
+# [1.6.0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.5.2...v1.6.0) (2026-12-20)
+
+### Features
+
+* address бл. 52, вх. В; same-day note; what-to-bring on /book; footer /about link ([473c54e](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/473c54e004cd3e92e002c1af375c0d1ae4337d4d))
+
 ## [1.5.2](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.5.1...v1.5.2) (2026-12-20)
 
 ### Bug Fixes
