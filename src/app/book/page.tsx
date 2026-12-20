@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { CalendarCheck, ExternalLink, Phone } from "lucide-react";
+import { ExternalLink, Phone } from "lucide-react";
 import PracticeInfo from "@/components/PracticeInfo";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
@@ -36,33 +36,27 @@ export default async function BookPage() {
                 <h1 className="sr-only">{dict.bookPage.title}</h1>
 
                 <div className="book-options">
-                    <section className="book-option" aria-labelledby="book-option-superdoc">
+                    {/* Each whole card is the link. rel="noopener" without noreferrer:
+                        Superdoc may see the visit came from this site. */}
+                    <a href={SUPERDOC_URL} target="_blank" rel="noopener" className="book-option">
                         {/* Decorative: the heading below already says Superdoc. */}
                         <span className="book-option__logo">
                             <Image src="/superdoc_logo.svg" alt="" width={160} height={28} className="superdoc-logo" />
                         </span>
-                        <h2 id="book-option-superdoc">{dict.bookPage.superdocTitle}</h2>
-                        {/* rel="noopener" without noreferrer: Superdoc may see the
-                            visit came from this site. */}
-                        <a href={SUPERDOC_URL} target="_blank" rel="noopener" className="btn btn-cta book-option__btn">
-                            <CalendarCheck size={22} aria-hidden="true" />
-                            {dict.bookPage.superdocBtn}
-                            <ExternalLink size={18} aria-hidden="true" />
+                        <h2>
+                            {dict.bookPage.superdocTitle}
+                            <ExternalLink size={20} aria-hidden="true" className="book-option__ext" />
                             <span className="sr-only"> ({dict.practice.newTab})</span>
-                        </a>
-                    </section>
+                        </h2>
+                    </a>
 
-                    <section className="book-option" aria-labelledby="book-option-call">
+                    <a href={PHONE_HREF} className="book-option">
                         <span className="book-option__icon" aria-hidden="true">
                             <Phone size={26} />
                         </span>
-                        <h2 id="book-option-call">{dict.bookPage.callTitle}</h2>
-                        <a href={PHONE_HREF} className="btn btn-cta book-option__btn">
-                            <Phone size={22} aria-hidden="true" />
-                            <span className="sr-only">{dict.practice.callLong}: </span>
-                            {PHONE_DISPLAY}
-                        </a>
-                    </section>
+                        <h2>{dict.bookPage.callTitle}</h2>
+                        <span className="book-option__phone">{PHONE_DISPLAY}</span>
+                    </a>
                 </div>
 
                 <PracticeInfo dict={dict} location="book_page" />

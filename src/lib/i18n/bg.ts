@@ -147,7 +147,6 @@ export const bg: Dictionary = {
         title: "Запишете час при д-р Манолова-Пенева",
         callTitle: "Обадете се",
         superdocTitle: "Запишете час в Superdoc",
-        superdocBtn: "Към Superdoc",
         infoTitle: "Преди посещението",
         nzokLabel: "НЗОК",
         priceLabel: "Преглед без направление",

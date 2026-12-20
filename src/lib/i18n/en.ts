@@ -149,7 +149,6 @@ export const en = {
         title: "Book a visit with Dr. Manolova-Peneva",
         callTitle: "Call us",
         superdocTitle: "Book on Superdoc",
-        superdocBtn: "Open Superdoc",
         infoTitle: "Before your visit",
         nzokLabel: "NHIF (НЗОК)",
         priceLabel: "Visit without a referral",

@@ -339,7 +339,10 @@
 }
 .book-option {
   display: grid;
-  align-content: start;
+  align-content: center;
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
   justify-items: center;
   gap: 0.9rem;
   padding: clamp(1.5rem, 3vw, 2.25rem);
@@ -375,11 +378,25 @@
 .book-option h2 {
   font-size: clamp(1.5rem, 3vw, 2rem);
 }
-/* Both options get the same button: same height, same text size. */
-.book-option__btn {
-  width: 100%;
-  min-height: 68px;
-  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+.book-option:hover {
+  border-color: var(--cta);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+.book-option:focus-visible {
+  outline: 3px solid var(--cta);
+  outline-offset: 3px;
+}
+.book-option__ext {
+  margin-left: 0.4rem;
+  vertical-align: -0.1em;
+  color: var(--cta-ink);
+}
+.book-option__phone {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  color: var(--cta-ink);
 }
 
 /* ── Practice info (НЗОК, price, address, hours) ──────────────────────── */
