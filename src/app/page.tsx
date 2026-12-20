@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Award, Baby, CalendarCheck, Clock, HeartPulse, MapPin, Star, Stethoscope, TestTube } from "lucide-react";
+import { Award, Baby, CalendarCheck, Clock, ExternalLink, HeartPulse, MapPin, Star, Stethoscope, TestTube } from "lucide-react";
 import HomeClient from "@/components/HomeClient";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
@@ -88,7 +88,10 @@ export default async function Home() {
                   <strong>
                     {trust.rating} {trust.fromReviews.replace("%s", trust.reviewsCount)}
                   </strong>
-                  <span className="hero-fact__sub">({hero.cards.ratingSource})</span>
+                  <span className="hero-fact__sub">
+                    {hero.cards.ratingSource}
+                    <ExternalLink size={14} aria-hidden="true" className="hero-fact__ext" />
+                  </span>
                   <span className="sr-only"> ({dict.practice.newTab})</span>
                 </span>
               </a>

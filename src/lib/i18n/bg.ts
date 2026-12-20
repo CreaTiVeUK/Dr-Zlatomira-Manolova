@@ -82,7 +82,7 @@ export const bg: Dictionary = {
             reviewsCount: "32",
             reviewsLabel: "отзива в Superdoc",
             title: "Какво казват родителите",
-            fromReviews: "от %s отзива",
+            fromReviews: "от %s оценки",
             superdocCta: "Вижте всички отзиви в Superdoc",
             superdocTitle: "Отзиви от пациенти",
             superdocLink: "https://superdoc.bg/lekar/zlatomira-manolova",

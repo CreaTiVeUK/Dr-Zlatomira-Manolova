@@ -125,7 +125,8 @@
 .hero-fact {
   flex: 1;
   display: flex;
-  align-items: flex-start;
+  /* Centred so a one-line card (the rating) sits level with its two-line neighbours. */
+  align-items: center;
   gap: 0.85rem;
   padding: 1.1rem 1.2rem;
   border-radius: 20px;
@@ -147,7 +148,6 @@
 }
 .hero-fact__icon {
   flex: none;
-  margin-top: 0.1rem;
   color: var(--primary-teal);
 }
 .hero-fact__icon--star {
@@ -157,9 +157,6 @@
 .nzok-logo {
   flex: none;
 }
-.hero-fact:has(.nzok-logo) {
-  align-items: center;
-}
 /* The emblem's dark blue letters vanish on the dark-theme cards; give it the
    white ground it was drawn for. */
 .dark .nzok-logo {
@@ -167,6 +164,10 @@
   border-radius: 4px;
   padding: 2px;
   box-sizing: content-box;
+}
+.hero-fact__ext {
+  vertical-align: -0.1em;
+  margin-left: 0.3rem;
 }
 .hero-fact--link:hover {
   border-color: var(--cta-band-border);
