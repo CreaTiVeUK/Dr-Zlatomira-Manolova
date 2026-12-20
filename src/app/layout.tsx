@@ -93,7 +93,6 @@ const structuredData = {
       ],
       "medicalSpecialty": "Pediatric",
       "isAcceptingNewPatients": true,
-      "inLanguage": ["bg", "en"],
       // Must stay identical to CLINIC_SCHEDULE (clinic-hours.ts) and the footer.
       "openingHoursSpecification": [
         { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "14:00", "closes": "18:00" },

@@ -76,7 +76,6 @@ export default async function ResourcesPage() {
                       >
                         {dict.resources.readArticle}
                       </Link>
-                      <span>5 min read</span>
                     </div>
                   </article>
                 ))}
