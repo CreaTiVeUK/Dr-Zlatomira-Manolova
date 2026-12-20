@@ -134,6 +134,7 @@ export const en = {
         callLong: "Call us",
         book: "Book",
         bookLong: "Book an appointment",
+        contactBtn: "Contact",
         hoursLabel: "Opening hours",
         // Hand-mirrored from CLINIC_SCHEDULE (src/lib/clinic-hours.ts).
         sameDay: "Same-day appointments are possible on opening days.",
@@ -211,9 +212,9 @@ export const en = {
     resources: {
         title: "Knowledge Base",
         subtitle: "Expert medical insights and practical advice for parents, prepared by Dr. Manolova-Peneva.",
-        readArticle: "READ ARTICLE →",
+        readArticle: "Read the article →",
         faq: {
-            title: "FREQUENTLY ASKED QUESTIONS",
+            title: "Frequently asked questions",
             items: [
                 { q: "Do you work with private health insurance?", a: "We issue an invoice for the consultation, which you can submit to your health insurer for reimbursement." },
                 { q: "Do you offer video consultations?", a: "No. For follow-up questions after a visit, registered patients can message Dr. Manolova-Peneva through the secure messages in their account on this site." },
@@ -226,7 +227,7 @@ export const en = {
         cta: {
             title: "Need advice?",
             text: "Send a direct inquiry to Dr. Manolova-Peneva.",
-            btn: "CONTACT US"
+            btn: "Contact us"
         },
         // Leaving article content static/mixed as they are links to external BG media mostly.
         // Titles could be translated but links are to BG sites.

@@ -47,7 +47,7 @@
 
 /* ── Home hero ────────────────────────────────────────────────────────── */
 .home-hero {
-  padding: clamp(1.75rem, 4vw, 3.5rem) 0 clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 calc(var(--section-gap) / 2);
 }
 .home-hero__grid {
   display: grid;
@@ -145,6 +145,7 @@
 }
 .hero-fact__icon {
   flex: none;
+  width: 53px; /* the НЗОК emblem's width; smaller icons centre in it */
   color: var(--primary-teal);
 }
 .nzok-logo {
@@ -161,7 +162,7 @@
 
 /* ── Rapid tests (home, under the hero) ───────────────────────────────── */
 .tests-section {
-  padding-top: clamp(1.75rem, 4vw, 3rem);
+  padding: calc(var(--section-gap) / 2) 0;
 }
 .tests-panel {
   display: grid;
@@ -224,7 +225,7 @@
 
 /* ── Reviews (directly under the hero) ────────────────────────────────── */
 .reviews-section {
-  padding: clamp(2rem, 5vw, 3.5rem) 0;
+  padding: calc(var(--section-gap) / 2) 0;
 }
 .reviews-panel {
   display: grid;
@@ -417,14 +418,19 @@
 .practice-info__item dt {
   display: flex;
   align-items: center;
+  min-height: 36px; /* the НЗОК emblem's height, so rows line up across columns */
   gap: 0.5rem;
   margin-bottom: 0.3rem;
   font-family: var(--font-heading);
   font-weight: 700;
   color: var(--text-charcoal);
 }
-.practice-info__item dt svg {
+.practice-info__item dt svg,
+.practice-info__item dt img {
   flex: none;
+  width: 32px; /* the НЗОК emblem's width; 18px icons centre in it */
+}
+.practice-info__item dt svg {
   color: var(--primary-teal);
 }
 .practice-info__item dd {

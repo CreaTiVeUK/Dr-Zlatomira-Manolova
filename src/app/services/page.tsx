@@ -178,7 +178,7 @@ export default async function ServicesPage() {
             <h2 style={{ marginBottom: "1rem" }}>
               {lang === "bg" ? "Чести неонатални състояния" : "Common neonatal conditions"}
             </h2>
-            <ul className="list-checked">
+            <ul className="list-checked list-checked--cols">
               {newbornConditions.map((item, i) => (
                 <li key={i}>{stripLeadingBullet(item)}</li>
               ))}

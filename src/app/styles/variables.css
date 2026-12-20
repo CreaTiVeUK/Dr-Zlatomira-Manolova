@@ -27,6 +27,9 @@
   --shadow-md: 0 22px 60px rgba(8, 31, 61, 0.1);
   --shadow-lg: 0 34px 90px rgba(8, 31, 61, 0.14);
   --shadow-premium: 0 42px 110px rgba(8, 31, 61, 0.16);
+  /* The single gap between page sections (and before the footer): each
+     section pads half of it top and bottom, so neighbours always sum to one. */
+  --section-gap: clamp(2.5rem, 5vw, 4rem);
   --transition-fast: 180ms ease;
   --transition: 260ms cubic-bezier(0.16, 1, 0.3, 1);
   --radius-sm: 12px;

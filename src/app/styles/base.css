@@ -147,7 +147,7 @@ main.site-main {
 }
 
 .section-padding {
-  padding: 4rem 0;
+  padding: calc(var(--section-gap) / 2) 0;
 }
 
 .site-section {
@@ -283,7 +283,7 @@ main.site-main {
 }
 
 .page-shell {
-  padding: clamp(1.25rem, 3vw, 2.5rem) 0 clamp(4rem, 8vw, 5.5rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem) 0 calc(var(--section-gap) / 2);
 }
 
 .page-shell--plain {
@@ -294,6 +294,11 @@ main.site-main {
   display: grid;
   gap: 1rem;
   margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* Inside a stack the stack's gap already spaces the intro from what follows. */
+.stack-lg > .page-intro {
+  margin-bottom: 0;
 }
 
 .page-intro--center {
@@ -320,6 +325,9 @@ main.site-main {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+  /* Hug the label even inside grids that stretch their items. */
+  width: fit-content;
+  max-width: 100%;
 }
 
 .page-intro__copy {

@@ -59,7 +59,7 @@ export default async function AboutPage() {
             subtitle={dict.home.about.role}
           />
 
-          <div className="about-grid" style={{ marginBottom: "4rem" }}>
+          <div className="about-grid">
             <div className="about-image">
               <Image
                 src="/dr_manolova.jpg"
@@ -102,7 +102,7 @@ export default async function AboutPage() {
                   {dict.home.hero.bookBtn}
                 </Link>
                 <Link href="/contact" className="btn btn-outline">
-                  {dict.header.nav.contact}
+                  {dict.practice.contactBtn}
                 </Link>
               </div>
             </div>

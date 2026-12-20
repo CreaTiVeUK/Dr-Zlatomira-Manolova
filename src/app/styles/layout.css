@@ -15,11 +15,11 @@
   box-shadow: var(--shadow-lg);
 }
 
+/* Left-aligned: centred multi-line paragraphs are hard to read. */
 .about-copy {
   display: grid;
   gap: 1.2rem;
-  justify-items: center;
-  text-align: center;
+  justify-items: start;
 }
 
 .about-copy p {
@@ -39,29 +39,25 @@
   background: color-mix(in srgb, var(--surface-card-strong) 76%, transparent 24%);
 }
 
-.qual-card h4 {
-  margin-bottom: 0.8rem;
-  font-size: 0.82rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--primary-teal);
-  text-align: center;
+.qual-card h2 {
+  margin-bottom: 0.85rem;
 }
 
 .qual-card .list-checked {
   width: 100%;
-  justify-items: flex-start;
-  text-align: left;
-}
-
-.about-copy .btn-group {
-  justify-content: center;
 }
 
 .list-checked {
   list-style: none;
   display: grid;
   gap: 0.75rem;
+}
+
+@media (min-width: 769px) {
+  .list-checked--cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
 }
 
 .list-checked li {
@@ -89,12 +85,13 @@
 
 .service-row {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: stretch;
+  /* Not stretch: a stretched height would size the 3:2 photo wider than its column. */
+  align-items: center;
 }
 
 .service-media {
   position: relative;
-  min-height: 360px;
+  aspect-ratio: 3 / 2; /* a fixed height cropped phone photos to tall slivers */
   border-radius: 24px;
   overflow: hidden;
   box-shadow: var(--shadow-md);
@@ -666,7 +663,7 @@
 .footer {
   position: relative;
   overflow: clip;
-  margin-top: 4rem;
+  margin-top: calc(var(--section-gap) / 2);
   padding: 1.5rem 0;
   border-top: 1px solid var(--border);
   color: var(--text-charcoal);

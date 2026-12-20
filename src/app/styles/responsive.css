@@ -259,10 +259,6 @@
     width: min(100%, calc(100% - 1.5rem));
   }
 
-  .section-padding {
-    padding: 4rem 0;
-  }
-
   .desktop-only {
     display: none !important;
   }
