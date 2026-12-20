@@ -1,3 +1,11 @@
+# [1.9.0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.8.0...v1.9.0) (2026-12-20)
+
+### Features
+
+* **book:** the two option cards are the links; no buttons ([83fb055](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/83fb0557fbe41436984b8de190f49ba64e3b32c8))
+* **home:** drop the hero rating card; НЗОК and location cards share the row ([6ee29ce](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/6ee29cea4a33c10f745ce5e9943692fe54460f8e))
+* **home:** Superdoc logo on the reviews button; count says 'оценки' ([9123798](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/9123798f2ff869d5921f256d429749aef328c42c))
+
 # [1.8.0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.7.1...v1.8.0) (2026-12-20)
 
 ### Features
