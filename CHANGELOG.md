@@ -1,3 +1,9 @@
+## [1.7.1](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.7.0...v1.7.1) (2026-12-20)
+
+### Bug Fixes
+
+* **home:** even up the hero fact cards; rating says 'оценки' like Superdoc ([45a47ef](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/45a47ef12c85c758b360856c4d117fb58a75b8ea))
+
 # [1.7.0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.6.0...v1.7.0) (2026-12-20)
 
 ### Features
