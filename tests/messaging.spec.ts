@@ -36,7 +36,8 @@ test('Patient sends a message, sees it after reload, and cannot use the admin in
     await page.getByRole('button', { name: 'Login', exact: true }).click();
     await page.waitForURL(url => ['/', '/book', '/book/online'].includes(url.pathname));
 
-    const invalid = await page.request.post('/api/user/messages', { data: { content: '<b> </b>' } });
+    // Whitespace-only is rejected; markup is kept as typed (plain text, see message-content.ts).
+    const invalid = await page.request.post('/api/user/messages', { data: { content: '   \n  ' } });
     expect(invalid.status()).toBe(400);
     expect((await page.request.get('/api/admin/messages')).status()).toBe(403);
 
