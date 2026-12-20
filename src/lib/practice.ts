@@ -14,3 +14,10 @@ export const PHONE_DISPLAY = "088 555 7110";
 
 /** Superdoc profile, which is also where online booking happens. */
 export const SUPERDOC_URL = "https://superdoc.bg/lekar/zlatomira-manolova";
+
+/**
+ * Holiday closure, both dates inclusive (Europe/Sofia). ClosureNotice shows
+ * a notice on every page until `to` has passed, then hides itself.
+ * Owner-confirmed 2026-12-20; also set as special hours on Google Business Profile.
+ */
+export const CLOSURE = { from: "2026-12-23", to: "2027-01-04" };

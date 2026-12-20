@@ -146,6 +146,7 @@ const structuredData = {
       "sameAs": [
         "https://superdoc.bg/lekar/zlatomira-manolova",
         "https://pediatria-bg.eu/д-р-златомира-манолова-пенева-педиа/",
+        "https://www.facebook.com/profile.php?id=61594084558459",
       ],
     },
   ],
@@ -158,6 +159,7 @@ import ConsentedAnalytics from "@/components/ConsentedAnalytics";
 import GoogleConsentDefaults from "@/components/GoogleConsentDefaults";
 import GoogleTag from "@/components/GoogleTag";
 import FloatingActions from "@/components/FloatingActions";
+import ClosureNotice from "@/components/ClosureNotice";
 import { getSession } from "@/lib/auth";
 import { Providers } from "@/components/Providers";
 import { getSiteUrl } from "@/lib/site-url";
@@ -192,6 +194,7 @@ export default async function RootLayout({
           </a>
           <Header user={user} />
           <main id="main-content" className="site-main">
+            <ClosureNotice lang={lang} />
             {children}
           </main>
           <Footer />
