@@ -67,10 +67,11 @@ export const en = {
         tests: {
             eyebrow: "Tests at the practice",
             title: "Runny nose, cough, fever?",
-            lead: "Rapid tests done at the practice, to support a quick diagnosis and a timely assessment by the doctor.",
+            lead: "Rapid tests and sample taking at the practice, to support a quick diagnosis and a timely assessment by the doctor.",
             items: [
                 { title: "Rapid combined 9-in-1 test", text: "For respiratory infections." },
                 { title: "Rapid scarlet fever test", text: "When scarlet fever is suspected." },
+                { title: "Nose and throat swab for microbiology", text: "The sample is taken here at the practice." },
             ],
             note: "The result is assessed together with the symptoms and the examination.",
         },
