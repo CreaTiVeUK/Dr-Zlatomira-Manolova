@@ -48,9 +48,6 @@
 /* ── Home hero ────────────────────────────────────────────────────────── */
 .home-hero {
   padding: clamp(1.75rem, 4vw, 3.5rem) 0 clamp(2rem, 4vw, 3rem);
-  background:
-    radial-gradient(circle at 85% 10%, rgba(251, 146, 60, 0.12), transparent 40%),
-    linear-gradient(180deg, var(--cta-band), var(--surface-page));
 }
 .home-hero__grid {
   display: grid;
@@ -386,11 +383,6 @@
 .book-option:focus-visible {
   outline: 3px solid var(--cta);
   outline-offset: 3px;
-}
-.book-option__ext {
-  margin-left: 0.4rem;
-  vertical-align: -0.1em;
-  color: var(--cta-ink);
 }
 .book-option__phone {
   font-family: var(--font-heading);

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ExternalLink, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import PracticeInfo from "@/components/PracticeInfo";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
@@ -45,7 +45,6 @@ export default async function BookPage() {
                         </span>
                         <h2>
                             {dict.bookPage.superdocTitle}
-                            <ExternalLink size={20} aria-hidden="true" className="book-option__ext" />
                             <span className="sr-only"> ({dict.practice.newTab})</span>
                         </h2>
                     </a>

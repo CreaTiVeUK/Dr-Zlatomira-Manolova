@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Backpack, Clock, ExternalLink, MapPin, Wallet } from "lucide-react";
+import { Backpack, Clock, MapPin, Wallet } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/en";
 import { DIRECTIONS_URL } from "@/lib/google-business";
 
@@ -58,7 +58,6 @@ export default function PracticeInfo({
                         </address>
                         <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="inline-link practice-info__link">
                             {dict.practice.directions}
-                            <ExternalLink size={14} aria-hidden="true" />
                             <span className="sr-only"> ({dict.practice.newTab})</span>
                         </a>
                     </dd>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, ExternalLink, Pause, Play, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, Star } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/en";
 
 interface Testimonial {
@@ -218,7 +218,6 @@ export default function HomeClient({ dict, lang }: Props) {
             <a href={trust.superdocLink} target="_blank" rel="noopener" className="btn btn-outline reviews-summary__link">
               {/* The logo is the visible label; the sentence stays for screen readers. */}
               <Image src="/superdoc_logo.svg" alt="" width={120} height={21} className="superdoc-logo" />
-              <ExternalLink size={16} aria-hidden="true" />
               <span className="sr-only">{trust.superdocCta} ({dict.practice.newTab})</span>
             </a>
           </div>

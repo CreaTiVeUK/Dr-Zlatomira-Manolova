@@ -668,22 +668,12 @@
   overflow: clip;
   margin-top: 4rem;
   padding: 1.5rem 0;
-  background:
-    radial-gradient(circle at top right, rgba(134, 184, 235, 0.14), transparent 28%),
-    linear-gradient(180deg, color-mix(in srgb, var(--bg-footer) 92%, white 8%), var(--bg-footer));
-  color: white;
-}
-
-.footer::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 26%);
-  pointer-events: none;
+  border-top: 1px solid var(--border);
+  color: var(--text-charcoal);
 }
 
 .footer p {
-  color: var(--text-footer-muted);
+  color: var(--text-muted);
 }
 
 .footer-bottom {
@@ -692,7 +682,7 @@
   justify-content: space-between;
   gap: 1rem;
   align-items: center;
-  color: var(--text-footer-muted);
+  color: var(--text-muted);
 }
 
 .footer-bottom__links {

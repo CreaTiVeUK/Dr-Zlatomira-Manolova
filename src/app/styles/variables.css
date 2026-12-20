@@ -5,9 +5,10 @@
   --accent-blue: #3b82f6;
   --accent-gold: #b7791f;
   --accent-rose: #c2415f;
-  /* Warm cream rather than cool blue-grey: the audience is parents. */
-  --surface-page: #fffaf3;
-  --surface-page-alt: #fbf3e8;
+  /* Warm cream rather than cool blue-grey: the audience is parents. The owner
+     wants ONE page colour everywhere (header, hero, sections, footer); cards
+     are the only surfaces that differ. */
+  --surface-page: #fdf5ec;
   --surface-card: rgba(255, 255, 255, 0.9);
   --surface-card-strong: #ffffff;
   --surface-muted: #f8fbff;
@@ -33,15 +34,12 @@
   --radius-lg: 24px;
   --radius-pill: 999px;
   --focus-ring: 0 0 0 4px rgba(59, 130, 246, 0.18);
-  --bg-header: rgba(255, 255, 255, 0.85);
-  --bg-header-alt: rgba(241, 247, 253, 0.92);
+  --bg-header: var(--surface-page);
   --bg-trust: rgba(255, 255, 255, 0.72);
   --bg-sidebar: #0b2440;
   --bg-admin-main: #eef4fb;
   --bg-page-alt: #f7fbff;
   --bg-placeholder: #e7eef6;
-  --bg-footer: #091626;
-  --text-footer-muted: rgba(219, 229, 242, 0.7);
   --bg-card-hover: #ffffff;
   --border-card: var(--border);
   --bg-success: rgba(17, 121, 91, 0.12);
@@ -82,7 +80,6 @@
   --accent-gold: #e7b45a;
   --accent-rose: #fb7185;
   --surface-page: #08111e;
-  --surface-page-alt: #0d1829;
   --surface-card: rgba(12, 24, 40, 0.86);
   --surface-card-strong: #111f31;
   --surface-muted: #132338;
@@ -98,15 +95,12 @@
   --shadow-lg: 0 38px 90px rgba(1, 10, 24, 0.4);
   --shadow-premium: 0 48px 110px rgba(1, 10, 24, 0.5);
   --focus-ring: 0 0 0 4px rgba(124, 183, 255, 0.18);
-  --bg-header: rgba(8, 17, 30, 0.84);
-  --bg-header-alt: rgba(14, 26, 41, 0.92);
+  --bg-header: var(--surface-page);
   --bg-trust: rgba(12, 24, 40, 0.72);
   --bg-sidebar: #06111f;
   --bg-admin-main: #0c1829;
   --bg-page-alt: #0a1524;
   --bg-placeholder: #14253b;
-  --bg-footer: #040b14;
-  --text-footer-muted: rgba(168, 184, 202, 0.72);
   --bg-card-hover: #15263b;
   --border-card: rgba(201, 220, 239, 0.14);
   --bg-success: rgba(74, 222, 128, 0.14);
