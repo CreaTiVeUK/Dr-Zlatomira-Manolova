@@ -1,3 +1,9 @@
+# [1.8.0](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.7.1...v1.8.0) (2026-12-20)
+
+### Features
+
+* **home:** Superdoc logo on the rating card instead of the star ([9580c60](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/commit/9580c6017e1f01f6f8a1531fdf851e7bcbb6827b))
+
 ## [1.7.1](https://github.com/CreaTiVeUK/Dr-Zlatomira-Manolova/compare/v1.7.0...v1.7.1) (2026-12-20)
 
 ### Bug Fixes
