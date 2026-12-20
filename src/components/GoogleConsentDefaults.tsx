@@ -13,7 +13,7 @@ import { CONSENT_KEY } from "@/lib/consent";
  * The tag itself is loaded by GoogleTag.tsx. Both render nothing when
  * NEXT_PUBLIC_GA_ID is unset, so previews send nothing to production data.
  */
-export default function GoogleConsentDefaults() {
+export default function GoogleConsentDefaults({ nonce }: { nonce?: string }) {
     const id = process.env.NEXT_PUBLIC_GA_ID;
     if (!id) return null;
     // JSON.stringify guards the id and key against breaking out of the script.
@@ -22,5 +22,5 @@ gtag('consent','default',{ad_storage:'denied',analytics_storage:'denied',ad_user
 try{var c=localStorage.getItem(${JSON.stringify(CONSENT_KEY)});var d=navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl===true;
 if(c==='true'&&!d){gtag('consent','update',{ad_storage:'granted',analytics_storage:'granted',ad_user_data:'granted',ad_personalization:'granted'});}}catch(e){}
 gtag('js',new Date());gtag('config',${JSON.stringify(id)});`;
-    return <script id="google-consent-defaults" dangerouslySetInnerHTML={{ __html: js }} />;
+    return <script id="google-consent-defaults" nonce={nonce} dangerouslySetInnerHTML={{ __html: js }} />;
 }

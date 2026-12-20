@@ -1,6 +1,16 @@
+import type { Metadata } from "next";
+import { getSiteUrl } from "@/lib/site-url";
 import PageIntro from "@/components/PageIntro";
 import { getServerLanguage } from "@/lib/i18n/server";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
+
+// Legal page: kept out of the index so it never competes with the homepage.
+export const metadata: Metadata = {
+  title: "Политика за поверителност",
+  description: "Политика за поверителност на сайта на д-р Златомира Манолова-Пенева, педиатър в Пловдив. Обработка на лични данни по GDPR.",
+  alternates: { canonical: `${getSiteUrl()}/privacy` },
+  robots: { index: false, follow: true },
+};
 
 export default async function PrivacyPage() {
   const language = await getServerLanguage();

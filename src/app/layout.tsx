@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Montserrat, Open_Sans } from "next/font/google";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -22,7 +22,7 @@ const SITE_URL = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Детски лекар Пловдив - Д-р Златомира Манолова-Пенева | Педиатър",
+    default: "Детски лекар Пловдив - Д-р Манолова-Пенева | Педиатър",
     template: "%s | Д-р Манолова-Пенева",
   },
   description: "Частен педиатър в Пловдив. Д-р Златомира Манолова-Пенева - специалист педиатрия, грижа за новородени, профилактични прегледи. Кабинет в кв. Тракия. Запазете час онлайн.",
@@ -39,9 +39,6 @@ export const metadata: Metadata = {
     locale: "bg_BG",
     type: "website",
     url: SITE_URL,
-  },
-  alternates: {
-    canonical: SITE_URL,
   },
   robots: { index: true, follow: true },
 };
@@ -172,7 +169,9 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [session, cookieStore] = await Promise.all([getSession(), cookies()]);
+  const [session, cookieStore, headerStore] = await Promise.all([getSession(), cookies(), headers()]);
+  // Per-request CSP nonce from proxy.ts; Next applies it to its own scripts, ours need it passed.
+  const nonce = headerStore.get("x-nonce") ?? undefined;
   const user = session?.user || null;
   const lang = cookieStore.get("language")?.value === "en" ? "en" : "bg";
 
@@ -181,14 +180,14 @@ export default async function RootLayout({
     <html suppressHydrationWarning lang={lang} className={`${montserrat.variable} ${openSans.variable}`}>
       <head>
         {/* Consent Mode defaults must precede everything else that could load a tag. */}
-        <GoogleConsentDefaults />
+        <GoogleConsentDefaults nonce={nonce} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       </head>
       <body>
-        <Providers initialLanguage={lang}>
+        <Providers initialLanguage={lang} nonce={nonce}>
           <a href="#main-content" className="skip-link">
             Skip to content
           </a>

@@ -5,7 +5,7 @@ import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 
 import { ThemeProvider } from "./ThemeProvider";
 
-export function Providers({ children, initialLanguage }: { children: React.ReactNode; initialLanguage?: "en" | "bg" }) {
+export function Providers({ children, initialLanguage, nonce }: { children: React.ReactNode; initialLanguage?: "en" | "bg"; nonce?: string }) {
     return (
         <SessionProvider>
             <LanguageProvider initialLanguage={initialLanguage}>
@@ -17,6 +17,7 @@ export function Providers({ children, initialLanguage }: { children: React.React
                     defaultTheme="light"
                     enableSystem={false}
                     disableTransitionOnChange
+                    nonce={nonce}
                 >
                     {children}
                 </ThemeProvider>

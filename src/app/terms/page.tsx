@@ -1,5 +1,15 @@
+import type { Metadata } from "next";
+import { getSiteUrl } from "@/lib/site-url";
 import PageIntro from "@/components/PageIntro";
 import { getServerLanguage } from "@/lib/i18n/server";
+
+// Legal page: kept out of the index so it never competes with the homepage.
+export const metadata: Metadata = {
+  title: "Общи условия",
+  description: "Общи условия за ползване на сайта на д-р Златомира Манолова-Пенева, педиатър в Пловдив.",
+  alternates: { canonical: `${getSiteUrl()}/terms` },
+  robots: { index: false, follow: true },
+};
 
 export default async function TermsPage() {
   const language = await getServerLanguage();

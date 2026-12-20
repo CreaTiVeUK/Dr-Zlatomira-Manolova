@@ -9,27 +9,32 @@ const PROTECTED = ["/my-appointments", "/profile", "/book/online", "/book/succes
 // Routes that require ADMIN role
 const ADMIN = ["/admin"];
 
-function buildCSP(): string {
-  // 'unsafe-inline' is required because Next.js injects inline scripts for
-  // hydration and chunk-loading that cannot carry a nonce without deep
-  // framework integration. 'unsafe-eval' is NOT included — production Next.js
-  // bundles don't eval (only dev tooling does). Violations are reported to
-  // /api/csp-report so regressions surface in the logs.
+function buildCSP(nonce: string): string {
+  // Scripts run only with this request's nonce. Next.js reads it from the
+  // request's CSP header and stamps its own inline/bundle scripts; the layout
+  // passes it to ours. 'strict-dynamic' lets those trusted scripts load others
+  // (gtag.js, Vercel Analytics), and CSP3 browsers then ignore the host list,
+  // which stays only as a fallback for older ones. Every page must render
+  // dynamically for this (the root layout reads cookies, so all do).
+  // 'unsafe-eval' is NOT included — production Next.js bundles don't eval
+  // (only dev tooling does). Violations are reported to /api/csp-report so
+  // regressions surface in the logs.
   // Google tag (gtag.js for Ads/GA4) hosts — only when the tag is configured,
   // so a deployment without NEXT_PUBLIC_GA_ID allows nothing extra.
   const googleTag = process.env.NEXT_PUBLIC_GA_ID
     ? {
         script: " https://www.googletagmanager.com",
+        // EU visitors' hits go to region1.analytics.google.com.
         connect:
           " https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com" +
-          " https://analytics.google.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net" +
+          " https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://googleads.g.doubleclick.net" +
           " https://www.googleadservices.com https://www.google.com",
         frame: " https://td.doubleclick.net",
       }
     : { script: "", connect: "", frame: "" };
   const directives = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://accounts.google.com https://connect.facebook.net https://appleid.apple.com" + googleTag.script,
+    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://accounts.google.com https://connect.facebook.net https://appleid.apple.com` + googleTag.script,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: https: blob:",
     "font-src 'self'",
@@ -69,8 +74,15 @@ function expireSessionCookies(res: NextResponse): void {
   });
 }
 
-function applySecurityHeaders(res: NextResponse): NextResponse {
-  res.headers.set("Content-Security-Policy", buildCSP());
+// Next.js finds the nonce in the *request* CSP header, so it goes on both.
+function nextWithSecurityHeaders(request: Request): NextResponse {
+  const nonce = btoa(crypto.randomUUID());
+  const csp = buildCSP(nonce);
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-nonce", nonce);
+  requestHeaders.set("Content-Security-Policy", csp);
+  const res = NextResponse.next({ request: { headers: requestHeaders } });
+  res.headers.set("Content-Security-Policy", csp);
   res.headers.set("X-Frame-Options", "DENY");
   res.headers.set("X-Content-Type-Options", "nosniff");
   res.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
@@ -127,7 +139,7 @@ export const proxy = auth(async function proxy(request) {
         loginUrl.searchParams.set("reason", reason);
         res = NextResponse.redirect(loginUrl);
       } else {
-        res = applySecurityHeaders(NextResponse.next());
+        res = nextWithSecurityHeaders(request);
       }
       expireSessionCookies(res);
       return res;
@@ -149,7 +161,7 @@ export const proxy = auth(async function proxy(request) {
     }
   }
 
-  return applySecurityHeaders(NextResponse.next());
+  return nextWithSecurityHeaders(request);
 });
 
 export const config = {
