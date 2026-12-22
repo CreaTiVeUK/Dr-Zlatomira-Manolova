@@ -515,9 +515,10 @@ export const en = {
             },
             clicks: {
                 title: "Website clicks",
-                subtitle: "Anonymous count of taps on the call buttons and Superdoc links, from every visitor (GA4 only sees those who accept cookies).",
+                subtitle: "Taps on the call buttons and Superdoc links per day, last 30 days. Anonymous, from every visitor (GA4 only sees those who accept cookies).",
                 empty: "No clicks recorded yet.",
-                month: "Month",
+                day: "Day",
+                total: "Total (30 days)",
                 calls: "Calls",
                 superdoc: "Superdoc",
                 byLocationTitle: "By button - last 30 days",

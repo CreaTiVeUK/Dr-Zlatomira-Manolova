@@ -42,7 +42,7 @@ export default async function AdminAnalyticsPage() {
     }),
     // Empty (not a 500) until prisma/sql/2026-12-click-events.sql is applied.
     prisma.clickEvent.findMany({
-      where: { createdAt: { gte: twelveMonthsAgo } },
+      where: { createdAt: { gte: thirtyDaysAgo } },
       select: { event: true, location: true, createdAt: true },
     }).catch(() => []),
   ]);
@@ -111,17 +111,24 @@ export default async function AdminAnalyticsPage() {
     : ((newPatientsLast30 - newPatientsPrior30) / newPatientsPrior30) * 100;
 
   // ── Website clicks (anonymous ClickEvent rows) ───────────────────────────
-  const clickMonths = monthly.map((m) => ({ key: m.key, label: m.label, calls: 0, superdoc: 0 }));
+  // One row per day for the last 30 days (Sofia dates), newest first, zero days included.
+  const sofiaDay = (d: Date) => d.toLocaleDateString("sv-SE", { timeZone: "Europe/Sofia" });
+  const dayLabel = new Intl.DateTimeFormat(language === "bg" ? "bg-BG" : "en-GB", {
+    timeZone: "Europe/Sofia", weekday: "short", day: "numeric", month: "short",
+  });
+  const clickDays = Array.from({ length: 30 }, (_, i) => {
+    const d = new Date(now.getTime() - i * 24 * 60 * 60 * 1000);
+    return { key: sofiaDay(d), label: dayLabel.format(d), calls: 0, superdoc: 0 };
+  });
   const clickLocations = new Map<string, { calls: number; superdoc: number }>();
   for (const c of clickRows) {
     const field = c.event === "click_call" ? "calls" : "superdoc";
-    const month = clickMonths.find((m) => m.key === monthKey(c.createdAt));
-    if (month) month[field] += 1;
-    if (c.createdAt >= thirtyDaysAgo) {
-      const loc = clickLocations.get(c.location) ?? { calls: 0, superdoc: 0 };
-      loc[field] += 1;
-      clickLocations.set(c.location, loc);
-    }
+    const day = clickDays.find((d) => d.key === sofiaDay(c.createdAt));
+    if (!day) continue; // the sliver of day 31 the query window includes
+    day[field] += 1;
+    const loc = clickLocations.get(c.location) ?? { calls: 0, superdoc: 0 };
+    loc[field] += 1;
+    clickLocations.set(c.location, loc);
   }
   const clickLocationRows = Array.from(clickLocations.entries())
     .sort((a, b) => b[1].calls + b[1].superdoc - (a[1].calls + a[1].superdoc));
@@ -193,20 +200,27 @@ export default async function AdminAnalyticsPage() {
               <table className="table-modern">
                 <thead>
                   <tr>
-                    <th>{copy.clicks.month}</th>
+                    <th>{copy.clicks.day}</th>
                     <th>{copy.clicks.calls}</th>
                     <th>{copy.clicks.superdoc}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {[...clickMonths].reverse().map((m) => (
-                    <tr key={m.key}>
-                      <td>{m.label} {m.key.slice(0, 4)}</td>
-                      <td>{m.calls}</td>
-                      <td>{m.superdoc}</td>
+                  {clickDays.map((d) => (
+                    <tr key={d.key}>
+                      <td>{d.label}</td>
+                      <td>{d.calls}</td>
+                      <td>{d.superdoc}</td>
                     </tr>
                   ))}
                 </tbody>
+                <tfoot>
+                  <tr>
+                    <th>{copy.clicks.total}</th>
+                    <th>{clickDays.reduce((s, d) => s + d.calls, 0)}</th>
+                    <th>{clickDays.reduce((s, d) => s + d.superdoc, 0)}</th>
+                  </tr>
+                </tfoot>
               </table>
               {clickLocationRows.length > 0 && (
                 <>
