@@ -49,7 +49,8 @@ export const en = {
         },
         rights: "Dr. Zlatomira Manolova-Peneva. All rights reserved.",
         privacy: "Privacy Policy",
-        terms: "Terms of Use"
+        terms: "Terms of Use",
+        admin: "Log in"
     },
     home: {
         hero: {
