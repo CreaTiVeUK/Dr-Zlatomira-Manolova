@@ -5,6 +5,7 @@ import { Award, Baby, CalendarCheck, Clock, HeartPulse, MapPin, Stethoscope, Tes
 import HomeClient from "@/components/HomeClient";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
+import { prisma } from "@/lib/prisma";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -30,6 +31,11 @@ const credentialIcons = [Stethoscope, Award];
 export default async function Home() {
   const { dict, lang } = await getDictionary();
   const { hero, about, services, tests } = dict.home;
+  // Refreshed daily from Superdoc by /api/cron/sync-reviews; the dictionary
+  // figures are only the fallback if the DB is unreachable.
+  const stat = await prisma.superdocStat.findUnique({ where: { id: "singleton" } }).catch(() => null);
+  const rating = stat?.rating ?? dict.home.trust.rating;
+  const reviewsCount = stat?.reviewsCount ?? dict.home.trust.reviewsCount;
 
   return (
     <div>
@@ -126,7 +132,7 @@ export default async function Home() {
       </section>
 
       {/* Client island: Superdoc reviews carousel, plus the scroll-reveal observer. */}
-      <HomeClient dict={dict} lang={lang} />
+      <HomeClient dict={dict} lang={lang} rating={rating} reviewsCount={reviewsCount} />
 
       <section className="section-padding bg-soft site-section reveal" id="about" data-track-location="about">
         <div className="container about-grid">

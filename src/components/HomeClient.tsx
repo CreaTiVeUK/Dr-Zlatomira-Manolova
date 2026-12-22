@@ -157,15 +157,17 @@ function ReviewCarousel({ testimonials, lang }: { testimonials: Testimonial[]; l
 interface Props {
   dict: Dictionary;
   lang: "en" | "bg";
+  rating: string;
+  reviewsCount: string;
 }
 
 /**
  * Client island for the homepage, rendered directly under the hero:
- * - Superdoc reviews: the rating summary (fixed, owner-confirmed figures in
- *   the dictionary) plus a carousel of review texts from /api/trust-stats
+ * - Superdoc reviews: the rating summary (synced daily from Superdoc, passed
+ *   in by the page) plus a carousel of review texts from /api/trust-stats
  * - IntersectionObserver for the .reveal scroll animations on the page
  */
-export default function HomeClient({ dict, lang }: Props) {
+export default function HomeClient({ dict, lang, rating, reviewsCount }: Props) {
   const [testimonials, setTestimonials] = useState<Testimonial[] | null>(null);
   const { trust } = dict.home;
 
@@ -205,7 +207,7 @@ export default function HomeClient({ dict, lang }: Props) {
           <div className="reviews-summary">
             <h2 id="reviews-title" className="reviews-summary__title">{trust.title}</h2>
             <div className="reviews-score">
-              <span className="reviews-score__value">{trust.rating}</span>
+              <span className="reviews-score__value">{rating}</span>
               <span className="reviews-score__stars" aria-hidden="true">
                 {[1, 2, 3, 4, 5].map((s) => (
                   <Star key={s} size={22} fill="currentColor" />
@@ -213,7 +215,7 @@ export default function HomeClient({ dict, lang }: Props) {
               </span>
             </div>
             <p className="reviews-score__count">
-              <strong>{trust.reviewsCount}</strong> {trust.reviewsLabel}
+              <strong>{reviewsCount}</strong> {trust.reviewsLabel}
             </p>
             <a href={trust.superdocLink} target="_blank" rel="noopener" className="btn btn-outline reviews-summary__link">
               {/* The logo is the visible label; the sentence stays for screen readers. */}

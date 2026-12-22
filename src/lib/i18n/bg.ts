@@ -77,10 +77,9 @@ export const bg: Dictionary = {
             note: "Резултатът се оценява заедно със симптомите и прегледа.",
         },
         trust: {
-            // Данни от Superdoc, потвърдени от собственика 2026-12-15. При промяна
-            // обновете и двата речника.
+            // Резерва: сайтът показва синхронизираните всеки ден данни от Superdoc (SuperdocStat).
             rating: "5/5",
-            reviewsCount: "32",
+            reviewsCount: "35",
             reviewsLabel: "оценки в Superdoc",
             title: "Какво казват родителите",
             superdocCta: "Вижте всички отзиви в Superdoc",

@@ -77,10 +77,9 @@ export const en = {
             note: "The result is assessed together with the symptoms and the examination.",
         },
         trust: {
-            // Superdoc figures, owner-confirmed 2026-12-15. Update both
-            // dictionaries together when the profile's numbers change.
+            // Fallback only: the home page shows the daily-synced Superdoc figures (SuperdocStat).
             rating: "5/5",
-            reviewsCount: "32",
+            reviewsCount: "35",
             reviewsLabel: "ratings on Superdoc",
             title: "What parents say",
             superdocCta: "Read all reviews on Superdoc",
