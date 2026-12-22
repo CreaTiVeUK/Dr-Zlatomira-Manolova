@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { Award, Baby, CalendarCheck, Clock, HeartPulse, MapPin, Stethoscope, TestTube } from "lucide-react";
+import { Award, CalendarCheck, Clock, MapPin, Stethoscope, TestTube } from "lucide-react";
 import HomeClient from "@/components/HomeClient";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getSiteUrl } from "@/lib/site-url";
@@ -187,7 +187,7 @@ export default async function Home() {
           </div>
 
           <div className="card-grid">
-            <article className="premium-card reveal delay-1">
+            <article className="premium-card premium-card--link reveal delay-1">
               <div className="service-media">
                 <Image
                   src="/photo-consulting-room.jpg"
@@ -197,9 +197,6 @@ export default async function Home() {
                   style={{ objectFit: "cover" }}
                 />
               </div>
-              <div className="icon-badge">
-                <HeartPulse size={18} />
-              </div>
               <h3>{services.general.title}</h3>
               <p>{services.general.desc}</p>
               <Link href="/services" className="card-link service-card__link">
@@ -207,7 +204,7 @@ export default async function Home() {
               </Link>
             </article>
 
-            <article className="premium-card reveal delay-3">
+            <article className="premium-card premium-card--link reveal delay-3">
               <div className="service-media">
                 <Image
                   src="/photo-newborn-exam.jpg"
@@ -216,9 +213,6 @@ export default async function Home() {
                   sizes="(max-width: 768px) 100vw, 560px"
                   style={{ objectFit: "cover" }}
                 />
-              </div>
-              <div className="icon-badge">
-                <Baby size={18} />
               </div>
               <h3>{services.newborn.title}</h3>
               <p>{services.newborn.desc}</p>

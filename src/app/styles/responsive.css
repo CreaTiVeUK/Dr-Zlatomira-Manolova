@@ -1,11 +1,8 @@
 @media (hover: hover) and (pointer: fine) {
-  .article-card:hover,
-  .sidebar-card:hover,
   .contact-item:hover,
   .child-card:hover,
   .document-card:hover,
-  .appointment-entry:hover,
-  .legal-prose section:hover {
+  .appointment-entry:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-md);
   }

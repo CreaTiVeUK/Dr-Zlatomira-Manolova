@@ -108,16 +108,16 @@ export const en = {
             }
         },
         about: {
-            badge: "HEAD OF DEPARTMENT • PEDIATRICIAN",
+            badge: "Head of department • Pediatrician",
             name: "Dr. Zlatomira Manolova-Peneva",
             role: "Head of Second Pediatric Department, MHAT Pazardzhik",
             bio1: "Dr. Zlatomira Manolova-Peneva graduated from the Medical University of Plovdiv in 2018 and acquired a specialty in pediatrics in 2023. From the very start, she has believed that \"Pediatrics doesn't fit in textbooks, it is lived!\".",
             bio2: "Her professional path includes the Intensive Care Sector of the Second Pediatric Department at MHAT Pazardzhik and the Pediatric Clinic of UMHAT 'St. George' Plovdiv, where she gained invaluable experience in emergency and intensive pediatric care.",
             bio3: "In 2025, Dr. Manolova-Peneva won an open competitive appointment to become Head of the Second Pediatric Department at MHAT Pazardzhik. Her vision includes fully renovating the environment for young patients - an initiative that began with the transformation of the ward by young artists, to turn children's tears into smiles.",
             bio4: "She is a holder of the prestigious \"You are our future\" (2023) nomination from the Bulgarian Medical Association. Dr. Manolova-Peneva views medicine not just as a profession, but as a cause, driven by the belief that every child deserves not just treatment, but understanding and warmth.",
-            qualifications: "QUALIFICATIONS & HONORS",
+            qualifications: "Qualifications & honors",
             qualList: ["• Member of the Bulgarian Medical Association and the Bulgarian Paediatric Association", "• 'You are our future 2023' nomination (BMA)", "• Participation in national congresses and seminars in the specialty", "• ALS (Advanced Life Support) course", "• Certificate - Fundamentals of Ultrasound Diagnostics, Level I", "• Certificate - Abdominal Ultrasound Diagnostics, Level II"],
-            specialties: "EXPERTISE",
+            specialties: "Expertise",
             specList: ["• Experience in paediatric intensive care and emergency conditions in children", "• Diagnosis and treatment of acute upper and lower respiratory tract illnesses", "• Preventive check-ups and monitoring of physical and neuro-psychological development"],
             // Shown as credentials in the home-page About section. МБАЛ Пазарджик
             // appears only here, as her role — never as a place to visit.

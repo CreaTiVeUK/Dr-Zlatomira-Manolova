@@ -71,7 +71,7 @@ export default async function AboutPage() {
 
             <div className="surface-card surface-card--elevated about-copy">
               <span className="page-intro__eyebrow">
-                {lang === "bg" ? "БИОГРАФИЯ" : "BIOGRAPHY"}
+                {lang === "bg" ? "Биография" : "Biography"}
               </span>
               <p>{dict.home.about.bio1}</p>
               <p>{dict.home.about.bio2}</p>

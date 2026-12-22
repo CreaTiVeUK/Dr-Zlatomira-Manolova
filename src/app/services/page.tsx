@@ -143,7 +143,7 @@ export default async function ServicesPage() {
           <article className="service-row service-row-reverse" id="newborn" style={{ scrollMarginTop: "7rem" }}>
             <div className="order-2-mobile service-copy">
               <span className="page-intro__eyebrow">
-                {lang === "bg" ? "КАКВО ВКЛЮЧВА УСЛУГАТА" : "WHAT'S INCLUDED"}
+                {lang === "bg" ? "Какво включва услугата" : "What's included"}
               </span>
               <h2>{dict.home.services.newborn.title}</h2>
               <p>{dict.home.services.newborn.desc}</p>

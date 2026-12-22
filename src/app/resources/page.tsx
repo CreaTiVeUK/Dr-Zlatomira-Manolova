@@ -53,7 +53,7 @@ export default async function ResourcesPage() {
       <div className="page-shell page-shell--soft">
         <div className="container">
           <PageIntro
-            eyebrow={dict.header.nav.resources}
+            eyebrow={lang === "bg" ? "Ресурси" : "Resources"}
             title={dict.resources.title}
             subtitle={dict.resources.subtitle}
           />

@@ -21,6 +21,10 @@
   gap: 1.2rem;
   justify-items: start;
 }
+.about-copy.surface-card {
+  border-color: transparent;
+  box-shadow: none;
+}
 
 .about-copy p {
   max-width: 60ch;
@@ -33,10 +37,8 @@
 }
 
 .qual-card {
-  padding: 1.3rem;
-  border-radius: 20px;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface-card-strong) 76%, transparent 24%);
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--border);
 }
 
 .qual-card h2 {
@@ -135,10 +137,7 @@
   gap: 1rem;
   padding: 1.5rem;
   border-radius: 22px;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface-card-strong) 76%, transparent 24%);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  background: var(--surface-card-strong);
 }
 
 .article-card__meta {
@@ -165,10 +164,7 @@
 .sidebar-card {
   padding: 1.45rem;
   border-radius: 22px;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface-card-strong) 76%, transparent 24%);
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  background: var(--surface-card-strong);
 }
 
 .sidebar-card--accent {
@@ -222,14 +218,15 @@
 
 .faq-list {
   display: grid;
-  gap: 0.95rem;
 }
 
+/* A plain list split by hairlines: boxed answers read as tappable accordions. */
 .faq-item {
-  padding: 1rem 1.05rem;
-  border-radius: 18px;
-  border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--surface-card-strong) 78%, transparent 22%);
+  padding: 1rem 0;
+  border-top: 1px solid var(--border);
+}
+.faq-item:last-child {
+  padding-bottom: 0;
 }
 
 /* Single column since the inquiry form was removed. Capped so the portrait
@@ -595,11 +592,8 @@
 .legal-prose section {
   display: grid;
   gap: 0.85rem;
-  padding: 1.35rem;
-  border-radius: 20px;
-  border: 1px solid color-mix(in srgb, var(--border) 80%, transparent 20%);
-  background: color-mix(in srgb, var(--surface-card-strong) 76%, transparent 24%);
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--border);
 }
 
 .legal-prose h2 {
