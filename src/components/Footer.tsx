@@ -22,10 +22,13 @@ export default function Footer() {
                         <Link href="/about">{dict.footer.about}</Link>
                         <Link href="/privacy">{dict.footer.privacy}</Link>
                         <Link href="/terms">{dict.footer.terms}</Link>
-                        {/* Owner's way in to /admin/analytics; signed-out visitors are sent to /login first. */}
-                        <Link href="/admin/analytics" prefetch={false} rel="nofollow" className="footer-admin-link">
-                            {dict.footer.admin}
-                        </Link>
+                        {/* Owner's way in to /admin/analytics, only on /about (owner's choice);
+                            signed-out visitors are sent to /login first. */}
+                        {pathname === "/about" && (
+                            <Link href="/admin/analytics" prefetch={false} rel="nofollow" className="footer-admin-link">
+                                {dict.footer.admin}
+                            </Link>
+                        )}
                     </div>
                 </div>
             </div>
