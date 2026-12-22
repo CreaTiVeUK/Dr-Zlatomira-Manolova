@@ -158,6 +158,18 @@ model AuditLog {
   userId    String
 }
 
+/// Anonymous count of call / Superdoc link clicks on the public site. No IP,
+/// cookie or user id is stored, so it runs for every visitor without consent.
+model ClickEvent {
+  id        String   @id @default(uuid())
+  event     String   // click_call | click_superdoc
+  location  String   // data-track-location of the button (floating, book_page…)
+  path      String   // page it was clicked on
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
 model SuperdocStat {
   id           String   @id @default("singleton")
   rating       String   // e.g. "5.0/5"

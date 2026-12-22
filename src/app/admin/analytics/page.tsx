@@ -24,7 +24,7 @@ export default async function AdminAnalyticsPage() {
   const thirtyDaysAgo = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
   const priorThirtyDaysAgo = new Date(now.getTime() - 60 * 24 * 60 * 60 * 1000);
 
-  const [allAppointments, completedThisMonth, patientCount, newPatientsLast30, newPatientsPrior30] = await Promise.all([
+  const [allAppointments, completedThisMonth, patientCount, newPatientsLast30, newPatientsPrior30, clickRows] = await Promise.all([
     prisma.appointment.findMany({
       where: { dateTime: { gte: twelveMonthsAgo } },
       select: { dateTime: true, status: true, paymentStatus: true, price: true, duration: true, userId: true },
@@ -40,6 +40,11 @@ export default async function AdminAnalyticsPage() {
     prisma.user.count({
       where: { role: "PATIENT", createdAt: { gte: priorThirtyDaysAgo, lt: thirtyDaysAgo } },
     }),
+    // Empty (not a 500) until prisma/sql/2026-12-click-events.sql is applied.
+    prisma.clickEvent.findMany({
+      where: { createdAt: { gte: twelveMonthsAgo } },
+      select: { event: true, location: true, createdAt: true },
+    }).catch(() => []),
   ]);
 
   // ── 12-month visits + revenue ────────────────────────────────────────────
@@ -105,6 +110,22 @@ export default async function AdminAnalyticsPage() {
     ? newPatientsLast30 > 0 ? 100 : 0
     : ((newPatientsLast30 - newPatientsPrior30) / newPatientsPrior30) * 100;
 
+  // ── Website clicks (anonymous ClickEvent rows) ───────────────────────────
+  const clickMonths = monthly.map((m) => ({ key: m.key, label: m.label, calls: 0, superdoc: 0 }));
+  const clickLocations = new Map<string, { calls: number; superdoc: number }>();
+  for (const c of clickRows) {
+    const field = c.event === "click_call" ? "calls" : "superdoc";
+    const month = clickMonths.find((m) => m.key === monthKey(c.createdAt));
+    if (month) month[field] += 1;
+    if (c.createdAt >= thirtyDaysAgo) {
+      const loc = clickLocations.get(c.location) ?? { calls: 0, superdoc: 0 };
+      loc[field] += 1;
+      clickLocations.set(c.location, loc);
+    }
+  }
+  const clickLocationRows = Array.from(clickLocations.entries())
+    .sort((a, b) => b[1].calls + b[1].superdoc - (a[1].calls + a[1].superdoc));
+
   const totalRevenue12m = monthly.reduce((s, m) => s + m.revenue, 0);
 
   const kpis = [
@@ -156,6 +177,64 @@ export default async function AdminAnalyticsPage() {
           dowTitle: copy.charts.dowTitle,
         }}
       />
+
+      <div className="admin-panel">
+        <div className="admin-panel__header">
+          <div>
+            <strong style={{ fontFamily: "var(--font-heading)", fontSize: "1.05rem" }}>{copy.clicks.title}</strong>
+            <p className="helper-text">{copy.clicks.subtitle}</p>
+          </div>
+        </div>
+        <div className="admin-panel__body">
+          {clickRows.length === 0 ? (
+            <p className="helper-text">{copy.clicks.empty}</p>
+          ) : (
+            <>
+              <table className="table-modern">
+                <thead>
+                  <tr>
+                    <th>{copy.clicks.month}</th>
+                    <th>{copy.clicks.calls}</th>
+                    <th>{copy.clicks.superdoc}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...clickMonths].reverse().map((m) => (
+                    <tr key={m.key}>
+                      <td>{m.label} {m.key.slice(0, 4)}</td>
+                      <td>{m.calls}</td>
+                      <td>{m.superdoc}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {clickLocationRows.length > 0 && (
+                <>
+                  <p className="helper-text" style={{ margin: "1.25rem 0 0.5rem" }}>{copy.clicks.byLocationTitle}</p>
+                  <table className="table-modern">
+                    <thead>
+                      <tr>
+                        <th>{copy.clicks.location}</th>
+                        <th>{copy.clicks.calls}</th>
+                        <th>{copy.clicks.superdoc}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {clickLocationRows.map(([loc, n]) => (
+                        <tr key={loc}>
+                          <td>{loc}</td>
+                          <td>{n.calls}</td>
+                          <td>{n.superdoc}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </>
+              )}
+            </>
+          )}
+        </div>
+      </div>
 
       <div className="admin-panel">
         <div className="admin-panel__header">

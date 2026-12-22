@@ -158,6 +158,7 @@ import CookieConsent from "@/components/CookieConsent";
 import ConsentedAnalytics from "@/components/ConsentedAnalytics";
 import GoogleConsentDefaults from "@/components/GoogleConsentDefaults";
 import GoogleTag from "@/components/GoogleTag";
+import ClickCounter from "@/components/ClickCounter";
 import FloatingActions from "@/components/FloatingActions";
 import ClosureNotice from "@/components/ClosureNotice";
 import { getSession } from "@/lib/auth";
@@ -202,6 +203,7 @@ export default async function RootLayout({
           <CookieConsent />
           <ConsentedAnalytics />
           <GoogleTag />
+          <ClickCounter />
         </Providers>
       </body>
     </html>

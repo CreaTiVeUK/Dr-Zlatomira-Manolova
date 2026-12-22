@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { useEffect, useSyncExternalStore } from "react";
 import { CONSENT_EVENT, privacySignalDenies, readConsentDecision } from "@/lib/consent";
-import { conversionEventFor } from "@/lib/conversion-events";
+import { conversionEventFor, trackLocation } from "@/lib/conversion-events";
 
 /**
  * Loads gtag.js for the Google Ads / GA4 property — but only once consent
@@ -39,12 +39,6 @@ function gtag(..._args: unknown[]) {
 
 function consentGranted(): boolean {
     return readConsentDecision() === "granted" && !privacySignalDenies();
-}
-
-/** Nearest data-track-location (hero, floating, book_page…), else the page path. */
-function trackLocation(anchor: Element): string {
-    const tagged = anchor.closest<HTMLElement>("[data-track-location]");
-    return tagged?.dataset.trackLocation ?? `page:${window.location.pathname}`;
 }
 
 function subscribe(onChange: () => void) {

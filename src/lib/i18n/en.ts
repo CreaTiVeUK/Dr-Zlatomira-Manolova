@@ -512,6 +512,16 @@ export const en = {
                     visits: "Visits",
                 },
             },
+            clicks: {
+                title: "Website clicks",
+                subtitle: "Anonymous count of taps on the call buttons and Superdoc links, from every visitor (GA4 only sees those who accept cookies).",
+                empty: "No clicks recorded yet.",
+                month: "Month",
+                calls: "Calls",
+                superdoc: "Superdoc",
+                byLocationTitle: "By button - last 30 days",
+                location: "Button",
+            },
         },
         securityPage: {
             eyebrow: "Account security",

@@ -506,6 +506,16 @@ export const bg: Dictionary = {
                     visits: "Посещения",
                 },
             },
+            clicks: {
+                title: "Кликове от сайта",
+                subtitle: "Анонимен брой натискания на бутоните за обаждане и връзките към Superdoc от всички посетители (GA4 вижда само приелите бисквитки).",
+                empty: "Все още няма записани кликове.",
+                month: "Месец",
+                calls: "Обаждания",
+                superdoc: "Superdoc",
+                byLocationTitle: "По бутон - последните 30 дни",
+                location: "Бутон",
+            },
         },
         securityPage: {
             eyebrow: "Сигурност на акаунта",
